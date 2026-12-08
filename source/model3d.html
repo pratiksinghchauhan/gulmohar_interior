@@ -1,0 +1,106 @@
+<section class="band" id="model3d" aria-label="Interactive 3D model">
+  <div class="wrap">
+    <h2>Turn the house in your hands</h2>
+    <p class="lede">An interactive 3D model of every floor with its furniture. Drag with one finger to turn it, pinch to zoom, drag with two fingers to slide it. On a computer, scroll to zoom and right-drag to slide. The colours are simplified to keep the file small; the photos and the walkthrough above show the real finishes.</p>
+    <div class="m3">
+      <div class="m3bar" role="group" aria-label="Choose a floor">
+        <button type="button" class="tab" data-show="0" aria-pressed="true">Ground</button>
+        <button type="button" class="tab" data-show="1" aria-pressed="false">First</button>
+        <button type="button" class="tab" data-show="2" aria-pressed="false">Second + terrace</button>
+        <button type="button" class="tab" data-show="3" aria-pressed="false">Whole house</button>
+        <button type="button" class="btn" id="m3reset">Reset view</button>
+      </div>
+      <div class="m3stage" id="m3stage">
+        <div class="m3load" id="m3load">
+          <button type="button" class="btn pri" id="m3go">Load the 3D model (__MB__ MB)</button>
+          <div class="m3prog" hidden><div id="m3bar"></div></div>
+          <p class="sm" id="m3msg">Best on Wi-Fi. It loads once and then works smoothly.</p>
+        </div>
+        <span class="m3n" aria-hidden="true">N ↑ &nbsp;·&nbsp; road (east) →</span>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const $ = id => document.getElementById(id);
+const stage = $('m3stage'), FLOOR_Y = [0, 3.048, 6.096];
+let renderer, scene, camera, controls, groups = {}, level = 0, need = true;
+
+async function fetchProgress(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const total = +r.headers.get('Content-Length') || __BYTES__;
+  const rd = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) {
+    const { done, value } = await rd.read(); if (done) break;
+    parts.push(value); got += value.length;
+    $('m3bar').style.width = Math.min(100, got / total * 100).toFixed(1) + '%';
+    $('m3msg').textContent = `Loading ${(got / 1048576).toFixed(1)} of ${(total / 1048576).toFixed(1)} MB`;
+  }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return buf.buffer;
+}
+function frame(lv) {
+  const box = new THREE.Box3();
+  for (const k in groups) if (groups[k].visible && k !== 'site') box.expandByObject(groups[k]);
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.z) * 0.62;
+  const y = lv === 3 ? c.y : FLOOR_Y[lv];
+  controls.target.set(c.x, y, c.z);
+  camera.position.set(c.x + r * 0.55, y + r * 1.15, c.z + r * 0.95);
+  controls.update(); need = true;
+}
+function show(lv) {
+  level = lv;
+  for (const k in groups) {
+    const t = k[0], n = +k[1];
+    groups[k].visible = k === 'site' || lv === 3 || (t === 'f' && n <= lv) || (t === 'c' && n < lv);
+  }
+  for (const b of document.querySelectorAll('.m3bar .tab')) b.setAttribute('aria-pressed', String(+b.dataset.show === lv));
+  frame(lv);
+}
+function size() {
+  if (!renderer) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); need = true;
+}
+async function start() {
+  $('m3go').hidden = true; document.querySelector('.m3prog').hidden = false;
+  try {
+    const buf = await fetchProgress('__GLB__');
+    $('m3msg').textContent = 'Building the model…';
+    const gltf = await new Promise((ok, no) => new GLTFLoader().parse(buf, '', ok, no));
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    stage.prepend(renderer.domElement);
+    scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9e2d4);
+    scene.add(new THREE.HemisphereLight(0xfff6ea, 0x8a8174, 1.9));
+    const sun = new THREE.DirectionalLight(0xfff1dc, 1.7); sun.position.set(8, 14, 6); scene.add(sun);
+    const fill = new THREE.DirectionalLight(0xdfe6ff, 0.5); fill.position.set(-6, 8, -10); scene.add(fill);
+    scene.add(gltf.scene);
+    gltf.scene.traverse(o => { if (o.isMesh) { o.material.side = THREE.DoubleSide; } });
+    for (const c of gltf.scene.children) groups[c.name] = c;
+    camera = new THREE.PerspectiveCamera(40, 1, 0.05, 400);
+    controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = true;
+    controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 1.2; controls.maxDistance = 60;
+    controls.addEventListener('change', () => need = true);
+    new ResizeObserver(size).observe(stage); size();
+    $('m3load').remove();
+    show(level);
+    const loop = () => { requestAnimationFrame(loop); if (controls.update() || need) { renderer.render(scene, camera); need = false; } };
+    loop();
+  } catch (e) {
+    $('m3msg').textContent = 'The 3D model could not load (' + e.message + '). Reload the page to try again.';
+  }
+}
+$('m3go').addEventListener('click', start);
+for (const b of document.querySelectorAll('.m3bar .tab')) b.addEventListener('click', () => { if (renderer) show(+b.dataset.show); else { level = +b.dataset.show; for (const x of document.querySelectorAll('.m3bar .tab')) x.setAttribute('aria-pressed', String(x === b)); } });
+$('m3reset').addEventListener('click', () => renderer && frame(level));
+</script>

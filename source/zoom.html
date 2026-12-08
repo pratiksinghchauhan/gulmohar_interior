@@ -1,0 +1,52 @@
+<div class="zbox" id="zbox" role="dialog" aria-modal="true" aria-label="Zoomed picture" hidden>
+  <img id="zimg" alt="">
+  <button type="button" class="btn zclose" id="zclose">Close</button>
+  <p class="zhint">Pinch or scroll to zoom, drag to move, double-tap to zoom in or out.</p>
+</div>
+<script>
+{
+  const box = document.getElementById('zbox'), img = document.getElementById('zimg');
+  let s = 1, x = 0, y = 0, pts = new Map(), d0 = 0, s0 = 1, last = 0, opener = null;
+  const apply = () => { img.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+  const clamp = v => Math.min(8, Math.max(1, v));
+  const zoomAt = (ns, cx, cy) => {
+    const r = box.getBoundingClientRect(); const ox = cx - r.width / 2, oy = cy - r.height / 2;
+    ns = clamp(ns); x = ox - (ox - x) * ns / s; y = oy - (oy - y) * ns / s; s = ns;
+    if (s === 1) { x = 0; y = 0; } apply();
+  };
+  function open(src, alt, from) {
+    opener = from; img.src = src; img.alt = alt || ''; s = 1; x = 0; y = 0; apply();
+    box.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('zclose').focus();
+  }
+  function close() { box.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); if (opener) opener.focus(); }
+  document.addEventListener('click', e => {
+    const im = e.target.closest('.plate img, .plan img, .cuts img, .zoomable');
+    if (!im || box.contains(im)) return;
+    open(im.currentSrc || im.src, im.alt, im);
+  });
+  for (const im of document.querySelectorAll('.plate img, .plan img, .cuts img')) { im.tabIndex = 0; im.style.cursor = 'zoom-in'; }
+  document.addEventListener('keydown', e => {
+    if (!box.hidden && e.key === 'Escape') close();
+    const im = e.target.closest && e.target.closest('.plate img, .plan img, .cuts img');
+    if (im && box.hidden && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(im.currentSrc || im.src, im.alt, im); }
+  });
+  document.getElementById('zclose').addEventListener('click', close);
+  box.addEventListener('wheel', e => { e.preventDefault(); zoomAt(s * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); }, { passive: false });
+  box.addEventListener('pointerdown', e => {
+    if (e.target.id === 'zclose') return;
+    box.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a.x - b.x, a.y - b.y); s0 = s; }
+    const now = Date.now(); if (pts.size === 1 && now - last < 300) zoomAt(s > 1.2 ? 1 : 2.6, e.clientX, e.clientY); last = now;
+  });
+  box.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    const p = pts.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; zoomAt(s0 * Math.hypot(a.x - b.x, a.y - b.y) / d0, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+    else if (s > 1) { x += dx; y += dy; apply(); }
+  });
+  const up = e => pts.delete(e.pointerId);
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('click', e => { if (e.target === box && s === 1) close(); });
+}
+</script>

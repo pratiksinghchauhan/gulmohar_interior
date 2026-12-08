@@ -1,0 +1,713 @@
+"""Gulmohar villa (mirrored unit, east-facing) — architecture + interior layout.
+Plan coords in feet: u = south->north (0 = south interior face, 19.55 = north interior face),
+v = rear(west)->front(east) (0 = rear interior face)."""
+import bpy, math, json, random
+from mathutils import Vector
+from lib import *
+import furn as F
+if BUDGET:   # budget version: no wall mouldings, no wall sconces
+    F.wall_mouldings = lambda *a, **k: None
+    F.sconce = lambda *a, **k: None
+    _ac = F.ac_unit   # only the two first-floor bedrooms get ACs now
+    F.ac_unit = lambda p, *a, **k: _ac(p, *a, **k) if 4.0 < p.location.z < 7.0 else None
+
+H = 3.048            # floor to floor
+FOOT = []            # footprints for 2D plans
+PLAN = dict(walls=[], windows=[], doors=[])
+
+# ================================================================ helpers
+def rects_minus(outer, holes):
+    u0, u1, v0, v1 = outer
+    us = sorted({u0, u1, *[c for h in holes for c in (h[0], h[1]) if u0 < c < u1]})
+    vs = sorted({v0, v1, *[c for h in holes for c in (h[2], h[3]) if v0 < c < v1]})
+    out = []
+    for i in range(len(us) - 1):
+        row = None
+        for j in range(len(vs) - 1):
+            cu, cv = (us[i] + us[i + 1]) / 2, (vs[j] + vs[j + 1]) / 2
+            inside = any(h[0] <= cu <= h[1] and h[2] <= cv <= h[3] for h in holes)
+            if not inside:
+                if row and abs(row[3] - vs[j]) < 1e-6: row[3] = vs[j + 1]
+                else:
+                    if row: out.append(tuple(row))
+                    row = [us[i], us[i + 1], vs[j], vs[j + 1]]
+            else:
+                if row: out.append(tuple(row)); row = None
+        if row: out.append(tuple(row))
+    return out
+
+def wall(name, u0, u1, v0, v1, fl, ops=(), h=None, m=None, z_base=0.0):
+    """Wall box with openings. ops: (a0, a1, zb_ft, zt_ft) along long axis (feet)."""
+    PLAN['walls'].append(dict(name=name, u0=u0, u1=u1, v0=v0, v1=v1, fl=fl, ops=[list(o) for o in ops], h=h))
+    M = F.P(); m = m or M['wall']
+    z0 = FLOOR_Z[fl] + z_base; z1 = FLOOR_Z[fl] + (h if h is not None else H)
+    along_u = (u1 - u0) >= (v1 - v0)
+    a0w, a1w = (u0, u1) if along_u else (v0, v1)
+    def seg(a, b, za, zb):
+        if b - a < 1e-3 or zb - za < 1e-3: return
+        if along_u: box_uv(name, a, b, v0, v1, za, zb, m)
+        else: box_uv(name, u0, u1, a, b, za, zb, m)
+    cur = a0w
+    for (a, b, zb, zt) in sorted(ops):
+        seg(cur, a, z0, z1)
+        seg(a, b, z0, FLOOR_Z[fl] + zb * FT)
+        seg(a, b, FLOOR_Z[fl] + zt * FT, z1)
+        cur = b
+    seg(cur, a1w, z0, z1)
+
+def floor_finish(u0, u1, v0, v1, fl, m, t=0.012):
+    z = FLOOR_Z[fl]
+    return box_uv('floor', u0, u1, v0, v1, z, z + t, m)
+
+def window(name, u0, u1, v0, v1, fl, sill_ft, head_ft, along='u', panes=2, sill_m=None, frame=None):
+    """Sliding aluminium window centred in wall thickness."""
+    PLAN['windows'].append(dict(name=name, u0=u0, u1=u1, v0=v0, v1=v1, fl=fl, along=along, sill=sill_ft, head=head_ft))
+    M = F.P(); fr = frame or M['alu']; gl = M['glass']
+    z0 = FLOOR_Z[fl] + sill_ft * FT; z1 = FLOOR_Z[fl] + head_ft * FT
+    sill_m = sill_m or mat('sill_stone', (0.86, 0.83, 0.78), 0.25)
+    t = 0.05
+    if along == 'u':
+        vc = (v0 + v1) / 2 * FT
+        a0, a1 = u0 * FT, u1 * FT
+        def BX(x0, x1, y0, y1, z0_, z1_, m_): bx(name, y0, y1, x0, x1, z0_, z1_, m_)
+        BX(a0, a1, v0 * FT - 0.03, v1 * FT + 0.03, z0 - 0.03, z0, sill_m)  # sill
+        for (x0, x1) in [(a0, a0 + t), (a1 - t, a1)]: BX(x0, x1, vc - 0.04, vc + 0.04, z0, z1, fr)
+        for (zz0, zz1) in [(z0, z0 + t), (z1 - t, z1)]: BX(a0, a1, vc - 0.04, vc + 0.04, zz0, zz1, fr)
+        pw = (a1 - a0) / panes
+        for i in range(panes):
+            p0 = a0 + i * pw; off = (-0.02 if i % 2 == 0 else 0.02)
+            BX(p0, p0 + 0.04, vc + off - 0.015, vc + off + 0.015, z0, z1, fr); BX(p0 + pw - 0.04, p0 + pw, vc + off - 0.015, vc + off + 0.015, z0, z1, fr)
+            BX(p0 + 0.04, p0 + pw - 0.04, vc + off - 0.004, vc + off + 0.004, z0 + t, z1 - t, gl)
+        light_area(name + '_portal', ((v0 + v1) / 2 * FT, (u0 + u1) / 2 * FT, (z0 + z1) / 2), size=((u1 - u0) * FT, z1 - z0),
+                   rot=(math.radians(90), 0, math.radians(-90 if v0 < 1 else 90)), portal=True)
+    else:
+        uc = (u0 + u1) / 2 * FT
+        a0, a1 = v0 * FT, v1 * FT
+        bx(name, a0, a1, u0 * FT - 0.03, u1 * FT + 0.03, z0 - 0.03, z0, sill_m)
+        for (x0, x1) in [(a0, a0 + t), (a1 - t, a1)]: bx(name, x0, x1, uc - 0.04, uc + 0.04, z0, z1, fr)
+        for (zz0, zz1) in [(z0, z0 + t), (z1 - t, z1)]: bx(name, a0, a1, uc - 0.04, uc + 0.04, zz0, zz1, fr)
+        pw = (a1 - a0) / panes
+        for i in range(panes):
+            p0 = a0 + i * pw; off = (-0.02 if i % 2 == 0 else 0.02)
+            bx(name, p0 + 0.04, p0 + pw - 0.04, uc + off - 0.004, uc + off + 0.004, z0 + t, z1 - t, gl)
+        light_area(name + '_portal', ((v0 + v1) / 2 * FT, uc, (z0 + z1) / 2), size=((v1 - v0) * FT, z1 - z0),
+                   rot=(math.radians(90), 0, 0 if u0 < 1 else math.radians(180)), portal=True)
+
+def door(name, u0, u1, v0, v1, fl, along='u', open_deg=0, hinge='a0', m=None, swing=1, h_ft=7.0, panel='groove'):
+    """Flush door leaf in opening; open_deg rotates around hinge."""
+    PLAN['doors'].append(dict(name=name, u0=u0, u1=u1, v0=v0, v1=v1, fl=fl, along=along, hinge=hinge, swing=swing))
+    M = F.P(); m = m or mat('door_enamel', (0.86, 0.83, 0.77), 0.3, coat=0.2)
+    z0 = FLOOR_Z[fl]; hz = h_ft * FT
+    if along == 'u':
+        hu = u0 if hinge == 'a0' else u1; length = (u1 - u0) * FT
+        piv = empty(name, W(hu, (v0 + v1) / 2, z0), 0)
+        sgn = 1 if hinge == 'a0' else -1
+        # leaf along +Y from hinge
+        bx(name + '_leaf', -0.02, 0.02, 0 if sgn > 0 else -length, length if sgn > 0 else 0, 0.01, hz, m, 0.003, 1).parent = piv
+        hx = length - 0.08 if sgn > 0 else -length + 0.08
+        for s in (-1, 1):
+            bx(name + '_h', s * 0.035 - 0.008, s * 0.035 + 0.008, hx - 0.07, hx + 0.07, 1.0, 1.02, M['brass']).parent = piv
+        if panel == 'groove':
+            for k in range(4):
+                zz = 0.35 + k * 0.48
+                for s in (-1, 1):
+                    bx(name + '_g', s * 0.021 - 0.001, s * 0.021 + 0.001, 0.12 * sgn if sgn > 0 else -length + 0.12, (length - 0.12) if sgn > 0 else -0.12, zz, zz + 0.006, mat('groove', (0.6, 0.57, 0.52), 0.6)).parent = piv
+        piv.rotation_euler.z = math.radians(open_deg * swing * sgn)
+    else:
+        hv = v0 if hinge == 'a0' else v1; length = (v1 - v0) * FT
+        piv = empty(name, W((u0 + u1) / 2, hv, z0), 0)
+        sgn = 1 if hinge == 'a0' else -1
+        bx(name + '_leaf', 0 if sgn > 0 else -length, length if sgn > 0 else 0, -0.02, 0.02, 0.01, hz, m, 0.003, 1).parent = piv
+        hx = length - 0.08 if sgn > 0 else -length + 0.08
+        for s in (-1, 1):
+            bx(name + '_h', hx - 0.07, hx + 0.07, s * 0.035 - 0.008, s * 0.035 + 0.008, 1.0, 1.02, M['brass']).parent = piv
+        piv.rotation_euler.z = math.radians(open_deg * swing * sgn)
+    return piv
+
+def place(kind, u0, u1, v0, v1, fl, facing, label=None, z=0.0, build=None, **kw):
+    """Create parent empty at rect centre; builder gets (parent, w, d)."""
+    w = (v1 - v0) if facing in ('-u', '+u') else (u1 - u0)
+    d = (u1 - u0) if facing in ('-u', '+u') else (v1 - v0)
+    p = group(kind, (u0 + u1) / 2, (v0 + v1) / 2, FLOOR_Z[fl] + z, facing)
+    FOOT.append(dict(kind=kind, label=label or '', fl=fl, u0=u0, u1=u1, v0=v0, v1=v1, facing=facing))
+    if build: build(p, w * FT, d * FT, **kw)
+    return p
+
+def cove(u0, u1, v0, v1, fl, drop=0.18, width=0.42, on=1.0, skip=()):
+    """Gypsum perimeter drop ceiling with concealed warm LED cove."""
+    if BUDGET: return   # budget: plain painted ceilings, no false ceiling
+    M = F.P(); zc = FLOOR_Z[fl] + CEIL; w = width / FT
+    led = emit_mat('cove_led', (1.0, 0.76, 0.48), 4.0 * on)
+    ua = u0 + w if 's' not in skip else u0; ub = u1 - w if 'n' not in skip else u1
+    sides = {'s': (u0, u0 + w, v0, v1), 'n': (u1 - w, u1, v0, v1), 'r': (ua, ub, v0, v0 + w), 'f': (ua, ub, v1 - w, v1)}
+    for k, (a, b, c, d) in sides.items():
+        if k in skip: continue
+        box_uv('cove', a, b, c, d, zc - drop, zc, M['ceiling'])
+    # inner lip + led strip
+    iu0, iu1, iv0, iv1 = u0 + w, u1 - w, v0 + w, v1 - w
+    for (a, b, c, d) in [(iu0 - 0.05, iu0, iv0, iv1), (iu1, iu1 + 0.05, iv0, iv1), (iu0, iu1, iv0 - 0.05, iv0), (iu0, iu1, iv1, iv1 + 0.05)]:
+        box_uv('cove_lip', a, b, c, d, zc - drop - 0.0, zc - drop + 0.05, M['ceiling'])
+    if on:
+        for (a, b, c, d) in [(iu0 + 0.02, iu0 + 0.06, iv0, iv1), (iu1 - 0.06, iu1 - 0.02, iv0, iv1), (iu0, iu1, iv0 + 0.02, iv0 + 0.06), (iu0, iu1, iv1 - 0.06, iv1 - 0.02)]:
+            box_uv('cove_led', a, b, c, d, zc - drop + 0.03, zc - drop + 0.035, led)
+
+def skirting(segments, fl, m=None, h=0.09):
+    """segments: list of (u0,u1,v0,v1) thin boxes."""
+    m = m or mat('skirting', (0.86, 0.83, 0.77), 0.35)
+    for (a, b, c, d) in segments:
+        box_uv('skirt', a, b, c, d, FLOOR_Z[fl], FLOOR_Z[fl] + h, m)
+
+def room_skirt(u0, u1, v0, v1, fl, gaps=()):
+    t = 0.04
+    segs = [(u0, u1, v0, v0 + t), (u0, u1, v1 - t, v1), (u0, u0 + t, v0, v1), (u1 - t, u1, v0, v1)]
+    skirting(segs, fl)
+
+def stairs(fl, on_mat=None):
+    """Dog-leg stair: flight1 along -u (u 9.05 -> 3.25) at v 10.4-14.0, landing u0-3.25, flight2 along +v (14.2 -> 19.4) at u 0-3.35."""
+    M = F.P(); z0 = FLOOR_Z[fl]; r = H / 16
+    tread_m = on_mat or mat('stair_stone', (0.88, 0.85, 0.80), 0.25, bump_noise=0.02)
+    soffit = M['wall']
+    d1 = (9.05 - 3.25) / 7
+    for i in range(7):
+        ua, ub = 9.05 - (i + 1) * d1, 9.05 - i * d1
+        zt = z0 + (i + 1) * r
+        box_uv('tread', ua, ub + 0.08, 10.4, 14.0, zt - 0.035, zt, tread_m, 0.004, 2)
+        box_uv('riser', ub - 0.02, ub, 10.4, 14.0, zt - r, zt - 0.035, tread_m)
+    # landing
+    box_uv('landing', 0, 3.25, 10.4, 14.2, z0 + 8 * r - 0.17, z0 + 8 * r, tread_m)
+    d2 = (19.4 - 14.2) / 7
+    for j in range(7):
+        va, vb = 14.2 + j * d2, 14.2 + (j + 1) * d2
+        zt = z0 + 8 * r + (j + 1) * r
+        box_uv('tread', 0, 3.35, va - 0.08, vb, zt - 0.035, zt, tread_m, 0.004, 2)
+        box_uv('riser', 0, 3.35, va, va + 0.02, zt - r, zt - 0.035, tread_m)
+    # sloped soffits
+    L1 = math.hypot((9.05 - 3.25) * FT, 8 * r); a1 = math.atan2(8 * r, (9.05 - 3.25) * FT)
+    s = bx('soffit1', -L1 / 2, L1 / 2, -(14.0 - 10.4) * FT / 2, (14.0 - 10.4) * FT / 2, -0.08, 0.08, soffit)
+    s.location = W((9.05 + 3.25) / 2, 12.2, z0 + 4 * r - 0.14); s.rotation_euler = (0, a1, math.radians(90))
+    L2 = math.hypot((19.4 - 14.2) * FT, 8 * r); a2 = math.atan2(8 * r, (19.4 - 14.2) * FT)
+    s = bx('soffit2', -L2 / 2, L2 / 2, -3.35 * FT / 2, 3.35 * FT / 2, -0.09, 0.09, soffit)
+    s.location = W(3.35 / 2, (14.2 + 19.4) / 2, z0 + 12 * r - 0.14); s.rotation_euler = (0, -a2, 0)
+    # railing: teak handrail + champagne balusters
+    rail = M['teak']; bal = M['brass_brushed']
+    for i in range(14):
+        uu = 9.0 - i * (9.0 - 3.4) / 13
+        zt = z0 + (min(7, (9.05 - uu) / d1) + 0.5) * r
+        box_uv('baluster', uu - 0.03, uu + 0.03, 13.88, 13.94, zt, zt + 0.92, bal)
+    hl = math.hypot((9.0 - 3.4) * FT, 7 * r)
+    o = bx('handrail1', -hl / 2, hl / 2, -0.03, 0.03, -0.025, 0.025, rail, 0.01, 2)
+    o.location = W((9.0 + 3.4) / 2, 13.91, z0 + 4 * r + 0.92); o.rotation_euler = (0, 0, 0)
+    o.rotation_euler = (math.atan2(7 * r, (9.0 - 3.4) * FT), 0, math.radians(90))
+    for j in range(10):
+        vv = 14.3 + j * (19.3 - 14.3) / 9
+        zt = z0 + 8 * r + ((vv - 14.2) / d2 + 0.5) * r
+        box_uv('baluster', 3.29, 3.35, vv - 0.03, vv + 0.03, zt, zt + 0.92, bal)
+    hl2 = math.hypot((19.3 - 14.3) * FT, 7 * r)
+    o = bx('handrail2', -hl2 / 2, hl2 / 2, -0.03, 0.03, -0.025, 0.025, rail, 0.01, 2)
+    o.location = W(3.32, (14.3 + 19.3) / 2, z0 + 12 * r + 0.92); o.rotation_euler = (0, -math.atan2(7 * r, (19.3 - 14.3) * FT), 0)
+
+# ================================================================ BUILD
+def build(day=True, evening=False):
+    random.seed(7)
+    M = F.P()
+    on = 1.0 if evening else 0.35
+    floor_m = marble_floor_mat('floor_marble', tile=(4.0, 2.0))          # 600x1200 (2'x4') laid along the length
+    bath_floor = tiled_tex_mat('bath_floor', 'marble_01', tile=(2.0, 2.0), tex_scale=0.9, tint=(1.0, 0.96, 0.9), rough=0.6)
+    bath_wall = marble_floor_mat('bath_wall', tile=(2.0, 4.0), base=(0.90, 0.87, 0.82), vein=(0.70, 0.66, 0.60), gloss=0.12)
+    deck = tiled_tex_mat('deck_tile', 'teak_veneer', tile=(0.66, 4.0), tex_scale=0.8, tint=(0.95, 0.82, 0.68), rough=0.6, grout=(0.3, 0.27, 0.24), joint_mm=4)
+    park = tiled_tex_mat('parking_tile', 'granite_tile', tile=(2.0, 2.0), tex_scale=1.2, tint=(1.4, 1.4, 1.38), rough=0.7)
+    grass = mat('grass', tex='leafy_grass', scale=1.5, rough=0.95, nor=1.0, tint=(0.85, 1.0, 0.75))
+    paver = tiled_tex_mat('stone_paver', 'stone_pavers', tile=(2.0, 2.0), tex_scale=1.0, tint=(1.5, 1.45, 1.38), rough=0.8)
+    travert = M['cab_ivory'] if BUDGET else M['travertine']
+
+    # ------------------------------------------------ ground & surroundings
+    set_coll('site')
+    box_uv('ground', -40, 60, -60, 90, -0.30, -0.02, grass)
+    box_uv('plot_slab', -0.85, 20.4, -0.75, 41, -0.30, 0.0, mat('plinth', (0.7, 0.68, 0.64), 0.8))
+    # neighbours (row villas) — simple masses with plaster
+    nb = mat('neighbour', (0.82, 0.79, 0.74), 0.85)
+    box_uv('nb_s', -22.5, -0.85, -0.75, 40.5, 0, 9.2, nb)
+    box_uv('nb_n', 20.4, 42.5, -0.75, 40.5, 0, 9.2, nb)
+    # villament: shared side walls continue as boundary walls along the backyard
+    box_uv('by_wall_s', -0.85, 0, -9.3, -0.75, 0, 1.9, mat('boundary', (0.80, 0.77, 0.71), 0.9))
+    box_uv('by_wall_n', 19.55, 20.4, -9.3, -0.75, 0, 1.9, mat('boundary', (0.80, 0.77, 0.71), 0.9))
+    # rear boundary wall with creeper colour
+    box_uv('rear_wall', -0.85, 20.4, -9.3, -8.6, 0, 1.9, mat('boundary', (0.80, 0.77, 0.71), 0.9))
+    # trees beyond (tea-estate greenery in the distance comes from HDRI)
+    for (u, v, h) in [(4, -14, 6.0), (14, -16, 7.5), (26, 52, 6.5), (-6, 55, 7.0), (10, 58, 8.0), (30, -12, 6.0)]:
+        import_model('island_tree_02', W(u, v, 0), random.uniform(0, 6), target_h=h)
+
+    # ================================================== GROUND FLOOR
+    set_coll('GF')
+    # exterior walls
+    wall('gf_S', -0.85, 0, -0.75, 41, 0)
+    wall('gf_N', 19.55, 20.4, -0.75, 35.35, 0)
+    wall('gf_rear', 0, 19.55, -0.75, 0, 0, ops=[(1.65, 8.45, 1.5, 7.0), (12.95, 14.45, 3.5, 7.0), (15.15, 17.25, 0, 7.0)])
+    wall('gf_front', 8.25, 19.55, 34.6, 35.35, 0, ops=[(9.55, 12.55, 0, 7.5), (12.95, 18.35, 2.25, 7.0)])
+    # interior partitions
+    wall('kit_bed', 12.3, 12.7, 0, 10.0, 0)
+    wall('bed_front', 0, 12.3, 10.0, 10.4, 0, ops=[(9.25, 12.25, 0, 7.0)])
+    wall('toil_rear', 0, 8.65, 19.4, 19.8, 0, ops=[(5.8, 8.25, 0, 7.0)])
+    wall('toil_front', 0, 8.25, 24.2, 24.6, 0)
+    wall('liv_park', 8.25, 8.65, 19.4, 34.6, 0)
+    # windows / doors
+    window('w_gbed', 1.65, 8.45, -0.75, 0, 0, 1.5, 7.0, 'u', panes=3)
+    window('w_kit', 12.95, 14.45, -0.75, 0, 0, 3.5, 7.0, 'u')
+    window('w_liv', 12.95, 18.35, 34.6, 35.35, 0, 2.25, 7.0, 'u', panes=3)
+    door('d_gbed', 9.25, 12.25, 10.0, 10.4, 0, 'u', open_deg=0, hinge='a1')
+    door('d_gtoil', 5.8, 8.25, 19.4, 19.8, 0, 'u', open_deg=0)
+    door('d_kback', 15.15, 17.25, -0.75, 0, 0, 'u', open_deg=0, m=mat('alu_glass_door', (0.62, 0.56, 0.46), 0.35, metal=1.0))
+    main = door('d_main', 9.55, 12.55, 34.6, 35.35, 0, 'u', open_deg=0, hinge='a0', h_ft=7.5, m=M['teak'], panel=None)
+    # main door brass inlay lines
+    for k in range(5):
+        box_uv('md_inlay', 9.8 + k * 0.55, 9.84 + k * 0.55, 34.58, 34.6, 0.15, 2.1, M['brass'])
+    # floors
+    for r in [(0, 12.3, 0, 10.0), (12.7, 19.55, 0, 10.4), (8.65, 19.55, 10.4, 34.6), (3.35, 8.65, 14.0, 19.4)]:
+        floor_finish(*r, 0, floor_m)
+    floor_finish(0, 8.25, 19.8, 24.2, 0, bath_floor)
+    floor_finish(0, 8.25, 24.6, 41.0, 0, park)
+    floor_finish(8.65, 19.55, 35.35, 41.0, 0, paver)
+    floor_finish(0, 19.55, -8.6, -0.75, 0, grass, t=0.005)
+    # slab above GF (= 1F floor), with void + stair hole
+    holes = [(14.65, 19.55, 11.2, 20.0), (0, 9.05, 10.4, 14.2), (0, 3.35, 14.2, 19.4)]
+    for r in rects_minus((-0.85, 20.4, -0.75, 40.45), holes):
+        box_uv('slab1', *r, CEIL, H, M['ceiling'])
+    stairs(0)
+    # coves
+    cove(8.65, 19.55, 20.6, 34.6, 0, on=on, skip=('r',))      # living
+    cove(12.7, 19.55, 0.0, 10.0, 0, on=0)                     # (kitchen: flat)
+    # living downlights
+    for (u, v) in [(11.0, 24.5), (11.0, 30.0), (17.5, 24.0), (17.5, 30.0)]:
+        F.downlight(W(u, v, CEIL - 0.19), energy=30 * on * 2)
+    room_skirt(8.65, 19.55, 22.0, 34.6, 0)
+
+    # ---------------- LIVING
+    place('rug', 11.3, 18.8, 22.7, 30.7, 0, '-u', 'Rug 8x7.5', build=lambda p, w, d: F.rug(p, w, d, border=M['camel']))
+    place('sofa', 16.3, 19.5, 22.6, 30.4, 0, '-u', '3-seater sofa 7\'10"', build=lambda p, w, d: F.sofa(p, w, d))
+    place('coffee', 13.0, 15.2, 25.6, 29.4, 0, '-u', ('Oval coffee table' if BUDGET else 'Travertine oval coffee table'), build=lambda p, w, d: F.coffee_table_oval(p, w, d))
+    place('armchair', 12.5, 15.1, 22.4, 25.0, 0, '+v', 'Armchair', build=lambda p, w, d: F.armchair(p, w, d, fab=M['sage']))
+    place('armchair', 13.1, 15.7, 30.9, 33.5, 0, '-v', 'Armchair', build=lambda p, w, d: F.armchair(p, w, d, fab=M['sage']))
+    if not BUDGET:
+        st = place('side', 15.8, 17.0, 31.0, 32.2, 0, '-u', 'Side table', build=lambda p, w, d: F.side_table(p))
+        F.table_lamp(group('lamp', 16.4, 31.6, 0.55, '-u'), on=on)
+    # TV wall: travertine cladding + fluted floating console + TV
+    if not BUDGET: box_uv('tv_clad', 8.65, 8.75, 22.6, 31.0, 0.0, CEIL, travert)
+    place('tv_console', 8.75, 10.05, 23.4, 30.2, 0, '+u', 'Wall-hung TV unit (laminate)' if BUDGET else 'Floating TV console (fluted oak)', build=lambda p, w, d: F.floating_console(p, w, d, slats=not BUDGET))
+    F.tv(group('tv', 8.78, 26.8, 0, '+u'), w=1.45, h=0.83, z=1.0)
+    # entry: slim console + arched mirror
+    place('entry_console', 8.65, 9.4, 31.2, 33.6, 0, '+u', 'Slim shoe console 9"', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.82, body=M['oak'], top=travert, door_w=0.36, toe=0.0))
+    import_model('ornate_mirror_01', W(8.70, 32.4, 1.0), math.radians(180), target_h=1.05)
+    import_model('brass_vase_02', W(9.0, 31.8, 0.83), 0, target_h=0.42)
+    # corner by the front window (pooja moved to the top-floor pooja room): console + tall plant
+    if not BUDGET:
+        place('console', 18.5, 19.55, 31.0, 33.4, 0, '-u', 'Console + plant', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.80, body=M['oak'], top=travert, door_w=0.40, drawers=True, toe=0.0))
+        import_model('brass_vase_02', W(19.0, 31.7, 0.80), 0, target_h=0.42)
+    import_model('pachira_aquatica_01', W(18.7, 34.0, 0.0), 1.1, target_h=1.7)
+    # curtains front window
+    # window is u 12.95-18.35; main door u 9.55-12.55 must stay clear; console starts at u 18.5
+    cp = group('curt', 15.42, 34.35, 0, '-v'); F.curtain(cp, 5.5 * FT, 2.3, sheer=True)
+    cp2 = group('curt', 13.35, 34.22, 0, '-v'); F.curtain(cp2, 0.42, 2.3, sheer=False, rod=False)
+    cp3 = group('curt', 17.5, 34.22, 0, '-v'); F.curtain(cp3, 0.42, 2.3, sheer=False, rod=False)
+    # art above sofa (gold-framed landscape) + plant
+    import_model('fancy_picture_frame_01', W(19.5, 26.5, 1.30), 0, target_w=1.1)
+    import_model('pachira_aquatica_01', W(18.6, 21.2, 0.0), 0.3, target_h=1.9)
+    import_model('ceramic_vase_04', W(13.6, 27.2, 0.40), 0, target_h=0.25)
+    import_model('book_encyclopedia_set_01', W(14.4, 28.0, 0.40), 0.4, target_w=0.30)
+    F.ac_unit(group('ac', 15.6, 34.45, 2.33, '-v'))
+    F.ceiling_fan(group('fan', 14.1, 27.5, 0, '-u'), CEIL - 0.19, drop=0.25)
+
+    # ---------------- DINING (under the 3-storey void)
+    if not BUDGET: place('crockery', 18.4, 19.55, 10.6, 13.1, 0, '-u', 'Crockery display (glass)', build=lambda p, w, d: F.tall_glass_cabinet(p, w, d, h=2.45, lit=True))
+    place('sideboard', 18.3, 19.55, 13.1, 19.1, 0, '-u', 'Crockery sideboard (drawers)', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.88, body=M['cab_ivory'], top=travert, door_w=0.46, drawers=True, toe=0.12))
+    if not BUDGET:
+        place('crockery', 18.4, 19.55, 19.1, 21.6, 0, '-u', 'Crockery display (glass)', build=lambda p, w, d: F.tall_glass_cabinet(p, w, d, h=2.45, lit=True))
+        box_uv('void_clad', 19.45, 19.55, 10.6, 21.6, 0.88, 9.0, travert)
+    import_model('fancy_picture_frame_01', W(19.36, 16.1, 1.55), 0, target_w=1.3)
+    import_model('brass_vase_01', W(18.9, 14.0, 0.88), 0, target_h=0.5)
+    import_model('ceramic_vase_01', W(18.9, 18.1, 0.88), 0, target_h=0.4)
+    place('dining_table', 13.2, 16.2, 14.0, 20.0, 0, '-u', '6-seater dining 6x3', build=lambda p, w, d: F.dining_table(p, w, d))
+    for vv in (15.0, 17.0, 19.0):
+        place('dchair', 16.25, 17.95, vv - 0.82, vv + 0.82, 0, '-u', 'Chair', build=lambda p, w, d: F.dining_chair(p))
+        place('dchair', 11.45, 13.15, vv - 0.82, vv + 0.82, 0, '+u', 'Chair', build=lambda p, w, d: F.dining_chair(p))
+    import_model('ceramic_vase_02', W(14.7, 16.4, 0.76), 0, target_h=0.32)
+    import_model('wooden_bowl_01', W(14.7, 17.8, 0.76), 0, target_w=0.32)
+    if BUDGET:   # three simple pendants instead of the cascade
+        F.cascade_chandelier(group('chand', 15.45, 17.0, 0, '-u'), top_z=8.9, bottom_z=1.75, spread=(1.1, 0.05), n=3, on=max(on, 0.6))
+    else:
+        F.cascade_chandelier(group('chand', 15.45, 17.0, 0, '-u'), top_z=8.9, bottom_z=1.62, spread=(1.6, 0.42), n=21, on=max(on, 0.6))
+    # dining downlights at edges
+    for (u, v) in [(11.0, 12.0), (11.0, 21.0)]:
+        F.downlight(W(u, v, CEIL), energy=35 * on * 2)
+
+    # ---------------- KITCHEN (semi-open, fluted glass partition)
+    gl = M['fluted']; fr = M['alu']
+    for (a, b) in [(12.7, 14.4), (17.0, 19.55)]:
+        box_uv('kp_glass', a, b, 10.16, 10.22, 0.05, CEIL - 0.05, gl)
+    for u in (12.7, 14.4, 17.0, 19.5):
+        box_uv('kp_frame', u, u + 0.08, 10.12, 10.26, 0, CEIL, fr)
+    box_uv('kp_top', 12.7, 19.55, 10.12, 10.26, CEIL - 0.06, CEIL, fr)
+    box_uv('kp_slide', 15.3, 17.0, 10.28, 10.34, 0.05, CEIL - 0.06, gl)   # sliding panel half open
+    for u in (15.3, 16.95):
+        box_uv('kp_sframe', u, u + 0.05, 10.27, 10.35, 0, CEIL - 0.05, fr)
+    place('k_north', 17.55, 19.55, 0.0, 7.5, 0, '-u', 'Hob counter 7\'6" (drawers)', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.86, drawers=True, hob_at=4.75 * FT - w / 2 + 0.0, door_w=0.6))
+    place('k_wall1', 18.4, 19.55, 0.0, 3.3, 0, '-u', '', build=lambda p, w, d: F.wall_cabinets(p, w, d, z0=1.42, glass_idx=(0,)))
+    place('k_wall2', 18.4, 19.55, 6.2, 7.5, 0, '-u', '', build=lambda p, w, d: F.wall_cabinets(p, w, d, z0=1.42))
+    F.chimney_hood(group('hood', 18.7, 4.75, 0, '-u'), w=0.9, z0=1.55)
+    place('fridge', 17.15, 19.55, 7.6, 9.95, 0, '-u', 'Fridge (end of run)', build=lambda p, w, d: F.fridge(p, 0.70, 0.70, 1.85))
+    place('fridge_loft', 17.15, 19.55, 7.55, 10.0, 0, '-u', '', z=1.92, build=lambda p, w, d: F.wardrobe(p, w, d, h=CEIL - 1.92, loft=0.0, door_w=0.4))
+    place('k_rear', 12.7, 15.0, 0.0, 2.0, 0, '+v', 'Sink + RO', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.86, sink_at=0.0, door_w=0.35))
+    place('k_south_base', 12.7, 14.2, 2.0, 5.2, 0, '+u', 'Appliance counter (microwave, air fryer)', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.86, door_w=0.48))
+    place('k_south_wall', 12.7, 13.85, 2.0, 5.2, 0, '+u', '', build=lambda p, w, d: F.wall_cabinets(p, w, d, z0=1.42))
+    place('k_pantry', 12.7, 14.2, 5.2, 10.0, 0, '+u', 'Tall pantry 18" deep', build=lambda p, w, d: F.wardrobe(p, w, d, h=CEIL, loft=0.5, body=M['cab_sage'], door_w=0.37))
+    # backsplash
+    bs = tiled_tex_mat('backsplash', 'white_plaster_02', tile=(1.0, 0.25), tex_scale=0.5, tint=(1.35, 1.32, 1.24), desat=True, rough=0.15, grout=(0.82, 0.80, 0.76), axes='XZ', joint_mm=2, nor=0.3)
+    box_uv('backsplash', 19.53, 19.55, 0.0, 7.5, 0.86, 1.42, bs)
+    bs2 = tiled_tex_mat('backsplash2', 'white_plaster_02', tile=(1.0, 0.25), tex_scale=0.5, tint=(1.35, 1.32, 1.24), desat=True, rough=0.15, grout=(0.82, 0.80, 0.76), axes='YZ', joint_mm=2, nor=0.3)
+    box_uv('backsplash', 12.7, 15.05, 0.0, 0.02, 0.86, 1.06, bs2)
+    # appliances on counter
+    mw = group('microwave', 13.35, 2.95, 0.88, '+u')
+    F.B(mw, 'mw', -0.25, 0.25, -0.19, 0.19, 0, 0.29, M['black'], 0.01, 2); F.B(mw, 'mwd', -0.23, 0.12, -0.195, -0.19, 0.03, 0.26, M['screen'])
+    af = group('airfryer', 13.35, 4.4, 0.88, '+u'); F.C(af, 'af', 0.14, 0.32, 0, 0, 0, M['black'], r2=0.12)
+    ro = group('ro', 14.75, 0.15, 1.15, '+v'); F.B(ro, 'ro', -0.13, 0.13, -0.1, 0.1, 0, 0.45, M['white'], 0.02, 3)
+    import_model('potted_plant_04', W(13.0, 0.5, 0.88), 0, target_h=0.25)
+    import_model('jug_01', W(18.9, 1.3, 0.88), 0, target_h=0.22)
+    for (u, v) in [(15.8, 2.5), (15.8, 7.0)]:
+        F.downlight(W(u, v, CEIL), energy=30 * on * 2)
+
+    # ---------------- GUEST BEDROOM (model frame SW = real NW, ground floor)
+    room_skirt(0, 12.3, 0, 10.0, 0)
+    cove(0, 12.3, 0, 10.0, 0, on=on)
+    place('bed', 1.55, 7.95, 3.0, 10.0, 0, '-v', ('King box-storage bed (head east)' if BUDGET else 'King bed w/ hydraulic storage (head east)'), build=lambda p, w, d: F.bed(p, 1.83, 1.98, throw=M['navy']))
+    place('ns', 0.1, 1.5, 8.5, 9.9, 0, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
+    place('ns', 8.0, 9.2, 8.5, 9.9, 0, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
+    F.table_lamp(group('l', 0.8, 9.2, 0.52, '-v'), on=on); F.table_lamp(group('l', 8.6, 9.2, 0.52, '-v'), on=on)
+    place('wardrobe', 10.3, 12.3, 0.2, 7.0, 0, '-u', ('Wardrobe 7ft' if BUDGET else 'Wardrobe 7ft + loft'), build=lambda p, w, d: F.wardrobe(p, w, d, h=2.13 if BUDGET else 2.85, loft=0.0 if BUDGET else 0.55))
+    place('bench', 3.1, 6.4, 1.4, 2.7, 0, '-v', 'Bench', build=lambda p, w, d: F.B(p, 'bench', -w / 2, w / 2, -d / 2, d / 2, 0.15, 0.45, M['camel'], 0.04, 4))
+    F.wall_mouldings(group('mould', 4.6, 10.0, 0, '-v'), 9.0 * FT, CEIL - 0.2)
+    cp = group('curt', 0.2, 5.05, 0, '+v'); cp.location = W(5.05, 0.22, 0); cp.rotation_euler.z = math.radians(90); F.curtain(cp, 7.2 * FT, 2.3)
+    F.ac_unit(group('ac', 5.0, 0.0, 2.33, '+v'))
+    F.ceiling_fan(group('fan', 6.0, 5.0, 0, '-u'), CEIL - 0.18)
+    import_model('hanging_picture_frame_02', W(0.05, 5.0, 1.5), 0, target_w=0.8)
+
+    # ---------------- UNDER-STAIR UTILITY + LAUNDRY + INVERTER
+    body = M['oak']
+    # flight-1 face (v=14.0): 3 sloped-height pull-outs
+    for (a, b, hh, lab) in [(3.35, 5.3, 0.74, 'Deep pull-out: dinner sets / big vessels'), (5.3, 7.2, 0.27, 'Low pull-out: festive/ occasional items')]:
+        p = place('ustair', a, b, 10.45, 14.0, 0, '+v', lab)
+        F.B(p, 'us_body', -(b - a) * FT / 2, (b - a) * FT / 2, -(14.0 - 10.45) * FT / 2, (14.0 - 10.45) * FT / 2, 0, hh, body)
+        F.shaker_door(p, -(b - a) * FT / 2 + 0.003, (b - a) * FT / 2 - 0.003, 0.05, hh - 0.01, -(14.0 - 10.45) * FT / 2, body, handle_side='right', handle_v='mid')
+    # under landing/flight-2 face (u=3.35): inverter cabinet with louvered doors
+    p = place('inverter', 0.05, 3.35, 14.2, 16.9, 0, '+u', 'Inverter + batteries (louvered)')
+    w_ = 2.7 * FT
+    F.B(p, 'inv_body', -w_ / 2, w_ / 2, -0.5, 0.5, 0, 1.30, body)
+    for k in range(13):
+        z = 0.12 + k * 0.088
+        o = F.B(p, 'louvre', -w_ / 2 + 0.03, w_ / 2 - 0.03, -0.52, -0.50, z, z + 0.05, body); o.rotation_euler.x = math.radians(35)
+    # laundry tall unit (u 3.35-5.6, v 16.9-19.4), washing machine visible
+    p = place('laundry', 3.35, 5.6, 16.9, 19.4, 0, '+u', 'Laundry: front-load W/M + detergent cabinet')
+    lw, ld = 2.4 * FT, 2.25 * FT
+    F.B(p, 'lu_side', -lw / 2, -lw / 2 + 0.02, -ld / 2, ld / 2, 0, CEIL, body); F.B(p, 'lu_side2', lw / 2 - 0.02, lw / 2, -ld / 2, ld / 2, 0, CEIL, body)
+    F.B(p, 'lu_top', -lw / 2, lw / 2, -ld / 2, ld / 2, 0.88, 0.92, M['quartz'])
+    F.B(p, 'wm', -0.30, 0.30, -0.28, 0.30, 0.0, 0.85, M['white'], 0.02, 3)
+    F.C(p, 'wm_door', 0.16, 0.03, 0, -0.30, 0.48, mat('wm_glass', (0.2, 0.2, 0.22), 0.05, metal=0.5), rot=(math.radians(90), 0, 0)).location = (0, -0.29, 0.48)
+    F.shaker_door(p, -lw / 2 + 0.02, 0, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='right')
+    F.shaker_door(p, 0, lw / 2 - 0.02, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='left')
+    # GF toilet fixtures (common)
+    bathroom_fixtures(0, 8.25, 19.8, 24.2, 0, wc=(3.35, 4.95, '-v'), basin=(6.55, 8.05, '-v'), shower=(0, 2.35, 'u'), bath_wall=bath_wall)
+
+    # ---------------- BACKYARD: covered wet kitchen + garden
+    set_coll('backyard')
+    floor_finish(12.3, 19.55, -8.6, -0.75, 0, paver, t=0.02)
+    place('wet_kitchen', 12.6, 19.4, -8.5, -6.5, 0, '+v', ('Wet kitchen: utensil sink + drying' if BUDGET else 'Wet kitchen: utensil sink + dishwasher + drying'), build=lambda p, w, d: F.base_cabinets(p, w, d, 0.86, body=M['cab_sage'], sink_at=-0.45, door_w=0.5))
+    for (u, v) in [(12.4, -8.5), (19.4, -8.5), (12.4, -1.0), (19.4, -1.0)]:
+        box_uv('perg_post', u - 0.2, u + 0.2, v, v + 0.4, 0, 2.6, M['teak'])
+    for k in range(16):
+        u = 12.3 + k * 0.48
+        box_uv('perg_slat', u, u + 0.15, -8.6, -0.75, 2.6, 2.75, M['teak'])
+    box_uv('perg_roof', 12.3, 19.6, -8.6, -0.75, 2.76, 2.78, glass_mat('polycarb', color=(0.97, 0.97, 0.95), rough=0.15))
+    for k in range(5):
+        import_model('shrub_02', W(1.5 + k * 2.2, -8.0, 0), random.uniform(0, 6), target_h=1.1)
+    import_model('pachira_aquatica_01', W(10.8, -7.6, 0), 0, target_h=2.1)
+    for k in range(5):
+        box_uv('step_stone', 5.0, 7.0, -7.5 + k * 1.4, -6.5 + k * 1.4, 0, 0.03, paver)
+    if not BUDGET: place('swing_bench', 1.0, 3.6, -7.8, -3.0, 0, '+u', 'Garden bench', build=lambda p, w, d: F.sofa(p, w, d, h=0.75, fab=M['linen'], legs=M['teak'], n_seat=2, arm=0.08))
+
+    # ================================================== FIRST FLOOR
+    set_coll('1F')
+    wall('ff_S', -0.85, 0, -0.75, 40.45, 1)
+    wall('ff_N', 19.55, 20.4, -0.75, 40.45, 1)
+    wall('ff_rear', 0, 19.55, -0.75, 0, 1, ops=[(3.15, 8.85, 1.5, 7.0), (15.05, 18.55, 5.0, 7.0)])
+    wall('ff_front', 8.75, 19.55, 39.7, 40.45, 1, ops=[(9.35, 15.15, 1.5, 7.0)])
+    window('w_par', 3.15, 8.85, -0.75, 0, 1, 1.5, 7.0, 'u', panes=3)
+    window('w_t1', 15.05, 18.55, -0.75, 0, 1, 5.0, 7.0, 'u')
+    window('w_mas', 9.35, 15.15, 39.7, 40.45, 1, 1.5, 7.0, 'u', panes=3)
+    wall('t1_part', 12.95, 13.25, 0, 6.0, 1)
+    wall('t1_bot', 13.25, 19.55, 5.6, 6.0, 1, ops=[(13.65, 15.85, 0, 7.0)])
+    wall('dr_stub', 12.95, 13.45, 9.2, 10.8, 1)
+    wall('par_front', 0, 12.95, 10.3, 10.8, 1, ops=[(9.65, 12.65, 0, 7.0)])
+    wall('dr_front', 12.95, 19.55, 10.8, 11.2, 1)
+    wall('lounge_stair', 8.95, 9.15, 10.8, 15.0, 1)
+    wall('mas_rear', 12.65, 19.55, 20.0, 20.4, 1)
+    wall('mas_south', 8.75, 9.15, 20.0, 39.7, 1, ops=[(30.3, 32.4, 0, 7.0), (32.9, 35.0, 0, 7.0)])
+    wall('st_front', 0, 8.75, 26.1, 26.6, 1)
+    wall('t2_front', 0, 8.75, 32.4, 32.9, 1, ops=[(2.55, 6.55, 5.0, 7.0)])
+    wall('stair_mas', 8.75, 9.15, 15.0, 20.0, 1, h=0.0)  # (open)
+    door('d_par', 9.65, 12.65, 10.3, 10.8, 1, 'u', open_deg=0, hinge='a0')       # re-hinged (recommendation)
+    door('d_mas', 9.15, 12.65, 20.0, 20.4, 1, 'u', open_deg=0, hinge='a0', swing=1)
+    door('d_mtoil', 8.75, 9.15, 30.3, 32.4, 1, 'v', open_deg=0)
+    # balcony sliding glass door
+    for (a, b) in [(32.9, 34.0), (33.9, 35.0)]:
+        box_uv('bal_glass', 8.88, 8.92, a, b, FLOOR_Z[1] + 0.05, FLOOR_Z[1] + 2.1, M['glass'])
+    for v in (32.9, 34.0, 34.95):
+        box_uv('bal_fr', 8.8, 9.05, v, v + 0.06, FLOOR_Z[1], FLOOR_Z[1] + 2.13, M['alu'])
+    # floors
+    for r in [(0, 12.95, 0, 10.3), (12.95, 19.55, 6.0, 10.8), (9.15, 14.65, 10.8, 20.0), (9.15, 19.55, 20.4, 39.7), (0, 8.95, 19.4, 26.1), (3.35, 8.95, 14.2, 19.4)]:
+        floor_finish(*r, 1, floor_m)
+    floor_finish(13.25, 19.55, 0, 5.6, 1, bath_floor)
+    floor_finish(0, 8.75, 26.6, 32.4, 1, bath_floor)
+    floor_finish(0, 8.75, 32.9, 38.0, 1, deck)
+    # balcony railing
+    for k in range(22):
+        u = 0.2 + k * 0.4
+        box_uv('bal_bal', u, u + 0.05, 37.85, 37.9, FLOOR_Z[1], FLOOR_Z[1] + 1.05, M['brass_brushed'])
+    box_uv('bal_rail', 0, 8.75, 37.8, 37.95, FLOOR_Z[1] + 1.05, FLOOR_Z[1] + 1.1, M['teak'])
+    # void glass railing at 1F (lounge edge)
+    box_uv('void_rail_glass', 14.55, 14.6, 11.2, 20.0, FLOOR_Z[1], FLOOR_Z[1] + 1.05, M['glass'])
+    box_uv('void_rail_cap', 14.5, 14.65, 11.2, 20.0, FLOOR_Z[1] + 1.05, FLOOR_Z[1] + 1.09, M['teak'])
+    box_uv('void_edge', 14.45, 14.65, 11.2, 20.0, FLOOR_Z[1] - 0.2, FLOOR_Z[1] + 0.02, M['ceiling'])
+    # slab above 1F (2F floor)
+    for r in rects_minus((-0.85, 20.4, -0.75, 40.45), [(14.65, 19.55, 11.2, 20.0), (0, 9.05, 10.4, 14.2), (0, 3.35, 14.2, 19.4)]):
+        box_uv('slab2', *r, FLOOR_Z[1] + CEIL, FLOOR_Z[2], M['ceiling'])
+    stairs(1)
+
+    # ---------------- LOUNGE (1F)
+    import_model('hanging_picture_frame_02', W(9.2, 12.9, FLOOR_Z[1] + 1.5), math.radians(180), target_w=1.0)
+    F.downlight(W(10.8, 13.0, FLOOR_Z[1] + CEIL), energy=30 * on * 2); F.downlight(W(10.8, 18.0, FLOOR_Z[1] + CEIL), energy=30 * on * 2)
+
+    # ---------------- PARENTS' BEDROOM (model frame SW = real NW, 1F)
+    room_skirt(0, 12.95, 0, 10.3, 1)
+    cove(0, 12.95, 0, 10.3, 1, on=on)
+    place('bed', 1.6, 8.0, 3.3, 10.3, 1, '-v', 'King bed w/ storage (head east)', build=lambda p, w, d: F.bed(p, 1.83, 1.98, fab=M['linen'], throw=M['sage']))
+    place('ns', 0.15, 1.55, 8.8, 10.2, 1, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
+    place('ns', 8.05, 9.45, 8.8, 10.2, 1, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
+    F.table_lamp(group('l', 0.85, 9.5, FLOOR_Z[1] + 0.52, '-v'), on=on); F.table_lamp(group('l', 8.75, 9.5, FLOOR_Z[1] + 0.52, '-v'), on=on)
+    F.wall_mouldings(group('mould', 4.8, 10.3, FLOOR_Z[1], '-v'), 9.4 * FT, CEIL - 0.2)
+    place('dresser', 11.65, 12.95, 0.6, 5.6, 1, '-u', 'Low dresser with drawers (TV later)', build=lambda p, w, d: F.floating_console(p, w, d, h=0.45, z=0.25))
+    import_model('fancy_picture_frame_01', W(12.9, 3.1, FLOOR_Z[1] + 1.45), math.radians(180), target_w=0.9)
+    if not BUDGET: place('armchair', 8.6, 11.0, 0.5, 2.9, 1, '+v', 'Armchair (morning tea)', build=lambda p, w, d: F.armchair(p, w, d, fab=M['sage']))
+    place('rug', 1.2, 8.4, 2.2, 8.6, 1, '-v', 'Rug', build=lambda p, w, d: F.rug(p, w, d))
+    place('wardrobe', 17.55, 19.55, 6.0, 10.8, 1, '-u', 'Wardrobe (dressing)', build=lambda p, w, d: F.wardrobe(p, w, d))
+    place('wardrobe', 13.45, 17.55, 8.8, 10.8, 1, '-v', 'Wardrobe (dressing)', build=lambda p, w, d: F.wardrobe(p, w, d))
+    cp = group('curt', 6.0, 0.22, FLOOR_Z[1], '+v'); cp.rotation_euler.z = math.radians(90); F.curtain(cp, 6.0 * FT, 2.3)
+    F.ac_unit(group('ac', 6.0, 0.0, FLOOR_Z[1] + 2.33, '+v'))
+    F.ceiling_fan(group('fan', 6.0, 5.0, FLOOR_Z[1], '-u'), CEIL - 0.18)
+    bathroom_fixtures(13.25, 19.55, 0, 5.6, 1, wc=(17.75, 19.55, '-u_at_n'), basin=(13.4, 15.0, '+v'), shower=None, bath_wall=bath_wall)
+
+    # ---------------- MASTER BEDROOM (model frame NE = real SE, 1F)
+    room_skirt(9.15, 19.55, 20.4, 39.7, 1)
+    cove(9.15, 19.55, 22.2, 39.7, 1, on=on)
+    F.wall_mouldings(group('mould', 19.55, 27.35, FLOOR_Z[1], '-u'), 6.6 * FT, CEIL - 0.2, cols=2)
+    place('bed', 12.35, 19.55, 24.6, 30.1, 1, '-u', 'Queen bed w/ hydraulic storage (head south, away from toilet)', build=lambda p, w, d: F.bed(p, 1.52, 1.98, head_h=1.35, fab=M['boucle'], throw=M['camel']))
+    place('ns', 18.1, 19.5, 23.0, 24.4, 1, '-u', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
+    place('ns', 18.1, 19.5, 30.3, 31.7, 1, '-u', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
+    for vv in (23.7, 31.0):
+        F.sconce(group('sconce', 19.55, vv, FLOOR_Z[1] + 1.35, '-u'), on=on)
+    place('rug', 11.4, 17.4, 23.4, 31.3, 1, '-u', 'Rug', build=lambda p, w, d: F.rug(p, w, d, border=M['sage']))
+    place('wardrobe', 12.9, 19.55, 20.4, 22.15, 1, '+v', ('Wardrobe 6\'8" (hinged)' if BUDGET else 'Sliding wardrobe 6\'8" (21" deep)'), build=lambda p, w, d: F.wardrobe(p, w, d, door_w=0.45 if BUDGET else 0.68, mirror_idx=(1,)))
+    place('wardrobe', 17.55, 19.55, 31.9, 39.65, 1, '-u', 'Wardrobe 7\'9" + loft', build=lambda p, w, d: F.wardrobe(p, w, d))
+    # fold-down wall desk between window and wardrobe (shown open)
+    fd = place('fdesk', 15.25, 17.45, 38.3, 39.7, 1, '-v', 'Fold-down wall desk (opens when needed)')
+    wd = 2.2 * FT
+    F.B(fd, 'fd_cab', -wd / 2, wd / 2, -0.13, 0.0, 0.74, 1.55, M['oak'], 0.004, 2)
+    F.B(fd, 'fd_shelf', -wd / 2 + 0.03, wd / 2 - 0.03, -0.12, -0.02, 1.10, 1.12, M['cab_ivory'])
+    F.B(fd, 'fd_top', -wd / 2, wd / 2, -0.58, -0.13, 0.725, 0.75, M['oak'], 0.004, 2)
+    for x in (-wd / 2 + 0.04, wd / 2 - 0.04):
+        F.B(fd, 'fd_arm', x - 0.008, x + 0.008, -0.45, -0.13, 0.70, 0.725, M['brass_brushed'])
+    place('dchair', 15.55, 17.15, 36.9, 38.5, 1, '+v', 'Folding chair', build=lambda p, w, d: F.dining_chair(p, fab=M['camel']))
+    import_model('classic_laptop', W(16.35, 39.25, FLOOR_Z[1] + 0.75), math.radians(-90), target_w=0.33)
+    if not BUDGET: place('armchair', 13.9, 16.5, 33.4, 36.0, 1, '-u', 'Reading chair', build=lambda p, w, d: F.armchair(p, w, d, fab=M['sage']))
+    cp = group('curt', 12.25, 39.45, FLOOR_Z[1], '-v'); F.curtain(cp, 6.4 * FT, 2.3)
+    F.ac_unit(group('ac', 16.3, 39.7, FLOOR_Z[1] + 2.33, '-v'))
+    F.ceiling_fan(group('fan', 14.4, 28.8, FLOOR_Z[1], '-u'), CEIL - 0.18)
+    # master bath
+    bathroom_fixtures(0, 8.75, 26.6, 32.4, 1, wc=(3.75, 5.15, '+v'), basin=(5.9, 8.6, '+v'), shower=(0, 3.35, 'u'), bath_wall=bath_wall, vanity=True)
+    # balcony furniture
+    place('bal_chair', 1.0, 3.4, 34.0, 36.4, 1, '+u', 'Cane chair', build=lambda p, w, d: F.armchair(p, w, d, fab=M['linen'], legs=M['teak']))
+    place('bal_chair', 5.0, 7.4, 34.0, 36.4, 1, '-u', 'Cane chair', build=lambda p, w, d: F.armchair(p, w, d, fab=M['linen'], legs=M['teak']))
+    place('side', 3.6, 4.8, 34.6, 35.8, 1, '-u', 'Tea table', build=lambda p, w, d: F.side_table(p, h=0.5))
+    import_model('tea_set_01', W(4.2, 35.2, FLOOR_Z[1] + 0.5), 0, target_w=0.3)
+    for k in range(4):
+        import_model('potted_plant_01', W(0.6 + k * 2.4, 37.3, FLOOR_Z[1]), k, target_h=0.8)
+
+    # ================================================== SECOND FLOOR
+    set_coll('2F')
+    z2 = FLOOR_Z[2]
+    wall('sf_S', -0.85, 0, -0.75, 26.5, 2)
+    wall('sf_S_par', -0.85, 0, 32.85, 38.0, 2, h=1.05)
+    wall('pj_side', -0.85, 0, 26.5, 32.85, 2)
+    wall('pj_n', 5.6, 5.95, 26.5, 32.85, 2, ops=[(27.9, 30.4, 0, 7.0)])
+    wall('pj_e', 0, 5.6, 32.5, 32.85, 2)
+    door('d_pooja', 5.6, 5.95, 27.9, 30.4, 2, 'v', open_deg=75)
+    wall('sf_N', 19.55, 20.4, -0.75, 20.4, 2)
+    wall('sf_N_par', 19.55, 20.4, 20.4, 40.45, 2, h=1.05)
+    wall('sf_rear', 0, 19.55, -0.75, 0, 2, ops=[(3.05, 8.45, 2.5, 7.0), (14.55, 18.55, 5.0, 7.0)])
+    window('w_off', 3.05, 8.45, -0.75, 0, 2, 2.5, 7.0, 'u', panes=3)
+    window('w_t3', 14.55, 18.55, -0.75, 0, 2, 5.0, 7.0, 'u')
+    wall('t3_off', 12.35, 12.75, 0, 5.4, 2, ops=[(2.6, 5.0, 0, 7.0)])
+    wall('t3_cl', 12.75, 19.55, 5.0, 5.4, 2)
+    wall('cl_stub', 12.35, 12.75, 8.9, 10.8, 2)
+    wall('off_front', 0, 12.35, 10.4, 10.8, 2, ops=[(9.25, 12.15, 0, 7.0)])
+    wall('cl_front', 12.35, 19.55, 10.4, 10.8, 2)
+    wall('cut_s', 14.25, 14.65, 10.8, 20.4, 2)
+    wall('cut_f', 14.25, 19.55, 20.0, 20.4, 2)
+    wall('stair_n', 8.95, 9.15, 10.8, 26.5, 2, ops=[(11.6, 14.8, 0, 7.0)])
+    wall('stair_f', 0, 9.15, 26.1, 26.5, 2)
+    wall('par_front', 8.75, 19.55, 39.7, 40.45, 2, h=1.05)
+    wall('par_front2', 0, 8.75, 37.6, 38.0, 2, h=1.05)
+    wall('par_step', 8.35, 8.75, 38.0, 40.45, 2, h=1.05)
+    door('d_off', 9.25, 12.15, 10.4, 10.8, 2, 'u', open_deg=0, hinge='a0')
+    for r in [(0, 12.35, 0, 10.4), (12.35, 19.55, 5.4, 10.4), (0, 8.95, 19.4, 26.1), (3.35, 8.95, 14.2, 19.4), (9.15, 14.25, 10.8, 14.8)]:
+        floor_finish(*r, 2, floor_m)
+    floor_finish(12.75, 19.55, 0, 5.0, 2, bath_floor)
+    for r in rects_minus((0, 19.55, 14.8, 40.45), [(0, 9.15, 14.8, 26.5), (14.25, 19.55, 14.8, 20.4), (0, 8.35, 38.0, 40.45), (0, 5.95, 26.5, 32.85)]):
+        floor_finish(*r, 2, deck)
+    floor_finish(0, 9.15, 10.8, 14.8, 2, deck)
+    floor_finish(0, 5.6, 26.5, 32.5, 2, floor_m)
+    # roof slab over enclosed 2F parts + skylight over void
+    for r in [(-0.85, 20.4, -0.75, 10.8), (-0.85, 9.15, 10.8, 26.5), (9.15, 14.25, 10.8, 14.8)]:
+        box_uv('roof', *r, z2 + CEIL, z2 + CEIL + 0.2, M['ceiling'])
+    box_uv('roof_cut', 14.25, 20.4, 10.8, 11.2, z2 + CEIL, z2 + CEIL + 0.2, M['ceiling'])
+    box_uv('roof_pooja', -0.85, 5.95, 26.5, 32.85, z2 + CEIL, z2 + CEIL + 0.2, M['ceiling'])
+    box_uv('skylight', 14.65, 19.55, 11.2, 20.0, z2 + CEIL + 0.15, z2 + CEIL + 0.17, glass_mat('skylight_frp', color=(0.98, 0.98, 0.96), rough=0.35))
+    light_area('sky_portal', (15.6 * FT, 17.1 * FT, z2 + CEIL + 0.1), size=(8.8 * FT, 4.9 * FT), portal=True)
+    # ---------------- OFFICE + guest/gathering
+    room_skirt(0, 12.35, 0, 10.4, 2)
+    cove(0, 12.35, 0, 10.4, 2, on=on)
+    place('desk', 7.0, 9.3, 1.8, 7.0, 2, '+u', 'Executive desk 5ft (you face NORTH)', build=lambda p, w, d: F.desk(p, w, d, top=M['oak_dark']))
+    place('ochair', 9.5, 11.3, 3.6, 5.4, 2, '-u', 'Office chair', build=lambda p, w, d: F.office_chair(p))
+    mon = group('monitor', 7.6, 4.4, z2 + 0.75, '+u')
+    F.B(mon, 'mon', -0.33, 0.33, -0.02, 0.02, 0.12, 0.50, M['black'], 0.005, 1); F.B(mon, 'mons', -0.32, 0.32, -0.023, -0.02, 0.13, 0.49, M['screen'])
+    F.C(mon, 'monst', 0.08, 0.12, 0, 0.0, 0, M['steel'])
+    import_model('desk_lamp_arm_01', W(7.5, 2.3, z2 + 0.75), 4.1, target_h=0.45)
+    import_model('potted_plant_04', W(7.7, 6.4, z2 + 0.75), 0, target_h=0.3)
+    F.wall_mouldings(group('mould', 0.0, 5.2, z2, '+u'), 10.0 * FT, CEIL - 0.2)
+    for k in range(2):
+        sh = group('shelf', 0.0, 5.2, z2 + 1.55 + k * 0.42, '+u')
+        F.B(sh, 'sh', -0.9, 0.9, -0.12, 0.12, 0, 0.035, M['walnut'])
+        import_model('book_encyclopedia_set_01', W(0.4, 4.2 + k * 1.0, z2 + 1.585 + k * 0.42), math.radians(90), target_w=0.4)
+    import_model('ceramic_vase_03', W(0.4, 6.4, z2 + 1.585), 0, target_h=0.28)
+    place('sofabed', 0.3, 5.2, 0.2, 3.1, 2, '+v', 'Sofa-cum-bed (opens to 4.5x6.5)', build=lambda p, w, d: F.sofa(p, w, d, h=0.82, fab=M['linen'], n_seat=2, pillows=[M['navy'], M['sage']]))
+    place('mirror', 2.8, 7.2, 10.32, 10.4, 2, '-v', 'Gym mirror + yoga zone')
+    box_uv('gym_mirror', 2.8, 7.2, 10.33, 10.4, z2 + 0.3, z2 + 2.1, mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0))
+    place('rug', 3.0, 6.4, 7.2, 9.8, 2, '-u', 'Yoga mat / rug', build=lambda p, w, d: F.rug(p, w, d, m=M['sage']))
+    p = place('dumbbell', 0.6, 2.6, 9.3, 10.4, 2, '-v', 'Dumbbell rack')
+    F.B(p, 'rack', -0.3, 0.3, -0.15, 0.15, 0, 0.75, M['black'])
+    cp = group('curt', 5.75, 0.22, z2, '+v'); cp.rotation_euler.z = math.radians(90); F.curtain(cp, 5.8 * FT, 2.3)
+    F.ac_unit(group('ac', 1.5, 0.0, z2 + 2.33, '+v'))
+    F.ceiling_fan(group('fan', 6.6, 5.0, z2, '-u'), CEIL - 0.18)
+    place('wardrobe', 17.55, 19.55, 5.4, 10.4, 2, '-u', 'Walk-in: hanging + shelves', build=lambda p, w, d: F.wardrobe(p, w, d))
+    place('wardrobe', 12.75, 17.55, 8.4, 10.4, 2, '-v', 'Walk-in: seasonal storage', build=lambda p, w, d: F.wardrobe(p, w, d))
+    bathroom_fixtures(12.75, 19.55, 0, 5.0, 2, wc=(17.75, 19.55, '-u_at_n'), basin=(13.0, 14.6, '+v'), shower=None, bath_wall=bath_wall)
+    # ---------------- TERRACE
+    set_coll('terrace')
+    # POOJA ROOM (2F, north-east): unit on the east wall, you face east while praying
+    pr = place('pooja', 0.45, 5.15, 31.2, 32.5, 2, '-v', 'Pooja unit (pooja room, NE)', build=lambda p, w, d: F.pooja_unit(p, w, d, on=max(on, 0.5)))
+    import_model('brass_diya_lantern', W(1.4, 31.6, z2 + 0.95), 0, target_h=0.22)
+    import_model('brass_diya_lantern', W(4.2, 31.6, z2 + 0.95), 0, target_h=0.22)
+    import_model('brass_pot_01', W(2.8, 31.7, z2 + 0.95), 0, target_h=0.16)
+    place('rug', 1.0, 4.6, 27.2, 30.6, 2, '-v', 'Prayer mat', build=lambda p, w, d: F.rug(p, w, d, border=M['camel']))
+    F.downlight(W(2.8, 29.5, z2 + CEIL), energy=40)
+    light_area('pj_fill', W(2.8, 29.0, z2 + CEIL - 0.01), size=(0.5, 0.5), energy=60 + 120 * on, color=(1.0, 0.85, 0.65))
+    # covered half of the terrace: bronze polycarbonate on a powder-coated frame (rain-proof, no seating)
+    poly = bpy.data.materials.new('polycarb')
+    _b = poly.node_tree.nodes['Principled BSDF']
+    _b.inputs['Base Color'].default_value = (0.80, 0.68, 0.52, 1); _b.inputs['Roughness'].default_value = 0.45
+    _b.inputs['Transmission Weight'].default_value = 0.55; _b.inputs['IOR'].default_value = 1.5
+    frame = mat('pc_frame', (0.30, 0.27, 0.24), 0.45, metal=0.6)
+    zc = z2 + 2.75
+    for r in [(9.15, 14.25, 14.8, 31.5), (14.25, 19.55, 20.4, 31.5), (5.95, 9.15, 26.5, 31.5)]:
+        box_uv('cover', *r, zc, zc + 0.012, poly)
+    for (u, v) in [(6.2, 31.2), (12.6, 31.2), (19.2, 31.2)]:
+        box_uv('cv_post', u - 0.17, u + 0.17, v - 0.17, v + 0.17, z2, zc, frame)
+    box_uv('cv_beam', 5.95, 19.55, 31.05, 31.4, zc - 0.18, zc, frame)
+    for k in range(7):
+        v = 15.0 + k * 2.6
+        box_uv('cv_rafter', 9.15 if v < 20.4 else 9.15, 19.55 if v >= 20.4 else 14.25, v, v + 0.12, zc - 0.12, zc, frame)
+    # clothes-drying stand under cover
+    for v in (27.3, 29.9):
+        box_uv('dry_end', 10.4, 10.48, v, v + 0.08, z2, z2 + 1.25, M['steel'])
+        box_uv('dry_end', 13.0, 13.08, v, v + 0.08, z2, z2 + 1.25, M['steel'])
+    for k in range(6):
+        u = 10.45 + k * 0.52
+        box_uv('dry_rod', u - 0.02, u + 0.02, 27.3, 30.0, z2 + 1.2, z2 + 1.24, M['steel'])
+    # planters along parapets
+    for k in range(9):
+        import_model('potted_plant_02' if k % 2 else 'potted_plant_01', W(19.1, 21.0 + k * 2.0 if k < 3 else 36.0 + (k - 3) * 0.5, z2), k, target_h=0.9)
+    for k in range(6):
+        box_uv('planter', 9.0 + k * 1.8, 10.5 + k * 1.8, 38.6, 39.6, z2, z2 + 0.45, mat('planter_stone', (0.72, 0.68, 0.62), 0.8))
+        import_model('shrub_01', W(9.75 + k * 1.8, 39.1, z2 + 0.45), k, target_h=0.6)
+    for k in range(2):
+        box_uv('herb', 0.3, 1.5, 33.3 + k * 2.2, 35.1 + k * 2.2, z2, z2 + 0.5, mat('planter_stone', (0.72, 0.68, 0.62), 0.8))
+        import_model('fern_02', W(0.9, 34.2 + k * 2.2, z2 + 0.5), k, target_h=0.45)
+    # terrace evening lights (string bulbs along pergola)
+    if evening:
+        for k in range(12):
+            sphere('bulb', 0.03, W(6.6 + k * 1.05, 30.8, z2 + 2.5), emit_mat('string_bulb', (1.0, 0.7, 0.4), 40))
+    # 2F lobby/terrace downlights
+    mirror_ns()
+    json.dump(FOOT, open('/tmp/claude-0/s/502535891025/scratchpad/viz/footprints'+SUF+'.json', 'w'))
+    json.dump(PLAN, open('/tmp/claude-0/s/502535891025/scratchpad/viz/plan'+SUF+'.json', 'w'))
+
+def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=False):
+    """Walls tiled to 7ft, wall-hung WC, basin/vanity with mirror, glass shower partition."""
+    M = F.P(); z = FLOOR_Z[fl]; tile_h = 7.0 * FT
+    # tile cladding on 4 walls (thin boxes inside)
+    t = 0.03
+    for (a, b, c, d) in [(u0, u1, v0, v0 + t), (u0, u1, v1 - t, v1), (u0, u0 + t, v0, v1), (u1 - t, u1, v0, v1)]:
+        box_uv('btile', a, b, c, d, z, z + tile_h, bath_wall)
+    # WC (wall-hung) — wc=(ua, ub, facing)
+    ua, ub, fac = wc
+    if fac == '+v':
+        p = group('wc', (ua + ub) / 2, v0 + 0.1, z, '+v')
+    elif fac == '-v':
+        p = group('wc', (ua + ub) / 2, v1 - 0.1, z, '-v')
+    else:
+        p = group('wc', u1 - 0.1, (v0 + v1) / 2 if v1 - v0 < 6 else v0 + 3.8, z, '-u')
+    p.location += Vector((0, 0, 0))
+    # in local frame: back wall at +Y... we built group facing so local -Y = front
+    F.B(p, 'wc_tank', -0.25, 0.25, -0.05, 0.03, 0.0, 1.1, bath_wall)
+    o = F.C(p, 'wc_bowl', 0.19, 0.36, 0, -0.30, 0.22, M['porcelain'], r2=0.17, verts=40); o.scale = (0.95, 1.4, 1)
+    F.B(p, 'wc_flush', -0.12, 0.12, -0.06, -0.05, 0.95, 1.05, M['brass'])
+    # basin / vanity
+    ba, bb, bf = basin
+    if bf == '+v':
+        bp = group('basin', (ba + bb) / 2, v0 + 0.03, z, '+v')
+        wid = (bb - ba) * FT
+    elif bf == '-v':
+        bp = group('basin', (ba + bb) / 2, v1 - 0.03, z, '-v'); wid = (bb - ba) * FT
+    else:
+        bp = group('basin', u1 - 0.03, (ba + bb) / 2, z, '-u'); wid = (bb - ba) * FT
+    if vanity:
+        F.B(bp, 'van', -wid / 2, wid / 2, -0.5, 0.0, 0.30, 0.82, M['oak'], 0.004, 2)
+        F.B(bp, 'van_top', -wid / 2 - 0.01, wid / 2 + 0.01, -0.52, 0.0, 0.82, 0.85, M['quartz'], 0.003, 2)
+        F.C(bp, 'van_bowl', 0.21, 0.13, -wid / 4 + 0.05, -0.26, 0.85, M['porcelain'], r2=0.17, verts=40)
+        F.C(bp, 'tap', 0.014, 0.25, -wid / 4 + 0.05, -0.04, 0.85, M['brass'])
+        for k in range(2):
+            F.shaker_door(bp, -wid / 2 + k * wid / 2 + 0.002, -wid / 2 + (k + 1) * wid / 2 - 0.002, 0.31, 0.81, -0.5, M['oak'], handle_side='right' if k else 'left')
+        mir = mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0)
+        o = F.C(bp, 'mirror', 0.40, 0.02, -wid / 4 + 0.05, -0.02, 1.0, mir, verts=64, rot=(math.radians(90), 0, 0)); o.location = (-wid / 4 + 0.05, -0.04, 1.55); o.scale = (1, 1.35, 1)
+        o2 = F.C(bp, 'mirror_frame', 0.42, 0.015, -wid / 4 + 0.05, -0.02, 1.0, M['brass'], verts=64, rot=(math.radians(90), 0, 0)); o2.location = (-wid / 4 + 0.05, -0.03, 1.55); o2.scale = (1, 1.35, 1)
+    else:
+        F.C(bp, 'basin', 0.22, 0.16, 0, -0.25, 0.70, M['porcelain'], r2=0.18, verts=40)
+        F.C(bp, 'ped', 0.07, 0.70, 0, -0.18, 0.0, M['porcelain'])
+        F.B(bp, 'mir', -0.3, 0.3, -0.03, -0.01, 1.15, 1.85, mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0))
+    if shower:
+        sa, sb, _ = shower
+        box_uv('shower_glass', sb - 0.03, sb + 0.01, v0 + 0.1, v0 + (v1 - v0) * 0.62, z + 0.02, z + 2.05, M['glass'])
+        box_uv('shower_fr', sb - 0.04, sb + 0.02, v0 + 0.05, v0 + (v1 - v0) * 0.62, z + 2.05, z + 2.08, M['brass'])
+        hp = group('rain', (sa + sb) / 2, (v0 + v0 + (v1 - v0) * 0.62) / 2, z, '-u')
+        F.C(hp, 'rainhead', 0.15, 0.015, 0, 0, 2.15, M['brass'])
+        F.C(hp, 'rainarm', 0.01, 0.30, 0, 0, 2.17, M['brass'])
+        box_uv('niche_shelf', u0 + 0.03, u0 + 0.5, v0 + 1.5, v0 + 3.0, z + 1.2, z + 1.23, M['quartz'])
+    F.downlight(W((u0 + u1) / 2, (v0 + v1) / 2, z + CEIL), energy=60)
+    light_area('bath_fill', W((u0 + u1) / 2, (v0 + v1) / 2, z + CEIL - 0.01), size=(0.5, 0.5), energy=90, color=(1.0, 0.88, 0.72))

@@ -1,0 +1,37 @@
+<section class="tour" id="walk" aria-label="3D walkthrough">
+  <div class="tourbar">
+    <h1>Walk through your house</h1>
+    <div class="tabs" role="tablist" aria-label="Floor">
+      <button type="button" class="tab" data-fl="0" id="tab0">Ground</button>
+      <button type="button" class="tab" data-fl="1" id="tab1">First</button>
+      <button type="button" class="tab" data-fl="2" id="tab2">Second + terrace</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div id="pano" class="pano" aria-label="360 degree view of the room. Drag to look around."></div>
+    <aside class="side">
+      <div class="here">
+        <div class="where"><span id="roomname">Living room</span><span id="roomstep" class="sm"></span></div>
+        <p id="roomnote" class="sm"></p>
+        <div class="nav2">
+          <button type="button" id="prev" class="btn">Previous room</button>
+          <button type="button" id="next" class="btn pri">Next room</button>
+        </div>
+      </div>
+      <svg id="map" class="map" role="img" aria-label="Floor map: dots are rooms you can stand in, the cone shows where you are looking"></svg>
+      <p class="sm hint">Drag the picture to look around (or use arrow keys). Click the round markers in the room, or a dot on the map, to walk to another room.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="cutaways">
+  <div class="wrap">
+    <h2>Each floor in 3D</h2>
+    <p class="lede">The roof and upper floors lifted off and the walls cut at about 5'9", so you can see every room, how the furniture sits and how the rooms connect.</p>
+    <div class="cuts">
+      <figure class="plate wide"><img loading="lazy" src="tour/cut_0.jpg" alt="3D cutaway of the ground floor"><figcaption><b>Ground floor</b><span>Backyard and wet kitchen (left), kitchen, guest room, stairs with under-stair storage, dining under the void, living room with the TV wall, toilet and car parking (right).</span></figcaption></figure>
+      <figure class="plate wide"><img loading="lazy" src="tour/cut_1.jpg" alt="3D cutaway of the first floor"><figcaption><b>First floor</b><span>Parents' bedroom with toilet and dressing (left), landing at the void, master bedroom with its toilet and balcony (right).</span></figcaption></figure>
+      <figure class="plate wide"><img loading="lazy" src="tour/cut_2.jpg" alt="3D cutaway of the second floor and terrace"><figcaption><b>Second floor and terrace</b><span>Office and gym with toilet and walk-in store (left), skylight over the void, pooja room and the half-covered terrace (right).</span></figcaption></figure>
+    </div>
+  </div>
+</section>

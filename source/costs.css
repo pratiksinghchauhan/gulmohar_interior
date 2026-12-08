@@ -1,0 +1,8 @@
+.costsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.costsum div{background:var(--card);border-radius:6px;padding:16px 18px;display:grid;gap:2px}
+.costsum span{color:var(--soft);font-size:14px}.costsum b{font-family:"Gilda Display",Georgia,serif;font-size:30px;font-weight:400;line-height:1.2}
+.costsum small{color:var(--soft);font-size:13.5px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.costtab tr.tot td{font-weight:600;border-top:1.5px solid var(--ink)}
+.croom{border-bottom:1px solid var(--rule)}.croom summary{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;cursor:pointer;font-size:17px}
+.croom summary b{font-weight:600;font-variant-numeric:tabular-nums}.croom[open] summary{color:var(--brass)}.croom table{margin-bottom:16px}

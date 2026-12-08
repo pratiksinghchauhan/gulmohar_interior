@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villament Interior Design</title>
+<meta name="claude:search" content="An interior design folio for a three-storey villament with a 360-degree room-by-room virtual walkthrough, a floor map showing where you stand, 3D cutaways of each floor, photoreal renders, furnished floor plans, a tile schedule and a builder checklist. Warm ivory, light oak, sage and brass styling. Also called a virtual tour, lookbook or design proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion, calm and elegant: a family's first look at their home
+   IDEA an interior designer's presentation folio: plates of renders, swatch board, drawings, site memo
+   PICTURE the living-room render full-bleed as the opening plate, a swatch strip of real finishes beside it
+   COLOUR warm white ground, ink brown-black, sage support band, brass accent for what needs action
+   TYPE Gilda Display for titles, Jost for text
+   LAYOUT laptop: plate full width, title in its lower-left corner, swatches + ask under it; phone: title, plate, ask */
+:root{color-scheme:light dark;--bg:light-dark(#fcfaf6,#191714);--ink:light-dark(#2a241e,#ede6da);--soft:light-dark(#6e6458,#b3a998);--rule:light-dark(#e4dccf,#3a342c);--card:light-dark(#f4efe6,#232019);--sage:light-dark(#7f8b6e,#97a585);--sageb:light-dark(#e7ebdf,#262b20);--brass:light-dark(#9a733a,#d1a865)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Gilda Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+h3{font-size:22px;margin-bottom:4px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--brass)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+.hero{position:relative;margin:0}
+.hero img{width:100%;height:min(74vh,760px);object-fit:cover}
+.hero::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(to bottom,rgba(28,22,16,0),rgba(28,22,16,.62));pointer-events:none}
+.hero .cap{position:absolute;z-index:1;left:max(5vw,16px);bottom:28px;right:max(5vw,16px);color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.hero .cap p{color:#f4eee4;font-size:17px;margin:8px 0 0}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:22px}
+.chip{border-radius:6px;overflow:hidden;background:var(--card);border:1px solid var(--rule)}
+.chip i{display:block;height:64px}
+.chip b{display:block;font-weight:500;font-size:14px;padding:8px 10px 0}
+.chip span{display:block;font-size:13px;color:var(--soft);padding:0 10px 9px}
+.ask{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.note{background:var(--sageb);border-left:3px solid var(--sage);padding:16px 18px;border-radius:4px}
+.note.act{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 10%,var(--bg))}
+.note p:last-child{margin:0}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:4px}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;text-align:left;font-size:14px;color:var(--soft);border-bottom:1.5px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td b{font-weight:600}
+.sm{font-size:14px;color:var(--soft)}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.plate{margin:0}
+.plate.wide{grid-column:1/-1}
+.plate img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;background:var(--card)}
+.plate figcaption{padding-top:10px}
+.plate figcaption b{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:20px;display:block}
+.plate figcaption span{font-size:15px;color:var(--soft)}
+.plan{margin:0 0 34px}
+.plan img{width:100%;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px 36px}
+.room{border-top:1px solid var(--rule);padding-top:14px}
+.room ul,.list{margin:6px 0 0;padding-left:18px}
+.room li,.list li{margin-bottom:5px}
+.sagebar{background:var(--sageb)}
+.chk{list-style:none;padding:0;margin:0;counter-reset:c}
+.chk li{counter-increment:c;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.chk li::before{content:counter(c);font-family:"Gilda Display",Georgia,serif;font-size:26px;color:var(--brass);line-height:1}
+.chk li p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:color-mix(in srgb,var(--brass) 18%,transparent);color:var(--ink);margin-left:6px;white-space:nowrap}
+footer{color:var(--soft);font-size:14px}
+.tour{background:var(--card);padding:18px max(3vw,14px) 22px;border-bottom:1px solid var(--rule)}
+.tourbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1400px;margin:0 auto 14px}
+.tourbar h1{font-size:clamp(30px,4vw,44px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tab:hover,.btn:hover{border-color:var(--ink)}
+.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.tab[aria-selected=true],.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.pano{width:100%;height:min(68vh,720px);min-height:320px;border-radius:6px;overflow:hidden;background:#2a241e;color:#eee}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px 32px;align-items:start}
+.where{font-family:"Gilda Display",Georgia,serif;font-size:28px;line-height:1.1;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.where .sm{font-family:Jost,system-ui,sans-serif}
+.here p{margin:0 0 10px}
+.nav2{display:flex;gap:8px;flex-wrap:wrap}
+.map{width:100%;height:auto;display:block}
+.map .rm{fill:var(--bg);stroke:var(--soft);stroke-width:.12}
+.map .rm.out{fill:color-mix(in srgb,var(--sage) 22%,var(--bg))}
+.map .rl{font:1px Jost,system-ui,sans-serif;fill:var(--soft);text-anchor:middle;dominant-baseline:middle}
+.map .dot{fill:var(--brass);cursor:pointer}
+.map .hit{fill:transparent;cursor:pointer}
+.map .cur{fill:var(--ink)}
+.map .cone{fill:color-mix(in srgb,var(--brass) 38%,transparent)}
+.map .dl{font:600 1.05px Jost,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:.35px}
+.hint{grid-column:1/-1;margin:0}
+.cuts{display:grid;gap:clamp(18px,2.4vw,32px)}
+.cuts img{aspect-ratio:auto;object-fit:contain;background:#efe7d3}
+.hs{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.93);border:2px solid #9a733a;box-shadow:0 2px 12px rgba(0,0,0,.4);cursor:pointer}
+.hs::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#9a733a}
+.hsl{position:absolute;left:50%;top:40px;transform:translateX(-50%);white-space:nowrap;background:rgba(25,20,15,.8);color:#fff;font:14px/1.2 Jost,system-ui,sans-serif;padding:6px 10px;border-radius:14px;pointer-events:none}
+@media(max-width:760px){.side{grid-template-columns:minmax(0,1fr)}.map .rl{display:none}.pano{height:62vh}}
+.costsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.costsum div{background:var(--card);border-radius:6px;padding:16px 18px;display:grid;gap:2px}
+.costsum span{color:var(--soft);font-size:14px}.costsum b{font-family:"Gilda Display",Georgia,serif;font-size:30px;font-weight:400;line-height:1.2}
+.costsum small{color:var(--soft);font-size:13.5px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.costtab tr.tot td{font-weight:600;border-top:1.5px solid var(--ink)}
+.croom{border-bottom:1px solid var(--rule)}.croom summary{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;cursor:pointer;font-size:17px}
+.croom summary b{font-weight:600;font-variant-numeric:tabular-nums}.croom[open] summary{color:var(--brass)}.croom table{margin-bottom:16px}
+.m3{display:grid;gap:12px}.m3bar{display:flex;flex-wrap:wrap;gap:8px}
+.m3bar .tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.m3stage{position:relative;height:min(74vh,760px);min-height:360px;border-radius:6px;overflow:hidden;background:#e9e2d4;touch-action:none}
+.m3stage canvas{display:block;width:100%;height:100%}
+.m3load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;color:#3b342c}
+.m3prog{width:min(320px,70vw);height:8px;border-radius:4px;background:#d6ccba;overflow:hidden}.m3prog div{height:100%;width:0;background:#9a733a}
+.m3n{position:absolute;left:12px;bottom:10px;font-size:13px;color:#3b342c;background:rgba(255,255,255,.75);padding:3px 9px;border-radius:12px;pointer-events:none}
+.zbox{position:fixed;inset:0;z-index:50;background:rgba(20,16,12,.94);display:grid;place-items:center;overflow:hidden;touch-action:none}
+.zbox[hidden]{display:none}.zbox img{max-width:100vw;max-height:100vh;transform-origin:center;user-select:none;-webkit-user-drag:none}
+.zclose{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px}
+.zhint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#d8d0c4;font-size:13px;margin:0;pointer-events:none}
+.ver{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.ver b{background:var(--ink);color:var(--bg);border-radius:14px;padding:3px 12px;font-weight:500}
+@media(max-width:820px){.ask{grid-template-columns:minmax(0,1fr)}.plates{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero img{height:56vh}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left;flex:none;max-width:45%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="tour" id="walk" aria-label="3D walkthrough">
+  <div class="tourbar">
+    <div><h1>Walk through your house</h1><p class="ver"><b>Full version (about Rs 39 lakh)</b><a href="https://claude.ai/artifact/8CTGF1W8fhF5veEn7B26X3">See the budget version (about Rs 17 lakh)</a></p></div>
+    <div class="tabs" role="tablist" aria-label="Floor">
+      <button type="button" class="tab" data-fl="0" id="tab0">Ground</button>
+      <button type="button" class="tab" data-fl="1" id="tab1">First</button>
+      <button type="button" class="tab" data-fl="2" id="tab2">Second + terrace</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div id="pano" class="pano" aria-label="360 degree view of the room. Drag to look around."></div>
+    <aside class="side">
+      <div class="here">
+        <div class="where"><span id="roomname">Living room</span><span id="roomstep" class="sm"></span></div>
+        <p id="roomnote" class="sm"></p>
+        <div class="nav2">
+          <button type="button" id="prev" class="btn">Previous room</button>
+          <button type="button" id="next" class="btn pri">Next room</button>
+        </div>
+      </div>
+      <svg id="map" class="map" role="img" aria-label="Floor map: dots are rooms you can stand in, the cone shows where you are looking"></svg>
+      <p class="sm hint">Drag the picture to look around (or use arrow keys). Click the round markers in the room, or a dot on the map, to walk to another room.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="cutaways">
+  <div class="wrap">
+    <h2>Each floor in 3D</h2>
+    <p class="lede">The roof and upper floors lifted off and the walls cut at about 5'9", so you can see every room, how the furniture sits and how the rooms connect.</p>
+    <div class="cuts">
+      <figure class="plate wide"><img loading="lazy" src="tour/cut_0.jpg" alt="3D cutaway of the ground floor"><figcaption><b>Ground floor</b><span>Backyard and wet kitchen (left), kitchen, guest room, stairs with under-stair storage, dining under the void, living room with the TV wall, toilet and car parking (right).</span></figcaption></figure>
+      <figure class="plate wide"><img loading="lazy" src="tour/cut_1.jpg" alt="3D cutaway of the first floor"><figcaption><b>First floor</b><span>Parents' bedroom with toilet and dressing (left), landing at the void, master bedroom with its toilet and balcony (right).</span></figcaption></figure>
+      <figure class="plate wide"><img loading="lazy" src="tour/cut_2.jpg" alt="3D cutaway of the second floor and terrace"><figcaption><b>Second floor and terrace</b><span>Office and gym with toilet and walk-in store (left), skylight over the void, pooja room and the half-covered terrace (right).</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band" id="model3d" aria-label="Interactive 3D model">
+  <div class="wrap">
+    <h2>Turn the house in your hands</h2>
+    <p class="lede">An interactive 3D model of every floor with its furniture. Drag with one finger to turn it, pinch to zoom, drag with two fingers to slide it. On a computer, scroll to zoom and right-drag to slide. The colours are simplified to keep the file small; the photos and the walkthrough above show the real finishes.</p>
+    <div class="m3">
+      <div class="m3bar" role="group" aria-label="Choose a floor">
+        <button type="button" class="tab" data-show="0" aria-pressed="true">Ground</button>
+        <button type="button" class="tab" data-show="1" aria-pressed="false">First</button>
+        <button type="button" class="tab" data-show="2" aria-pressed="false">Second + terrace</button>
+        <button type="button" class="tab" data-show="3" aria-pressed="false">Whole house</button>
+        <button type="button" class="btn" id="m3reset">Reset view</button>
+      </div>
+      <div class="m3stage" id="m3stage">
+        <div class="m3load" id="m3load">
+          <button type="button" class="btn pri" id="m3go">Load the 3D model (11 MB)</button>
+          <div class="m3prog" hidden><div id="m3bar"></div></div>
+          <p class="sm" id="m3msg">Best on Wi-Fi. It loads once and then works smoothly.</p>
+        </div>
+        <span class="m3n" aria-hidden="true">N ↑ &nbsp;·&nbsp; road (east) →</span>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const $ = id => document.getElementById(id);
+const stage = $('m3stage'), FLOOR_Y = [0, 3.048, 6.096];
+let renderer, scene, camera, controls, groups = {}, level = 0, need = true;
+
+async function fetchProgress(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const total = +r.headers.get('Content-Length') || 11924824;
+  const rd = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) {
+    const { done, value } = await rd.read(); if (done) break;
+    parts.push(value); got += value.length;
+    $('m3bar').style.width = Math.min(100, got / total * 100).toFixed(1) + '%';
+    $('m3msg').textContent = `Loading ${(got / 1048576).toFixed(1)} of ${(total / 1048576).toFixed(1)} MB`;
+  }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return buf.buffer;
+}
+function frame(lv) {
+  const box = new THREE.Box3();
+  for (const k in groups) if (groups[k].visible && k !== 'site') box.expandByObject(groups[k]);
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.z) * 0.62;
+  const y = lv === 3 ? c.y : FLOOR_Y[lv];
+  controls.target.set(c.x, y, c.z);
+  camera.position.set(c.x + r * 0.55, y + r * 1.15, c.z + r * 0.95);
+  controls.update(); need = true;
+}
+function show(lv) {
+  level = lv;
+  for (const k in groups) {
+    const t = k[0], n = +k[1];
+    groups[k].visible = k === 'site' || lv === 3 || (t === 'f' && n <= lv) || (t === 'c' && n < lv);
+  }
+  for (const b of document.querySelectorAll('.m3bar .tab')) b.setAttribute('aria-pressed', String(+b.dataset.show === lv));
+  frame(lv);
+}
+function size() {
+  if (!renderer) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); need = true;
+}
+async function start() {
+  $('m3go').hidden = true; document.querySelector('.m3prog').hidden = false;
+  try {
+    const buf = await fetchProgress('/_blob/771c99411f939b99f7f75111369820fe');
+    $('m3msg').textContent = 'Building the model…';
+    const gltf = await new Promise((ok, no) => new GLTFLoader().parse(buf, '', ok, no));
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    stage.prepend(renderer.domElement);
+    scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9e2d4);
+    scene.add(new THREE.HemisphereLight(0xfff6ea, 0x8a8174, 1.9));
+    const sun = new THREE.DirectionalLight(0xfff1dc, 1.7); sun.position.set(8, 14, 6); scene.add(sun);
+    const fill = new THREE.DirectionalLight(0xdfe6ff, 0.5); fill.position.set(-6, 8, -10); scene.add(fill);
+    scene.add(gltf.scene);
+    gltf.scene.traverse(o => { if (o.isMesh) { o.material.side = THREE.DoubleSide; } });
+    for (const c of gltf.scene.children) groups[c.name] = c;
+    camera = new THREE.PerspectiveCamera(40, 1, 0.05, 400);
+    controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.08; controls.screenSpacePanning = true;
+    controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 1.2; controls.maxDistance = 60;
+    controls.addEventListener('change', () => need = true);
+    new ResizeObserver(size).observe(stage); size();
+    $('m3load').remove();
+    show(level);
+    const loop = () => { requestAnimationFrame(loop); if (controls.update() || need) { renderer.render(scene, camera); need = false; } };
+    loop();
+  } catch (e) {
+    $('m3msg').textContent = 'The 3D model could not load (' + e.message + '). Reload the page to try again.';
+  }
+}
+$('m3go').addEventListener('click', start);
+for (const b of document.querySelectorAll('.m3bar .tab')) b.addEventListener('click', () => { if (renderer) show(+b.dataset.show); else { level = +b.dataset.show; for (const x of document.querySelectorAll('.m3bar .tab')) x.setAttribute('aria-pressed', String(x === b)); } });
+$('m3reset').addEventListener('click', () => renderer && frame(level));
+</script>
+
+
+
+<section class="band">
+  <div class="wrap ask">
+    <div>
+      <h2>One floor finish, light walls, lots of hidden storage</h2>
+      <p class="lede">The whole house (as built: the booklet as drawn, a villament with both side walls shared) is planned around one continuous warm-ivory marble-look floor, ivory walls and light oak joinery. Everything you asked for fits without crowding: a 6-seat dining with two crockery walls, a pantry kitchen with the washing moved outside, three storage beds, about 40 running feet of wardrobes, an inverter tucked under the stairs, an office with a sofa-cum-bed and a gym corner, and a pooja room on the top floor.</p>
+      <div class="sw" aria-label="Material palette">
+        <div class="chip"><i style="background:linear-gradient(115deg,#efe7da 0 40%,#e3d8c7 41% 43%,#efe8dc 44% 100%)"></i><b>Floor</b><span>Ivory marble-look GVT, 600×1200</span></div>
+        <div class="chip"><i style="background:#dcd2c2"></i><b>Walls</b><span>Warm ivory, matte</span></div>
+        <div class="chip"><i style="background:linear-gradient(90deg,#c9a77a,#d8bc93,#c7a477)"></i><b>Joinery</b><span>Light white-oak veneer</span></div>
+        <div class="chip"><i style="background:#9aa688"></i><b>Accent</b><span>Sage, on tall units and chairs</span></div>
+        <div class="chip"><i style="background:linear-gradient(135deg,#b8914f,#e1c58a,#a98345)"></i><b>Metal</b><span>Brushed brass handles, lights</span></div>
+        <div class="chip"><i style="background:repeating-linear-gradient(0deg,#d9c8ad 0 6px,#e2d3bb 6px 9px)"></i><b>Feature</b><span>Travertine-look, TV and void walls</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="note act">
+        <h3>Needed from you this week</h3>
+        <p>The builder is waiting on tiles. The <a href="#tiles">tile schedule</a> below is ready to hand over. Please approve the main floor tile (or tell me what to change), then pick actual samples at the showroom against the swatches here.</p>
+      </div>
+      <div class="note" style="margin-top:14px">
+        <p><b>How to read this:</b> renders show the real room sizes from the plan, measured to about an inch. Furniture models, fabrics and art are stand-ins for the look and scale, not specific products.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#walk">Walkthrough</a><a href="#cutaways">Floors in 3D</a><a href="#model3d">3D model</a><a href="#tiles">Tiles for the builder</a><a href="#renders">Renders</a><a href="#plans">Plans</a><a href="#rooms">Room by room</a><a href="#storage">Storage</a><a href="#power">Inverter and under-stair</a><a href="#vastu">Vastu</a><a href="#costs">Costs</a><a href="#builder">Builder checklist</a><a href="#questions">Open questions</a>
+</div></nav>
+
+<section class="band" id="tiles">
+  <div class="wrap">
+    <h2>Tile schedule: one floor everywhere you walk barefoot</h2>
+    <p class="lede">One continuous large-format tile through living, dining, kitchen, bedrooms and passages makes the house read as one big, calm space. The booklet's 2'×2' vitrified tile is the base; upgrading to 600×1200 (2'×4') is the single upgrade I'd pay for, because fewer joints is what makes a floor look expensive.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Area</th><th>Tile</th><th>Size, finish</th><th>Laying</th><th class="n">Net sq ft</th><th class="n">Order (+wastage)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Living, dining, kitchen, guest, under-stair floor, all bedrooms, dressing, landing, passages, office, walk-in, pooja room</b></td><td>Glazed vitrified (GVT), warm ivory marble-look, soft grey-beige veining, no strong pink or green</td><td>600×1200 mm, satin or matte (not high gloss)</td><td>Long side east–west, straight stack, 2 mm joints, epoxy grout matched to tile, levelling clips, no thresholds between rooms</td><td class="n">≈1,250</td><td class="n">≈1,375 (≈178 tiles) +20 tiles for skirting</td></tr>
+        <tr><td><b>Skirting</b></td><td>Cut from the floor tile</td><td>100 mm high</td><td>Flush, polished edge up</td><td class="n">≈450 rft</td><td class="n">included above</td></tr>
+        <tr><td><b>4 toilets, floor</b></td><td>Anti-skid stone-look porcelain, light greige</td><td>600×600 mm, matte, R11 or better</td><td>Slope to drain, 10–15 mm step-down with stone threshold at door</td><td class="n">≈156</td><td class="n">≈172 (≈45 tiles)</td></tr>
+        <tr><td><b>4 toilets, walls to 7 ft</b></td><td>Large-format ivory stone-look, one shade lighter than floor</td><td>600×1200 mm, matte or satin, laid vertical</td><td>Joints aligned with floor joints; shower niche in each</td><td class="n">≈650</td><td class="n">≈715 (≈93 tiles)</td></tr>
+        <tr><td><b>Kitchen backsplash + backyard wet kitchen</b></td><td>Warm-white gloss subway</td><td>75×300 mm, glossy</td><td>Horizontal stack, full height counter to wall cabinets</td><td class="n">≈45</td><td class="n">≈52 (≈215 tiles)</td></tr>
+        <tr><td><b>Balcony + terrace</b></td><td>Wood-look outdoor porcelain, light honey oak</td><td>200×1200 mm, anti-skid R11</td><td>Planks east–west, slope to outlets</td><td class="n">≈355</td><td class="n">≈390 (≈152 planks)</td></tr>
+        <tr><td><b>Car parking</b></td><td>Heavy-duty anti-skid parking tile, mid grey, or flamed grey granite</td><td>600×600 mm, 12 mm+ (or 20 mm outdoor)</td><td>Fall to the road, no gap at the gate</td><td class="n">≈135</td><td class="n">≈150</td></tr>
+        <tr><td><b>Stairs (2 flights per floor, GF to 2F)</b></td><td>Light ivory or beige granite, leathered or honed (not mirror polish)</td><td>18 mm single-piece treads ≈3'8"×1'1" with rounded nosing</td><td>28 treads, 28 risers, 2 landings; two anti-slip grooves per tread</td><td class="n">28 + 28</td><td class="n">+2 spare treads</td></tr>
+        <tr><td><b>Feature walls (optional)</b></td><td>Travertine-look matte porcelain</td><td>600×1200 mm, matte</td><td>TV wall full height; dining void wall to the skylight</td><td class="n">≈440</td><td class="n">≈480</td></tr>
+        <tr><td><b>Backyard covered area + garden path</b></td><td>Outdoor anti-skid stone-look, or Kota stone</td><td>600×600 mm</td><td>Stepping stones through grass</td><td class="n">≈60</td><td class="n">≈70</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sm" style="margin-top:12px">Quantities come from my measurement of the booklet plan; ask the builder to confirm on site before ordering. Buy each tile from one batch (same shade code) with 3–4 spare tiles kept for repairs. If the feature wall feels like too much, a lime-wash paint in the same tone costs a fraction.</p>
+    <div class="cols" style="margin-top:18px">
+      <div class="note"><p><b>Kitchen counter.</b> The booklet gives granite. If you can upgrade, use an ivory quartz with soft veins; if not, pick a light granite (white or beige family), never black, so the kitchen stays bright.</p></div>
+      <div class="note"><p><b>Why satin, not glossy.</b> Gloss shows every footprint and glares under the skylight. Satin GVT still reflects light softly, which is the "old money" look, and is safer when wet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sagebar" id="renders">
+  <div class="wrap">
+    <h2>Walk through it</h2>
+    <p class="lede">Daylight renders from about eye height (1.4 m), with an evening view of the living and dining areas and the terrace.</p>
+    <div class="plates" id="plates"></div>
+  </div>
+</section>
+
+<section class="band" id="plans">
+  <div class="wrap">
+    <h2>Furnished plans, as built</h2>
+    <p class="lede">North is up and the road (east) is to the right. This is the booklet drawing turned so north is up; both side walls are shared with the neighbours. Dimensions are clear inside the walls. Dashed boxes are wall-hung cabinets above counters.</p>
+    <figure class="plan"><img src="img/plan_0.png" alt="Ground floor furnished plan"></figure>
+    <figure class="plan"><img src="img/plan_1.png" alt="First floor furnished plan"></figure>
+    <figure class="plan"><img src="img/plan_2.png" alt="Second floor and terrace furnished plan"></figure>
+  </div>
+</section>
+
+<section class="band" id="rooms" style="padding-top:0">
+  <div class="wrap">
+    <h2>Room by room</h2>
+    <div class="cols" id="roomcards"></div>
+  </div>
+</section>
+
+<section class="band sagebar" id="storage">
+  <div class="wrap">
+    <h2>Storage: about 40 ft of wardrobes, three storage beds, two crockery walls</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Where</th><th>What</th><th class="n">Run</th><th>Holds</th></tr></thead>
+      <tbody id="store"></tbody>
+    </table>
+    </div>
+    <p class="sm" style="margin-top:12px">Every wardrobe goes to the ceiling with a loft for suitcases and seasonal bedding. Beds are hydraulic lift-up storage (no drawers to block in tight rooms).</p>
+  </div>
+</section>
+
+<section class="band" id="power">
+  <div class="wrap cols">
+    <div>
+      <h2>Inverter: under the stairs, wired at the DB now</h2>
+      <p>Siliguri has frequent cuts, so the inverter is designed in rather than added later.</p>
+      <ul class="list">
+        <li><b>Unit:</b> 2.5–3 kVA pure sine-wave inverter, 24 V or 48 V, with either 2 × 150–200 Ah tubular batteries or a 2.5–5 kWh lithium (LiFePO₄) pack. Lithium costs more but needs no water top-ups or venting and lasts much longer.</li>
+        <li><b>Runs:</b> all lights, all fans (choose BLDC fans at about 30 W each to double backup time), fridge, Wi-Fi, TV, your work desk, RO and the pooja room lights.</li>
+        <li><b>Does not run:</b> ACs, geysers, induction, microwave, washing machine. These stay on mains only.</li>
+        <li><b>Ask the builder now:</b> run a separate "inverter" bus at the distribution board feeding the circuits above, and a 16 A point plus earthing in the under-stair cabinet. This is far cheaper before plastering is finished.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Under the stairs, every inch used</h2>
+      <ul class="list">
+        <li><b>Tallest part (by the landing):</b> louvered cabinet for the inverter and batteries, ventilated top and bottom, with a lockable door.</li>
+        <li><b>Laundry tower:</b> front-load washing machine with a detergent and cleaning-supplies cabinet above, next to the GF toilet's plumbing.</li>
+        <li><b>Lower steps:</b> two full-depth pull-out trolleys on heavy runners for the big vessels, dinner sets and festive items you use a few times a year.</li>
+        <li>Fronts in warm oak shaker panels, so it reads as a piece of furniture rather than a cupboard under the stairs.</li>
+      </ul>
+      <figure class="plate" style="margin-top:14px"><img src="img/understair.jpg" alt="Render of the under-stair storage: pull-outs, louvered inverter cabinet and laundry tower"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band sagebar" id="vastu">
+  <div class="wrap">
+    <h2>Vastu, checked room by room</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Rule</th><th>How the plan meets it</th></tr></thead>
+      <tbody id="vastu-rows"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="costs"><div class="wrap">
+<h2>What it costs, room by room</h2>
+<p class="lede">All prices in rupees including GST, from Indian retailer listings and 2026 rate guides (checked December 2026). Carpentry is priced at Siliguri/Kolkata rates for BWR/BWP plywood with laminate and soft-close hardware. Prices move every week, so use this as a budget, not a quote.</p>
+<div class="costsum">
+<div><span>Interiors total</span><b>Rs 39.07 lakh</b><small>includes 8% contingency (Rs 2,89,431)</small></div>
+<div><span>Without the 5 ACs</span><b>Rs 36.13 lakh</b><small>if you add ACs later</small></div>
+<div><span>Biggest spends</span><b style="font-size:20px">Whole house, Master bedroom (1F), Kitchen</b><small>Rs 7.76 lakh · Rs 3.66 lakh · Rs 3.48 lakh</small></div>
+</div>
+<table class="stack costtab"><thead><tr><th>Room</th><th class="r">Items</th><th class="r">Cost</th><th class="r">Share</th></tr></thead><tbody>
+<tr><td><a href="#c-whole-house">Whole house</a></td><td class="r">13</td><td class="r">Rs 7,75,869</td><td class="r">21.4%</td></tr>
+<tr><td><a href="#c-living">Living</a></td><td class="r">10</td><td class="r">Rs 2,61,179</td><td class="r">7.2%</td></tr>
+<tr><td><a href="#c-dining">Dining</a></td><td class="r">5</td><td class="r">Rs 2,46,989</td><td class="r">6.8%</td></tr>
+<tr><td><a href="#c-kitchen">Kitchen</a></td><td class="r">11</td><td class="r">Rs 3,48,398</td><td class="r">9.6%</td></tr>
+<tr><td><a href="#c-backyard-wet-kitchen">Backyard wet kitchen</a></td><td class="r">5</td><td class="r">Rs 2,45,000</td><td class="r">6.8%</td></tr>
+<tr><td><a href="#c-under-stair--laundry">Under-stair + laundry</a></td><td class="r">3</td><td class="r">Rs 97,000</td><td class="r">2.7%</td></tr>
+<tr><td><a href="#c-guest-bedroom-gf">Guest bedroom (GF)</a></td><td class="r">8</td><td class="r">Rs 1,87,028</td><td class="r">5.2%</td></tr>
+<tr><td><a href="#c-guest-toilet-gf">Guest toilet (GF)</a></td><td class="r">3</td><td class="r">Rs 49,550</td><td class="r">1.4%</td></tr>
+<tr><td><a href="#c-parents-bedroom-1f">Parents&#x27; bedroom (1F)</a></td><td class="r">9</td><td class="r">Rs 2,80,909</td><td class="r">7.8%</td></tr>
+<tr><td><a href="#c-parents-toilet-1f">Parents&#x27; toilet (1F)</a></td><td class="r">3</td><td class="r">Rs 48,700</td><td class="r">1.3%</td></tr>
+<tr><td><a href="#c-master-bedroom-1f">Master bedroom (1F)</a></td><td class="r">10</td><td class="r">Rs 3,66,300</td><td class="r">10.1%</td></tr>
+<tr><td><a href="#c-master-toilet-1f">Master toilet (1F)</a></td><td class="r">4</td><td class="r">Rs 98,100</td><td class="r">2.7%</td></tr>
+<tr><td><a href="#c-balcony-1f">Balcony (1F)</a></td><td class="r">2</td><td class="r">Rs 22,000</td><td class="r">0.6%</td></tr>
+<tr><td><a href="#c-office--gym-2f">Office + gym (2F)</a></td><td class="r">8</td><td class="r">Rs 1,28,110</td><td class="r">3.5%</td></tr>
+<tr><td><a href="#c-toilet-2f">Toilet (2F)</a></td><td class="r">2</td><td class="r">Rs 33,650</td><td class="r">0.9%</td></tr>
+<tr><td><a href="#c-walk-in-store-2f">Walk-in store (2F)</a></td><td class="r">1</td><td class="r">Rs 62,100</td><td class="r">1.7%</td></tr>
+<tr><td><a href="#c-terrace">Terrace</a></td><td class="r">4</td><td class="r">Rs 1,87,000</td><td class="r">5.2%</td></tr>
+<tr><td><a href="#c-pooja-room-2f,-north-east">Pooja room (2F, north-east)</a></td><td class="r">5</td><td class="r">Rs 1,76,000</td><td class="r">4.9%</td></tr>
+<tr><td><a href="#c-parking">Parking</a></td><td class="r">1</td><td class="r">Rs 4,000</td><td class="r">0.1%</td></tr>
+<tr class="tot"><td>Subtotal</td><td></td><td class="r">Rs 36,17,882</td><td></td></tr>
+<tr><td>Contingency 8% (transport, breakage, price changes)</td><td></td><td class="r">Rs 2,89,431</td><td></td></tr>
+<tr class="tot"><td>Total</td><td></td><td class="r">Rs 39,07,313</td><td></td></tr></tbody></table>
+<div class="note act" style="margin-top:22px"><b>Measure what you already own:</b> the fridge slot at the end of the hob run is 2'4" (70 cm) wide and the laundry slot under the stairs is 2'2" wide. A side-by-side or French-door fridge (about 91 cm) will not fit; tell me the width of your fridge and washing machine and I will adjust the joinery around them.</div>
+<h3 style="margin-top:34px">Line items</h3><p>Tap a room to open it. <span class="tag">listed price</span> is a live retailer price, <span class="tag">market rate</span> is a 2026 per-sq-ft rate times your measured quantity, and <span class="tag">estimate</span> is my figure for a comparable product.</p>
+<details class="croom" id="c-whole-house"><summary><span>Whole house</span><b>Rs 7,75,869</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Floor tile upgrade</td><td>Kajaria/Somany 600x1200 satin marble-look GVT; you pay the difference over the builder&#x27;s basic 2x2 (assumed ~Rs 45/sq ft credit)</td><td class="r">1375 sq ft</td><td class="r">Rs 45</td><td class="r">Rs 61,875</td><td><a href="https://m.indiamart.com/impcat/glazed-vitrified-tiles.html" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Terrace + balcony wood-look tiles</td><td>200x1200 matt anti-skid, incl. 8% wastage</td><td class="r">350 sq ft</td><td class="r">Rs 65</td><td class="r">Rs 22,750</td><td><a href="https://m.indiamart.com/impcat/glazed-vitrified-tiles.html" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Granite stair treads upgrade</td><td>Light granite treads + risers instead of vitrified (difference)</td><td class="r">1 lot</td><td class="r">Rs 35,000</td><td class="r">Rs 35,000</td><td>estimate</td></tr>
+<tr><td>Premium paint</td><td>Asian Paints Royale-class emulsion over builder putty, walls + ceilings</td><td class="r">7000 sq ft</td><td class="r">Rs 22</td><td class="r">Rs 1,54,000</td><td><a href="https://www.asianpaints.com/blogs/painting-cost-per-sq-ft-india.html" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Inverter</td><td>Luminous Optimus 3500 (3 kVA pure sine)</td><td class="r">1 no</td><td class="r">Rs 20,899</td><td class="r">Rs 20,899</td><td><a href="https://www.luminousindia.com/home-inverters/optimus-3500" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Inverter batteries</td><td>150 Ah tall tubular (Luminous LPTT12150H class); 3 if the inverter is 36 V, 2 if 24 V</td><td class="r">3 no</td><td class="r">Rs 16,000</td><td class="r">Rs 48,000</td><td><a href="https://www.luminousindia.com/home-inverters/optimus-3500" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Inverter wiring + trolley</td><td>Separate inverter circuit at the DB (lights, fans, router, fridge)</td><td class="r">1 lot</td><td class="r">Rs 7,000</td><td class="r">Rs 7,000</td><td>estimate</td></tr>
+<tr><td>BLDC ceiling fans</td><td>Atomberg Renesa 1200 mm (living, guest, parents, master, office)</td><td class="r">5 no</td><td class="r">Rs 3,899</td><td class="r">Rs 19,495</td><td><a href="https://zoutons.com/news/vijay-sales-fan-price-october-2026" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>COB downlights</td><td>Wipro/Philips 6-9 W COB, 2700 K (all rooms + passages)</td><td class="r">60 no</td><td class="r">Rs 740</td><td class="r">Rs 44,400</td><td><a href="https://m.indiamart.com/impcat/wipro-led-light.html" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Electrician labour (lights, fans, coves)</td><td>Fixing + cove drivers + switch changes</td><td class="r">1 lot</td><td class="r">Rs 30,000</td><td class="r">Rs 30,000</td><td>estimate</td></tr>
+<tr><td>Split ACs (optional)</td><td>Daikin 1.5 T 5-star inverter, living + guest + parents + master + office</td><td class="r">5 no</td><td class="r">Rs 48,990</td><td class="r">Rs 2,44,950</td><td><a href="https://www.smartprix.com/air_conditioners/daikin-mtkm50xv16-1-5-ton-5-star-2026-inverter-ppd1r3bcczes" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>AC installation + copper</td><td>Standard install + extra copper/stand</td><td class="r">5 no</td><td class="r">Rs 5,500</td><td class="r">Rs 27,500</td><td>estimate</td></tr>
+<tr><td>Decor allowance</td><td>Cushions, throws, art prints, vases, indoor plants</td><td class="r">1 lot</td><td class="r">Rs 60,000</td><td class="r">Rs 60,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-living"><summary><span>Living</span><b>Rs 2,61,179</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>3-seater sofa 7&#x27;10&quot;</td><td>Sheesham frame, ivory linen-look fabric (Pepperfry/Wooden Street)</td><td class="r">1 no</td><td class="r">Rs 52,999</td><td class="r">Rs 52,999</td><td><a href="https://www.pepperfry.com/category/3-seater-sofas.html" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Armchairs</td><td>Sage fabric, solid-wood legs</td><td class="r">2 no</td><td class="r">Rs 18,000</td><td class="r">Rs 36,000</td><td><a href="https://www.woodenstreet.com/fabric-sofas" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Coffee table</td><td>Travertine-look oval</td><td class="r">1 no</td><td class="r">Rs 22,000</td><td class="r">Rs 22,000</td><td>estimate</td></tr>
+<tr><td>Side table + floor lamp</td><td></td><td class="r">1 lot</td><td class="r">Rs 14,000</td><td class="r">Rs 14,000</td><td>estimate</td></tr>
+<tr><td>Rug 8x7.5 ft</td><td>Hand-tufted wool, ivory/sage</td><td class="r">1 no</td><td class="r">Rs 18,000</td><td class="r">Rs 18,000</td><td>estimate</td></tr>
+<tr><td>Floating TV console 6&#x27;10&quot;</td><td>Fluted oak laminate, drawers, BWP ply (for your existing TV)</td><td class="r">1 no</td><td class="r">Rs 45,000</td><td class="r">Rs 45,000</td><td>estimate</td></tr>
+<tr><td>Console + tall plant</td><td>In the window corner (the pooja moves to the top floor)</td><td class="r">1 lot</td><td class="r">Rs 20,000</td><td class="r">Rs 20,000</td><td>estimate</td></tr>
+<tr><td>Shoe console 9&quot;</td><td>Tilt-out shoe cabinet by the door</td><td class="r">1 no</td><td class="r">Rs 18,000</td><td class="r">Rs 18,000</td><td>estimate</td></tr>
+<tr><td>False ceiling with cove</td><td>Gypsum peripheral + LED cove</td><td class="r">137 sq ft</td><td class="r">Rs 140</td><td class="r">Rs 19,180</td><td><a href="https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Curtains</td><td>Floor-to-ceiling sheer + lined side panels, ceiling track</td><td class="r">1 window</td><td class="r">Rs 16,000</td><td class="r">Rs 16,000</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">market rate</a></td></tr>
+</tbody></table></details>
+<details class="croom" id="c-dining"><summary><span>Dining</span><b>Rs 2,46,989</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>6-seater dining set</td><td>Wooden Street Janet sheesham, cushioned chairs (honey)</td><td class="r">1 set</td><td class="r">Rs 49,989</td><td class="r">Rs 49,989</td><td><a href="https://www.woodenstreet.com/product/janet-cushioned-6-seater-dining-set-honey-finish" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Glass crockery units</td><td>2 units 2&#x27;6&quot; x 7&#x27;, glass shutters, LED shelves</td><td class="r">35 sq ft</td><td class="r">Rs 2,200</td><td class="r">Rs 77,000</td><td><a href="https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Crockery sideboard 6 ft</td><td>Drawers, quartz/oak top</td><td class="r">1 no</td><td class="r">Rs 60,000</td><td class="r">Rs 60,000</td><td>estimate</td></tr>
+<tr><td>Chandelier</td><td>Brass cascade for the double-height void</td><td class="r">1 no</td><td class="r">Rs 45,000</td><td class="r">Rs 45,000</td><td>estimate</td></tr>
+<tr><td>Painting / art</td><td>Large canvas for the void wall</td><td class="r">1 no</td><td class="r">Rs 15,000</td><td class="r">Rs 15,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-kitchen"><summary><span>Kitchen</span><b>Rs 3,48,398</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Modular kitchen: base + wall units</td><td>BWP ply, acrylic/laminate shutters, Hettich-class soft-close, tandem drawers; ~13 rft</td><td class="r">13 rft</td><td class="r">Rs 13,000</td><td class="r">Rs 1,69,000</td><td><a href="https://www.designcafe.com/blog/modular-kitchen-interiors/modular-kitchen-cost-in-kolkata/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Tall pantry 4&#x27;10&quot; x 7&#x27;</td><td>18&quot; deep, pull-out baskets</td><td class="r">34 sq ft</td><td class="r">Rs 1,800</td><td class="r">Rs 61,200</td><td><a href="https://www.designcafe.com/blog/modular-kitchen-interiors/modular-kitchen-cost-in-kolkata/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Counter upgrade to quartz (optional)</td><td>Over builder granite</td><td class="r">26 sq ft</td><td class="r">Rs 350</td><td class="r">Rs 9,100</td><td>estimate</td></tr>
+<tr><td>Backsplash</td><td>75x300 gloss subway tile</td><td class="r">45 sq ft</td><td class="r">Rs 120</td><td class="r">Rs 5,400</td><td>estimate</td></tr>
+<tr><td>Built-in hob 75 cm</td><td>Faber Bella HT754, 4 brass burners</td><td class="r">1 no</td><td class="r">Rs 33,990</td><td class="r">Rs 33,990</td><td><a href="https://www.vijaysales.com/p/227643/faber-bella-ht754-br-ai-glass-hobtop-with-4-full-brass-burners-premium-metal-knobs-cast-iron-pan-support-black" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Chimney 90 cm</td><td>Faber filterless auto-clean BLDC</td><td class="r">1 no</td><td class="r">Rs 18,990</td><td class="r">Rs 18,990</td><td><a href="https://www.smartprix.com/chimneys/faber-brand" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Microwave 32 L convection</td><td>LG MC3286BLU</td><td class="r">1 no</td><td class="r">Rs 19,440</td><td class="r">Rs 19,440</td><td><a href="https://www.reliancedigital.in/lg-32-l-convection-microwave-oven-with-motorized-rotisserie-mc3286blu/p/494227028" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Air fryer 6.2 L</td><td>Philips NA130</td><td class="r">1 no</td><td class="r">Rs 6,999</td><td class="r">Rs 6,999</td><td><a href="https://www.domesticappliances.philips.co.in/philips-6-2-litre-large-airfryer-na130-00" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Induction cooktop</td><td>Prestige PIC 6.1 V3</td><td class="r">1 no</td><td class="r">Rs 4,780</td><td class="r">Rs 4,780</td><td><a href="https://www.pricebefore.com/prestige-pic-6-1-v3-2000-watt-induction-cooktop-black-p373824.html" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>RO purifier</td><td>Kent Ace Plus Neo 8 L RO+UV+UF</td><td class="r">1 no</td><td class="r">Rs 16,999</td><td class="r">Rs 16,999</td><td><a href="https://www.smartprix.com/water_purifiers/?asc=1" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Roller blind</td><td>Small window</td><td class="r">1 no</td><td class="r">Rs 2,500</td><td class="r">Rs 2,500</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-backyard-wet-kitchen"><summary><span>Backyard wet kitchen</span><b>Rs 2,45,000</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Dishwasher</td><td>Bosch SMS66GW01I 13-place, kadhai programme</td><td class="r">1 no</td><td class="r">Rs 44,000</td><td class="r">Rs 44,000</td><td><a href="https://www.flipkart.com/bosch-sms66gw01i-free-standing-13-place-settings-dishwasher/p/itmfdzsgahybprgb" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Outdoor base cabinets</td><td>Aluminium/WPC carcass (no ply outdoors), ~6&#x27;10&quot;</td><td class="r">7 rft</td><td class="r">Rs 8,000</td><td class="r">Rs 56,000</td><td>estimate</td></tr>
+<tr><td>Utensil sink + tap + granite top</td><td>Deep SS sink, pull-out tap</td><td class="r">1 lot</td><td class="r">Rs 17,000</td><td class="r">Rs 17,000</td><td>estimate</td></tr>
+<tr><td>Pergola over wet kitchen</td><td>Aluminium frame, polycarbonate roof, ~8x12 ft</td><td class="r">96 sq ft</td><td class="r">Rs 1,000</td><td class="r">Rs 96,000</td><td><a href="https://alukraft.pages.dev/products/pergolas/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Garden bench + plants</td><td></td><td class="r">1 lot</td><td class="r">Rs 32,000</td><td class="r">Rs 32,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-under-stair--laundry"><summary><span>Under-stair + laundry</span><b>Rs 97,000</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Deep + low pull-outs</td><td>2 full-depth pull-out cabinets on heavy runners</td><td class="r">2 no</td><td class="r">Rs 27,000</td><td class="r">Rs 54,000</td><td>estimate</td></tr>
+<tr><td>Louvered inverter cabinet</td><td>Ventilated, lockable</td><td class="r">1 no</td><td class="r">Rs 18,000</td><td class="r">Rs 18,000</td><td>estimate</td></tr>
+<tr><td>Laundry cabinet</td><td>Over/beside the washer, detergent shelves</td><td class="r">1 no</td><td class="r">Rs 25,000</td><td class="r">Rs 25,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-guest-bedroom-gf"><summary><span>Guest bedroom (GF)</span><b>Rs 1,87,028</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>King bed, hydraulic storage</td><td>Wakefit Leo king hydraulic</td><td class="r">1 no</td><td class="r">Rs 27,059</td><td class="r">Rs 27,059</td><td><a href="https://www.flipkart.com/wakefit-leo-engineered-wood-king-hydraulic-bed/p/itmfb7ef2ab27ac6" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Mattress king 8&quot;</td><td>Wakefit ShapeSense Orthopedic Classic 78x72x8</td><td class="r">1 no</td><td class="r">Rs 16,349</td><td class="r">Rs 16,349</td><td><a href="https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Nightstands</td><td>Pair</td><td class="r">2 no</td><td class="r">Rs 7,500</td><td class="r">Rs 15,000</td><td>estimate</td></tr>
+<tr><td>Wardrobe 6&#x27;10&quot; x 7&#x27;</td><td>BWR ply + laminate, hinged</td><td class="r">48 sq ft</td><td class="r">Rs 1,500</td><td class="r">Rs 72,000</td><td><a href="https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Loft over wardrobe</td><td>2 ft</td><td class="r">14 sq ft</td><td class="r">Rs 1,100</td><td class="r">Rs 15,400</td><td><a href="https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Bench + reading lamp</td><td></td><td class="r">1 lot</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td>estimate</td></tr>
+<tr><td>False ceiling with cove</td><td></td><td class="r">123 sq ft</td><td class="r">Rs 140</td><td class="r">Rs 17,220</td><td><a href="https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Curtains</td><td>Sheer + blackout, 6&#x27;10&quot; window</td><td class="r">1 window</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">market rate</a></td></tr>
+</tbody></table></details>
+<details class="croom" id="c-guest-toilet-gf"><summary><span>Guest toilet (GF)</span><b>Rs 49,550</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Glass shower enclosure</td><td>10 mm toughened, frameless, ~29 sq ft with hardware</td><td class="r">29 sq ft</td><td class="r">Rs 950</td><td class="r">Rs 27,550</td><td><a href="https://www.studiomatrx.org/guides/shower-cost-india" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>CP fitting upgrade</td><td>Jaquar shower mixer + basin mixer + overhead shower</td><td class="r">1 set</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td><a href="https://m.indiamart.com/impcat/jaquar-wall-mixer.html" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Mirror + accessories</td><td>LED mirror, towel rails, niches</td><td class="r">1 lot</td><td class="r">Rs 10,000</td><td class="r">Rs 10,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-parents-bedroom-1f"><summary><span>Parents&#x27; bedroom (1F)</span><b>Rs 2,80,909</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>King bed, hydraulic storage</td><td>Solid sheesham (Wakefit Andromeda class), head east</td><td class="r">1 no</td><td class="r">Rs 42,000</td><td class="r">Rs 42,000</td><td><a href="https://www.flipkart.com/wakefit-andromeda-solid-wood-king-hydraulic-bed/p/itm1a5a61271fb15" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Mattress king 8&quot;</td><td>Wakefit ShapeSense Orthopedic Classic</td><td class="r">1 no</td><td class="r">Rs 16,349</td><td class="r">Rs 16,349</td><td><a href="https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Nightstands</td><td>Pair</td><td class="r">2 no</td><td class="r">Rs 7,500</td><td class="r">Rs 15,000</td><td>estimate</td></tr>
+<tr><td>L-shaped dressing wardrobes</td><td>4&#x27;10&quot; + 4&#x27;1&quot; x 7&#x27;, BWR ply + laminate</td><td class="r">62 sq ft</td><td class="r">Rs 1,500</td><td class="r">Rs 93,000</td><td><a href="https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Lofts</td><td></td><td class="r">18 sq ft</td><td class="r">Rs 1,100</td><td class="r">Rs 19,800</td><td><a href="https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Low dresser with drawers 5 ft</td><td>TV can go above it later</td><td class="r">1 no</td><td class="r">Rs 28,000</td><td class="r">Rs 28,000</td><td>estimate</td></tr>
+<tr><td>Armchair + tea table + rug</td><td></td><td class="r">1 lot</td><td class="r">Rs 36,000</td><td class="r">Rs 36,000</td><td>estimate</td></tr>
+<tr><td>False ceiling with cove</td><td></td><td class="r">134 sq ft</td><td class="r">Rs 140</td><td class="r">Rs 18,760</td><td><a href="https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Curtains</td><td>Sheer + blackout</td><td class="r">1 window</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">market rate</a></td></tr>
+</tbody></table></details>
+<details class="croom" id="c-parents-toilet-1f"><summary><span>Parents&#x27; toilet (1F)</span><b>Rs 48,700</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Glass shower partition</td><td>10 mm, corner, ~26 sq ft</td><td class="r">26 sq ft</td><td class="r">Rs 950</td><td class="r">Rs 24,700</td><td><a href="https://www.studiomatrx.org/guides/shower-cost-india" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>CP fitting upgrade</td><td>Jaquar set</td><td class="r">1 set</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td><a href="https://m.indiamart.com/impcat/jaquar-wall-mixer.html" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Grab bar + mirror + accessories</td><td>Grab bar near WC and shower for parents</td><td class="r">1 lot</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-master-bedroom-1f"><summary><span>Master bedroom (1F)</span><b>Rs 3,66,300</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Queen bed, hydraulic storage</td><td>Solid sheesham (Wakefit Andromeda queen class), head south</td><td class="r">1 no</td><td class="r">Rs 38,000</td><td class="r">Rs 38,000</td><td><a href="https://www.flipkart.com/wakefit-andromeda-solid-wood-queen-hydraulic-bed/p/itm6570afffffec7" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Mattress queen 8&quot;</td><td>Wakefit ShapeSense Orthopedic Classic 78x60</td><td class="r">1 no</td><td class="r">Rs 14,000</td><td class="r">Rs 14,000</td><td><a href="https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Nightstands + wall sconces</td><td></td><td class="r">1 lot</td><td class="r">Rs 22,000</td><td class="r">Rs 22,000</td><td>estimate</td></tr>
+<tr><td>Sliding wardrobe 6&#x27;8&quot;</td><td>21&quot; deep, sliding hardware</td><td class="r">47 sq ft</td><td class="r">Rs 1,800</td><td class="r">Rs 84,600</td><td><a href="https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Wardrobe 7&#x27;9&quot; x 7&#x27;</td><td>Hinged, BWR ply + laminate</td><td class="r">54 sq ft</td><td class="r">Rs 1,500</td><td class="r">Rs 81,000</td><td><a href="https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Lofts</td><td></td><td class="r">17 sq ft</td><td class="r">Rs 1,100</td><td class="r">Rs 18,700</td><td><a href="https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Fold-down wall desk + folding chair</td><td>Wall-mounted, folds flat when not in use</td><td class="r">1 lot</td><td class="r">Rs 18,000</td><td class="r">Rs 18,000</td><td>estimate</td></tr>
+<tr><td>Reading chair + side table + rug</td><td></td><td class="r">1 lot</td><td class="r">Rs 38,000</td><td class="r">Rs 38,000</td><td>estimate</td></tr>
+<tr><td>False ceiling with cove</td><td></td><td class="r">200 sq ft</td><td class="r">Rs 140</td><td class="r">Rs 28,000</td><td><a href="https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Curtains</td><td>Window + balcony door, sheer + blackout</td><td class="r">2 window</td><td class="r">Rs 12,000</td><td class="r">Rs 24,000</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">market rate</a></td></tr>
+</tbody></table></details>
+<details class="croom" id="c-master-toilet-1f"><summary><span>Master toilet (1F)</span><b>Rs 98,100</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Glass shower enclosure</td><td>10 mm frameless, ~38 sq ft</td><td class="r">38 sq ft</td><td class="r">Rs 950</td><td class="r">Rs 36,100</td><td><a href="https://www.studiomatrx.org/guides/shower-cost-india" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Vanity with quartz top</td><td>2&#x27;8&quot; wide, drawers</td><td class="r">1 no</td><td class="r">Rs 38,000</td><td class="r">Rs 38,000</td><td>estimate</td></tr>
+<tr><td>CP fitting upgrade</td><td>Jaquar set</td><td class="r">1 set</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td><a href="https://m.indiamart.com/impcat/jaquar-wall-mixer.html" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>LED mirror + accessories</td><td></td><td class="r">1 lot</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-balcony-1f"><summary><span>Balcony (1F)</span><b>Rs 22,000</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Cane chairs + tea table</td><td>Pair + table</td><td class="r">1 set</td><td class="r">Rs 18,000</td><td class="r">Rs 18,000</td><td>estimate</td></tr>
+<tr><td>Planters</td><td></td><td class="r">1 lot</td><td class="r">Rs 4,000</td><td class="r">Rs 4,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-office--gym-2f"><summary><span>Office + gym (2F)</span><b>Rs 1,28,110</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Executive desk 5 ft</td><td>Sheesham/oak, drawers</td><td class="r">1 no</td><td class="r">Rs 28,000</td><td class="r">Rs 28,000</td><td>estimate</td></tr>
+<tr><td>Ergonomic chair</td><td>Green Soul Jupiter Superb (2026)</td><td class="r">1 no</td><td class="r">Rs 10,690</td><td class="r">Rs 10,690</td><td><a href="https://www.pricebefore.com/green-soul-jupiter-superb-2026-edition-b0dst8jhb6-m1030672" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Sofa-cum-bed</td><td>Opens to 4.5 x 6.5 ft</td><td class="r">1 no</td><td class="r">Rs 38,000</td><td class="r">Rs 38,000</td><td>estimate</td></tr>
+<tr><td>Gym mirror</td><td>4&#x27;7&quot; x 6&#x27;, 5 mm, wall-fixed</td><td class="r">28 sq ft</td><td class="r">Rs 250</td><td class="r">Rs 7,000</td><td>estimate</td></tr>
+<tr><td>Dumbbells with rack</td><td>Rubber hex set with rack</td><td class="r">1 set</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td><a href="https://www.ubuy.co.in/product/R48312SM0-handbode-hex-dumbbell-sets-with-rack-150-400-lb-rubber-encased-dumbbells-for-strength-training-exercise-fitness-home-gym" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Yoga mat / rug</td><td></td><td class="r">1 no</td><td class="r">Rs 2,500</td><td class="r">Rs 2,500</td><td>estimate</td></tr>
+<tr><td>False ceiling with cove</td><td></td><td class="r">128 sq ft</td><td class="r">Rs 140</td><td class="r">Rs 17,920</td><td><a href="https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Curtains</td><td>Sheer + blackout (video calls)</td><td class="r">1 window</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">market rate</a></td></tr>
+</tbody></table></details>
+<details class="croom" id="c-toilet-2f"><summary><span>Toilet (2F)</span><b>Rs 33,650</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Glass shower partition</td><td>10 mm, ~27 sq ft</td><td class="r">27 sq ft</td><td class="r">Rs 950</td><td class="r">Rs 25,650</td><td><a href="https://www.studiomatrx.org/guides/shower-cost-india" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Mirror + accessories</td><td></td><td class="r">1 lot</td><td class="r">Rs 8,000</td><td class="r">Rs 8,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-walk-in-store-2f"><summary><span>Walk-in store (2F)</span><b>Rs 62,100</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Open shelving + hanging</td><td>5 ft + 4&#x27;10&quot;, 7 ft high, no shutters</td><td class="r">69 sq ft</td><td class="r">Rs 900</td><td class="r">Rs 62,100</td><td><a href="https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost" target="_blank" rel="noopener">market rate</a></td></tr>
+</tbody></table></details>
+<details class="croom" id="c-terrace"><summary><span>Terrace</span><b>Rs 1,87,000</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Roof over half the terrace</td><td>Bronze multiwall polycarbonate on powder-coated frame, ~160 sq ft (no seating: rain)</td><td class="r">160 sq ft</td><td class="r">Rs 1,000</td><td class="r">Rs 1,60,000</td><td><a href="https://alukraft.pages.dev/products/pergolas/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Clothes-drying stand</td><td>Steel, under the covered half</td><td class="r">1 no</td><td class="r">Rs 6,000</td><td class="r">Rs 6,000</td><td>estimate</td></tr>
+<tr><td>Planters + herb boxes</td><td>Open half: plants only</td><td class="r">1 lot</td><td class="r">Rs 15,000</td><td class="r">Rs 15,000</td><td>estimate</td></tr>
+<tr><td>Outdoor lights</td><td>Wall lights under the cover</td><td class="r">1 lot</td><td class="r">Rs 6,000</td><td class="r">Rs 6,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-pooja-room-2f,-north-east"><summary><span>Pooja room (2F, north-east)</span><b>Rs 1,76,000</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Pooja room walls + roof</td><td>Brick walls on 2 sides + roof slab, ~6&#x27;4&quot; x 5&#x27;7&quot; (builder)</td><td class="r">1 lot</td><td class="r">Rs 55,000</td><td class="r">Rs 55,000</td><td>estimate</td></tr>
+<tr><td>Pooja room door</td><td>Solid wood door with brass bells</td><td class="r">1 no</td><td class="r">Rs 25,000</td><td class="r">Rs 25,000</td><td>estimate</td></tr>
+<tr><td>Pooja unit</td><td>Custom: backlit CNC jaali, drawers, brass bells, platform; 4&#x27;7&quot; wide</td><td class="r">1 no</td><td class="r">Rs 75,000</td><td class="r">Rs 75,000</td><td>estimate</td></tr>
+<tr><td>Floor, light, paint</td><td>Marble-look tile, downlight + backlight, paint</td><td class="r">1 lot</td><td class="r">Rs 15,000</td><td class="r">Rs 15,000</td><td>estimate</td></tr>
+<tr><td>Prayer mat + brass diyas</td><td></td><td class="r">1 lot</td><td class="r">Rs 6,000</td><td class="r">Rs 6,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<details class="croom" id="c-parking"><summary><span>Parking</span><b>Rs 4,000</b></summary>
+<table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Wall guards + wheel stop</td><td>Rubber, for the Grand Vitara bay</td><td class="r">1 lot</td><td class="r">Rs 4,000</td><td class="r">Rs 4,000</td><td>estimate</td></tr>
+</tbody></table></details>
+<p style="margin-top:20px;color:var(--soft);font-size:14.5px">Not included: things you already own (fridge, washing machine, TV), civil work, tiling labour and toilet tiles (builder scope), electrical rewiring beyond the inverter circuit, kitchen utensils and crockery, a car charger and anything you already own. Spreadsheet version: <code>costs/costs.csv</code> in the GitHub repo.</p>
+</div></section>
+
+<section class="band" id="builder">
+  <div class="wrap">
+    <h2>Builder checklist: things to lock before tiling</h2>
+    <ol class="chk" id="chk"></ol>
+  </div>
+</section>
+
+<section class="band sagebar" id="questions">
+  <div class="wrap cols">
+    <div>
+      <h2>Calls I made for you</h2>
+      <ul class="list" id="calls"></ul>
+    </div>
+    <div>
+      <h2>Open questions</h2>
+      <ul class="list" id="qs"></ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">First cut of the interior design, December 2026. Renders made in Blender (Cycles) from the measured plan; furniture, art and fabrics are representative.</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const plates = [
+  ['dining_eve', 'Dining with the lights on', 'The pendant cluster and the lit crockery units are the jewellery of the house.', 1],
+  ['dining', 'Dining under the double-height void', 'Table for six, two glass crockery displays flanking a 6 ft drawer sideboard, brass cascade chandelier dropping from the skylight.', 0],
+  ['living', 'Living room, daylight with one lamp', 'Sofa on the south wall, sage armchairs, travertine-look coffee table, your TV on a fluted-oak console on the travertine wall, and a console with a tall plant in the window corner. Ceiling-to-floor linen sheers make the room feel taller. Lights are warm 2700 K everywhere.', 0],
+  ['kitchen', 'Kitchen, looking towards the backyard', 'Hob and chimney on the south wall where the booklet puts them, your fridge at the end of that run (well away from the door), sink and RO at the window, 18-inch pantry opposite. Fluted-glass slider separates it from dining for heavy cooking.', 0],
+  ['backyard', 'Backyard: garden and covered wet kitchen', 'Utensil sink, dishwasher and drying rack under a teak pergola with a polycarbonate roof, so the house help never needs to enter the main kitchen.', 0],
+  ['guest', 'Guest bedroom (ground floor)', 'King storage bed with the head to the east, 7 ft wardrobe with loft, bench at the foot.', 0],
+  ['parents', "Parents' bedroom (first floor)", 'King storage bed with the head to the east, so it is not against the toilet wall. Low dresser (a TV can go above it later), morning-tea armchair, L-shaped dressing to the side.', 0],
+  ['master', 'Master bedroom, from the window', 'Queen storage bed with the head on the south wall, away from the toilet and balcony. Nightstands with brass wall sconces, sliding wardrobe by the entry, tall wardrobe beside the bed. No TV for now.', 0],
+  ['master2', 'Master bedroom, towards the window', 'A fold-down wall desk beside the front window (shown open) for the occasional workday, and a reading chair.', 0],
+  ['bath', 'Master toilet', 'Large-format ivory tiles to 7 ft, wall-hung WC, oak vanity with a round brass mirror, glass shower.', 0],
+  ['office', 'Second-floor office and gym', 'Executive desk where you face north with the window on your left, a sofa-cum-bed for gatherings, gym mirror and yoga corner, picture-frame mouldings.', 0],
+  ['pooja', 'Pooja room (top floor, north-east)', 'Backlit jaali mandir on the east wall with brass bells and diyas, so you face east while praying. The door opens from the covered terrace.', 0],
+  ['terrace', 'Terrace', 'Half under a bronze polycarbonate roof (clothes-drying stand, pooja room door), the open half kept for plants only. No outdoor seating to maintain in the rains.', 0],
+  ['terrace_eve', 'Terrace in the evening', 'Warm lights under the covered half.', 1],
+];
+document.getElementById('plates').innerHTML = plates.map(([f, t, d, w]) =>
+  `<figure class="plate${w ? ' wide' : ''}"><img loading="lazy" src="img/${f}.jpg" alt="${esc(t)}"><figcaption><b>${esc(t)}</b><span>${esc(d)}</span></figcaption></figure>`).join('');
+
+const rooms = [
+  ['Living (front, south-east)', ['3-seater sofa (7\'10") on the south wall facing the TV; two armchairs make it seat 6–7 without crowding.', 'Your TV on the north wall above a floating fluted-oak console, framed by travertine-look tiles.', 'The pooja moves to its own room on the top floor; this corner gets a console and a tall plant.', 'Slim 9-inch shoe console with an arched brass mirror at the entry, so shoes never reach the sofa.', 'Picture-frame wall mouldings and an LED cove for the old-money feel, without clutter.']],
+  ['Dining (void)', ['6-seater table (6×3 ft) with upholstered chairs centred under the skylight.', 'South wall is all crockery: two glass display units with LED shelves and a 6 ft drawer sideboard between them.', 'Brass cascade chandelier hung from the skylight down to about 5\'4" above the floor.']],
+  ['Kitchen (rear, south-west)', ['Only 6\'10" wide, so: deep 2 ft counter on the hob side, a shallow 18-inch pantry opposite, leaving a 3\'4" aisle.', 'Hob under the chimney on the south wall, as in the booklet; your fridge sits at the end of that run beside the dining opening, not at the door, with a loft above it. The slot is 70 cm wide: please measure your fridge.', 'Microwave and air fryer on the north counter; RO by the sink at the window.', 'Utensil washing and the dishwasher move to the covered backyard wet kitchen through the rear door.']],
+  ['Guest room (rear, north-west, GF)', ['King hydraulic storage bed, head east, two nightstands.', '7 ft wardrobe with loft on the south wall, upholstered bench at the window.']],
+  ['Parents\' room (rear, north-west, 1F)', ['King storage bed, head east: south would put the headboard on the toilet wall, and north is the direction Vastu avoids.', 'Low dresser with drawers; a TV can go above it later.', 'L-shaped wardrobes in the dressing area, about 9 ft of run.', 'Door re-hung so it no longer blocks the dressing opening (see the checklist).']],
+  ['Master bedroom (front, south-east, 1F)', ['Queen storage bed with the head on the south wall, opposite the toilet and balcony, with nightstands and brass sconces.', 'Sliding 6\'8" wardrobe by the entry plus a 7\'9" wardrobe with loft beside the bed: about 14½ ft of storage.', 'No TV for now (the wall stays ready for one); fold-down wall desk beside the east window, sage reading chair.', 'Balcony with cane chairs and a tea table, opening straight off the bedroom.']],
+  ['Office + gym (rear, north-west, 2F)', ['5 ft executive desk where you face north, window on your left, so video calls are lit from the side.', 'Navy or linen sofa-cum-bed (opens to about 4.5×6.5 ft) for gatherings and overflow guests.', 'Full-length gym mirror, yoga rug and a compact dumbbell rack along the passage wall.', 'Walk-in store next door for luggage and seasonal clothes.']],
+  ['Pooja room (2F, north-east)', ['A small room (about 6\'4" × 5\'7") built on the terrace beside the stair block, in the north-east of the top floor, with nothing above it.', 'Backlit jaali mandir on the east wall: you face east while praying.', 'Solid wood door with brass bells, opening from the covered terrace.']],
+  ['Terrace + parking', ['Terrace: half under a bronze polycarbonate roof (the side by the stairs and the pooja room), with a clothes-drying stand; the open half has planters only. No sofa or swing to maintain through the monsoon.', 'Parking: the Grand Vitara is about 5\'11" wide in an 8\'3" bay. Park with the passenger side 5–6 inches off the south wall so the driver gets about 2 ft; add rubber wall guards and a wheel stop. EV point at the end wall.']],
+];
+document.getElementById('roomcards').innerHTML = rooms.map(([t, l]) =>
+  `<div class="room"><h3>${esc(t)}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const store = [
+  ['Master bedroom', 'Sliding wardrobe + tall wardrobe with loft', '14½ ft', 'Both your clothes, with drawers and a long-hanging bay'],
+  ['Parents\' dressing', 'L-shaped wardrobes', '9 ft', 'Clothes, saris on pull-out rods, a locker'],
+  ['2F walk-in', 'Hanging + shelves, seasonal storage', '10 ft', 'Winter wear, luggage, extra bedding'],
+  ['Guest room', 'Wardrobe with loft', '7 ft', 'Guest use plus overflow linen'],
+  ['3 beds', 'Hydraulic lift-up storage', '3 beds', 'Quilts, blankets, rarely used items'],
+  ['Dining', 'Two glass crockery units + drawer sideboard', '11 ft', 'Display crockery, glassware, cutlery, table linen'],
+  ['Kitchen', 'Base and wall cabinets, 18" tall pantry, fridge loft', '≈20 ft', 'Daily crockery, groceries, appliances'],
+  ['Under-stair', 'Two deep pull-outs + laundry tower', '≈8 ft', 'Big vessels, festive dinner sets, cleaning supplies'],
+  ['Living', 'TV console drawers, window console, shoe console', '≈12 ft', 'Media, everyday shoes, odds and ends'],
+  ['Pooja room', 'Drawer base under the mandir', '4½ ft', 'Pooja items, diyas, incense'],
+];
+document.getElementById('store').innerHTML = store.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+const vastu = [
+  ['Pooja in the north-east, nothing above it', 'Pooja room in the north-east of the top floor, so no floor sits above it; the mandir is on the east wall and you face east while praying.'],
+  ['Kitchen in the south-east or north-west', 'Not possible here: the kitchen is in the south-west as built, and the cook faces south because the booklet puts the hob and gas point on the south wall. If this matters to you, the hob run can move to the north wall (cook faces north) before the builder fixes the gas line; tell me and I will redraw the kitchen.'],
+  ['Head to the south or east while sleeping', 'Master: head south. Parents and guest: head east (in those rooms the south wall is the toilet or wardrobe wall). No bed has its head to the north.'],
+  ['Master in the south-west', 'Not possible here: the south-west corners hold the kitchen, the parents\' toilet and dressing, and the top-floor toilet and walk-in. You take the bigger front room (south-east) and your parents the quieter rear room (north-west).'],
+  ['No toilet in the north-east', 'As built, the master toilet sits towards the north-east of the first floor. Keep it light and always clean; this cannot be moved.'],
+  ['Centre open and light', 'The double-height void with the skylight keeps the brahmasthan open and bright.'],
+  ['Heavy storage in the south and west', 'Bedroom wardrobes and the dining crockery wall are on south and west walls. The stairs (and so the inverter and under-stair storage) are on the north side as built.'],
+  ['Work facing north or east', 'Office desk faces north.'],
+];
+document.getElementById('vastu-rows').innerHTML = vastu.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+
+const chk = [
+  ['Approve and order tiles', 'Per the schedule above, one batch per tile type, with the 600×1200 upgrade for the main floor.', 'Urgent'],
+  ['Inverter wiring', 'Separate inverter circuit at the DB for lights, fans and key sockets, plus a 16 A point and earthing in the under-stair cabinet.', 'Before plaster'],
+  ['Re-hang two doors', 'Parents\' bedroom door: move the hinge to the other jamb so the leaf opens against the wall, not across the dressing. Second-floor office door: same, so it does not block the walk-in store.', 'Before frames are fixed'],
+  ['Backyard wet kitchen', 'Water inlet and drain for a utensil sink and dishwasher outside the kitchen rear door, a 16 A socket, and a light point. Confirm the society allows a polycarbonate roof on a pergola.', 'Before tiling'],
+  ['Kitchen chimney duct', 'Both side walls are shared with the neighbours, so the 6-inch chimney duct must run along the ceiling to the rear (west) wall and out there.', 'Before tiling'],
+  ['Pooja room on the terrace', 'Two brick walls and a roof slab (about 6\'4" × 5\'7") beside the stair block in the north-east of the terrace, a door opening, a light point and a socket on the inverter circuit. Check that the society allows it.', 'Before terrace tiling'],
+  ['Terrace roof', 'Fixing points for a powder-coated frame and bronze polycarbonate roof over the half of the terrace next to the stairs, with the slope draining to a rainwater outlet.', 'Before terrace tiling'],
+  ['Stairs', 'Single-piece light granite treads with rounded nosing in place of tiles on treads.', 'With flooring'],
+  ['Toilet levels', 'A 10–15 mm step-down at every toilet door with a stone threshold, and floors sloped to the drain inside the glass shower area.', 'With flooring'],
+  ['Ceiling plan', 'Keep the clear height; only a 6-inch perimeter drop for the LED cove in the living room, bedrooms and office. Fans on short downrods.', 'After tiling'],
+  ['Parking', 'Anti-skid parking tiles with a fall to the road; EV charging point at the inner end of the bay.', 'With flooring'],
+  ['Shower niches', 'One recessed niche (about 12×24 inch) inside each shower, cut before wall tiling.', 'Before wall tiling'],
+];
+document.getElementById('chk').innerHTML = chk.map(([t, d, w]) => `<li><div><b>${esc(t)}</b><span class="tag">${esc(w)}</span><p>${esc(d)}</p></div></li>`).join('');
+
+const calls = [
+  'Queen bed in the master instead of a king, so the doors open fully and the tall wardrobe still fits beside the bed.',
+  'Pooja moved to its own room in the north-east of the top floor, with nothing built above it.',
+  'No seating on the terrace; half of it covered for drying clothes and getting to the pooja room in the rain.',
+  'No lounge furniture at the first-floor landing: it stays a clear passage.',
+  'Utensil washing and the dishwasher moved outside to a covered wet kitchen; the inside kitchen stays clean and open to the dining area.',
+  'Fluted-glass sliding partition between the kitchen and the dining area, so the kitchen can be open or closed during heavy cooking.',
+  'One floor tile for the whole house instead of a different tile per room.',
+  'No smart-home: plain switches, warm LEDs, a few lamps.',
+  'Travertine-look feature walls, which add warmth for little cost because they come from the same tile order.',
+];
+document.getElementById('calls').innerHTML = calls.map(x => `<li>${esc(x)}</li>`).join('');
+const qs = [
+  'Do you approve the main floor tile (warm ivory marble-look GVT, 600×1200, satin)? Budget for the upgrade?',
+  'Kitchen counter: builder granite in a light shade, or upgrade to quartz?',
+  'Your fridge and washing machine: what are their widths? The fridge slot is 70 cm and the laundry slot about 66 cm.',
+  'Kitchen: keep the hob on the south wall as the booklet has it, or move it to the north wall so you cook facing north?',
+  'Does the society allow a pooja room and a polycarbonate roof on the terrace?',
+  'Does the society allow a covered pergola in the backyard?',
+  'Feature walls: travertine-look tiles, or lime-wash paint to save money?',
+  'Sofa-cum-bed colour: navy (more character) or linen (calmer)?',
+];
+document.getElementById('qs').innerHTML = qs.map(x => `<li>${esc(x)}</li>`).join('');
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script>
+{
+const T = {"scenes":{"living":{"title":"Living room","fl":0,"u":7.95,"v":29.0,"yaw":58.0,"hs":[{"to":"dining","yaw":164.2,"pitch":-10.5,"text":"Go to Dining"},{"to":"understair","yaw":-162.4,"pitch":-10.4,"text":"Go to Under-stair storage"}]},"dining":{"title":"Dining","fl":0,"u":8.65,"v":17.2,"yaw":97.9,"hs":[{"to":"living","yaw":23.4,"pitch":-10.3,"text":"Go to Living room"},{"to":"kitchen","yaw":143.9,"pitch":-10.7,"text":"Go to Kitchen"},{"to":"understair","yaw":-108.1,"pitch":-20.9,"text":"Go to Under-stair storage"},{"to":"lounge","yaw":-138.7,"pitch":23.9,"text":"Up to first-floor landing"}]},"kitchen":{"title":"Kitchen","fl":0,"u":3.75,"v":5.0,"yaw":118.4,"hs":[{"to":"dining","yaw":-0.0,"pitch":-16.9,"text":"Go to Dining"},{"to":"backyard","yaw":175.8,"pitch":-16.9,"text":"Go to Backyard"}]},"understair":{"title":"Under-stair storage","fl":0,"u":11.95,"v":16.6,"yaw":-122.7,"hs":[{"to":"dining","yaw":84.8,"pitch":-20.4,"text":"Go to Dining"},{"to":"guest","yaw":153.8,"pitch":-13.0,"text":"Go to Guest bedroom"},{"to":"lounge","yaw":-160.0,"pitch":37.6,"text":"Up to first-floor landing"}]},"guest":{"title":"Guest bedroom","fl":0,"u":10.65,"v":7.8,"yaw":-62.1,"hs":[{"to":"understair","yaw":37.6,"pitch":-28.4,"text":"Go to Under-stair storage"}]},"backyard":{"title":"Backyard","fl":0,"u":10.55,"v":-3.5,"yaw":119.7,"hs":[{"to":"kitchen","yaw":64.1,"pitch":-13.8,"text":"Go to Kitchen"}]},"lounge":{"title":"First-floor landing","fl":1,"u":8.55,"v":15.6,"yaw":86.2,"hs":[{"to":"dining","yaw":75.7,"pitch":-60.0,"text":"Down to dining"},{"to":"parents","yaw":178.3,"pitch":-18.0,"text":"Go to Parents' bedroom"},{"to":"master","yaw":-1.2,"pitch":-19.6,"text":"Go to Master bedroom"},{"to":"office","yaw":-121.0,"pitch":22.9,"text":"Up to office and gym"}]},"parents":{"title":"Parents' bedroom","fl":1,"u":10.55,"v":4.5,"yaw":-35.9,"hs":[{"to":"lounge","yaw":19.6,"pitch":-14.3,"text":"Go to First-floor landing"}]},"master":{"title":"Master bedroom","fl":1,"u":6.55,"v":33.6,"yaw":134.1,"hs":[{"to":"lounge","yaw":-171.1,"pitch":-6.9,"text":"Go to First-floor landing"},{"to":"mbath","yaw":-119.1,"pitch":-19.5,"text":"Go to Master toilet"},{"to":"balcony","yaw":-85.8,"pitch":-22.0,"text":"Go to Balcony"}]},"mbath":{"title":"Master toilet","fl":1,"u":13.55,"v":29.8,"yaw":171.1,"hs":[{"to":"master","yaw":62.3,"pitch":-26.2,"text":"Go to Master bedroom"}]},"balcony":{"title":"Balcony","fl":1,"u":15.15,"v":37.6,"yaw":-0.0,"hs":[{"to":"master","yaw":129.1,"pitch":-15.6,"text":"Go to Master bedroom"}]},"office":{"title":"Office and gym","fl":2,"u":13.75,"v":5.5,"yaw":109.0,"hs":[{"to":"lounge","yaw":42.0,"pitch":-23.3,"text":"Down to first-floor landing"},{"to":"terrace","yaw":48.7,"pitch":-7.3,"text":"Go to Terrace"}]},"terrace":{"title":"Terrace","fl":2,"u":8.05,"v":33.0,"yaw":4.1,"hs":[{"to":"office","yaw":179.0,"pitch":-10.1,"text":"Go to Office and gym"},{"to":"pooja","yaw":-123.7,"pitch":-16.0,"text":"Go to Pooja room"}]},"pooja":{"title":"Pooja room","fl":2,"u":16.55,"v":28.0,"yaw":-2.5,"hs":[{"to":"terrace","yaw":66.8,"pitch":-28.3,"text":"Go to Terrace"}]}},"rooms":{"0":[[0.0,10.9,22.0,34.6,"Living"],[0.0,9.15,10.4,22.0,"Dining"],[0.0,6.85,0,10.0,"Kitchen"],[7.25,19.55,0,10.0,"Guest bedroom"],[11.3,19.55,19.8,24.2,"Toilet"],[11.3,19.55,24.6,41.0,"Car parking"],[0.0,19.55,-9.0,-0.75,"Backyard"]],"1":[[6.6,19.55,0,10.3,"Parents' bedroom"],[0.0,6.3,0,5.6,"Toilet"],[0.0,6.3,6.0,10.8,"Dressing"],[5.0,10.4,11.2,20.0,"Landing"],[0.0,10.4,20.4,39.7,"Master bedroom"],[10.8,19.55,26.6,32.4,"Master toilet"],[10.8,19.55,32.9,39.7,"Balcony"],[10.8,19.55,19.4,26.1,"Passage"],[0.0,5.0,11.2,20.0,"Void"]],"2":[[7.2,19.55,0,10.4,"Office + gym"],[0.0,6.8,0,5.0,"Toilet"],[0.0,6.8,5.4,10.4,"Walk-in store"],[0.0,4.9,10.8,20.0,"Void + skylight"],[0.0,19.55,26.5,40.0,"Terrace"],[13.95,19.55,26.5,32.5,"Pooja room"],[5.3,10.4,10.8,26.0,"Lobby"],[10.6,19.55,10.8,26.1,"Stair"]]}};
+const ORDER = ['living','dining','kitchen','backyard','understair','guest','lounge','parents','master','mbath','balcony','office','terrace','pooja'];
+const NOTE = {
+  living: 'Sofa on the south wall, your TV on the travertine wall opposite, a console and tall plant in the window corner.',
+  dining: 'Table for six under the double-height void. The whole south wall is crockery: two lit glass units and a 6 ft sideboard.',
+  kitchen: 'Hob and chimney on the south wall (where the booklet puts the gas point), your fridge at the end of that run, sink at the rear window, 18-inch pantry opposite.',
+  backyard: 'Covered wet kitchen for utensil washing and the dishwasher, the rest kept as garden.',
+  understair: 'Pull-outs under the first flight, louvered inverter cabinet under the landing, laundry tower by the toilet.',
+  guest: 'King storage bed with the head to the east, 7 ft wardrobe with loft on the south wall, bench by the window.',
+  lounge: 'The landing at the glass railing, kept clear: there is no room for seating here.',
+  parents: 'King storage bed with the head to the east (not against the toilet wall), a low dresser that can take a TV later, dressing through the side opening.',
+  master: 'Queen storage bed with the head to the south, away from the toilet and balcony. Two wardrobes, a fold-down desk by the east window, no TV for now.',
+  mbath: 'Wall-hung WC, oak vanity with a brass mirror, glass shower, ivory tiles to 7 ft.',
+  balcony: 'Wood-look tiles, two cane chairs and a tea table, facing east.',
+  office: 'Desk where you face north with the window on your left, sofa-cum-bed, gym mirror and yoga corner.',
+  terrace: 'Half the terrace under a bronze polycarbonate roof with a clothes-drying stand; the open half has only plants. No outdoor seating to maintain through the rains.',
+  pooja: 'Pooja room in the north-east corner of the top floor. The mandir is on the east wall, so you face east while praying.'
+};
+const NB = null; if (NB) Object.assign(NOTE, NB);
+const S = T.scenes;
+const tip = (div, text) => { const b = document.createElement('span'); b.className = 'hsl'; b.textContent = text; div.appendChild(b); };
+const scenes = {};
+for (const k of ORDER) {
+  const s = S[k];
+  scenes[k] = { title: s.title, type: 'equirectangular', panorama: 'tour/pano_' + k + '.jpg', yaw: s.yaw, pitch: -4, hfov: 105,
+    hotSpots: s.hs.map(h => ({ pitch: h.pitch, yaw: h.yaw, type: 'scene', sceneId: h.to, cssClass: 'hs', createTooltipFunc: tip, createTooltipArgs: h.text })) };
+}
+const el = id => document.getElementById(id);
+let viewer = null;
+try {
+  viewer = pannellum.viewer('pano', { default: { firstScene: 'living', sceneFadeDuration: 600, autoLoad: true, showFullscreenCtrl: false, compass: false, hfov: 105, minHfov: 45, maxHfov: 120 }, scenes });
+} catch (e) { el('pano').textContent = 'The 3D viewer could not load. Check your connection and reload the page.'; }
+
+const NS = 'http://www.w3.org/2000/svg';
+const map = el('map');
+let mapFl = -1, cone = null, cur = '';
+function mk(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const a in attrs) n.setAttribute(a, attrs[a]); parent.appendChild(n); return n; }
+function drawMap(fl) {
+  mapFl = fl; map.textContent = '';
+  const x0 = fl === 0 ? -10 : -1.5, x1 = 42, Y = u => 20.6 - u;
+  map.setAttribute('viewBox', `${x0} -1 ${x1 - x0} 23`);
+  for (const [u0, u1, v0, v1, name] of T.rooms[fl]) {
+    const outside = /backyard|terrace|balcony|parking/i.test(name);
+    mk('rect', { x: v0, y: Y(u1), width: v1 - v0, height: u1 - u0, class: 'rm' + (outside ? ' out' : '') }, map);
+    if (!/void|stair|passage|lobby/i.test(name) && (v1 - v0) > 5) {
+      const t = mk('text', { x: (v0 + v1) / 2, y: Y(u0) - 1.1, class: 'rl' }, map); t.textContent = name;
+    }
+  }
+  cone = mk('path', { class: 'cone', d: '' }, map);
+  for (const k of ORDER) {
+    const s = S[k]; if (s.fl !== fl) continue;
+    const g = mk('g', { 'data-k': k, tabindex: '0', role: 'button', 'aria-label': 'Go to ' + s.title }, map);
+    mk('circle', { cx: s.v, cy: Y(s.u), r: 2.4, class: 'hit' }, g);
+    mk('circle', { cx: s.v, cy: Y(s.u), r: 0.75, class: 'dot', id: 'dot-' + k }, g);
+    const t = mk('text', { x: s.v, y: Y(s.u) + 2.2, class: 'dl' }, g); t.textContent = s.title.replace(' bedroom', '').replace('First-floor ', '').replace(' storage', '');
+    g.addEventListener('click', () => go(k));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(k); } });
+  }
+}
+function go(k) { if (viewer && k !== cur) viewer.loadScene(k); }
+function setUI(k) {
+  cur = k; const s = S[k], i = ORDER.indexOf(k);
+  el('roomname').textContent = s.title;
+  el('roomstep').textContent = `${i + 1} of ${ORDER.length}`;
+  el('roomnote').textContent = NOTE[k] || '';
+  if (s.fl !== mapFl) drawMap(s.fl);
+  for (const n of map.querySelectorAll('.dot')) n.classList.toggle('cur', n.id === 'dot-' + k);
+  for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(+b.dataset.fl === s.fl));
+}
+function tick() {
+  if (viewer && !document.hidden) {
+    const k = viewer.getScene();
+    if (k && k !== cur) setUI(k);
+    const s = S[cur];
+    if (s && cone) {
+      const yaw = viewer.getYaw() * Math.PI / 180, hf = viewer.getHfov() * Math.PI / 360, r = 7, cx = s.v, cy = 20.6 - s.u;
+      const p = a => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+      cone.setAttribute('d', `M${cx} ${cy}L${p(yaw - hf)}A${r} ${r} 0 0 1 ${p(yaw + hf)}Z`);
+    }
+  }
+}
+setUI('living');
+setInterval(tick, 90);
+el('next').addEventListener('click', () => go(ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]));
+el('prev').addEventListener('click', () => go(ORDER[(ORDER.indexOf(cur) - 1 + ORDER.length) % ORDER.length]));
+for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => {
+  const fl = +b.dataset.fl; const k = ORDER.find(x => S[x].fl === fl); if (S[cur].fl !== fl) go(k);
+});
+}
+</script>
+<div class="zbox" id="zbox" role="dialog" aria-modal="true" aria-label="Zoomed picture" hidden>
+  <img id="zimg" alt="">
+  <button type="button" class="btn zclose" id="zclose">Close</button>
+  <p class="zhint">Pinch or scroll to zoom, drag to move, double-tap to zoom in or out.</p>
+</div>
+<script>
+{
+  const box = document.getElementById('zbox'), img = document.getElementById('zimg');
+  let s = 1, x = 0, y = 0, pts = new Map(), d0 = 0, s0 = 1, last = 0, opener = null;
+  const apply = () => { img.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+  const clamp = v => Math.min(8, Math.max(1, v));
+  const zoomAt = (ns, cx, cy) => {
+    const r = box.getBoundingClientRect(); const ox = cx - r.width / 2, oy = cy - r.height / 2;
+    ns = clamp(ns); x = ox - (ox - x) * ns / s; y = oy - (oy - y) * ns / s; s = ns;
+    if (s === 1) { x = 0; y = 0; } apply();
+  };
+  function open(src, alt, from) {
+    opener = from; img.src = src; img.alt = alt || ''; s = 1; x = 0; y = 0; apply();
+    box.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('zclose').focus();
+  }
+  function close() { box.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); if (opener) opener.focus(); }
+  document.addEventListener('click', e => {
+    const im = e.target.closest('.plate img, .plan img, .cuts img, .zoomable');
+    if (!im || box.contains(im)) return;
+    open(im.currentSrc || im.src, im.alt, im);
+  });
+  for (const im of document.querySelectorAll('.plate img, .plan img, .cuts img')) { im.tabIndex = 0; im.style.cursor = 'zoom-in'; }
+  document.addEventListener('keydown', e => {
+    if (!box.hidden && e.key === 'Escape') close();
+    const im = e.target.closest && e.target.closest('.plate img, .plan img, .cuts img');
+    if (im && box.hidden && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(im.currentSrc || im.src, im.alt, im); }
+  });
+  document.getElementById('zclose').addEventListener('click', close);
+  box.addEventListener('wheel', e => { e.preventDefault(); zoomAt(s * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); }, { passive: false });
+  box.addEventListener('pointerdown', e => {
+    if (e.target.id === 'zclose') return;
+    box.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a.x - b.x, a.y - b.y); s0 = s; }
+    const now = Date.now(); if (pts.size === 1 && now - last < 300) zoomAt(s > 1.2 ? 1 : 2.6, e.clientX, e.clientY); last = now;
+  });
+  box.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    const p = pts.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; zoomAt(s0 * Math.hypot(a.x - b.x, a.y - b.y) / d0, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+    else if (s > 1) { x += dx; y += dy; apply(); }
+  });
+  const up = e => pts.delete(e.pointerId);
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('click', e => { if (e.target === box && s === 1) close(); });
+}
+</script>
+</body>
+</html>

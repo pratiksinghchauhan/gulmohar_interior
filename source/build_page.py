@@ -1,0 +1,259 @@
+import json, re, sys, os
+D = '/tmp/claude-0/s/502535891025/scratchpad/site/'
+BUD = len(sys.argv) > 1 and sys.argv[1] == 'b'
+OUT = D[:-1] + '_b/' if BUD else D
+URL_FULL = 'https://claude.ai/artifact/MoBReHDPN3A8jUqP8zn8aP'
+URL_BUD = open(D + 'budget_url.txt').read().strip() if os.path.exists(D + 'budget_url.txt') else ''
+s = open(D + 'index.src.html').read()
+frag = open(D + 'tour_fragment.html').read()
+tour = json.load(open(D + 'tour.json'))
+
+CSS = r"""
+.tour{background:var(--card);padding:18px max(3vw,14px) 22px;border-bottom:1px solid var(--rule)}
+.tourbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1400px;margin:0 auto 14px}
+.tourbar h1{font-size:clamp(30px,4vw,44px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tab:hover,.btn:hover{border-color:var(--ink)}
+.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.tab[aria-selected=true],.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.pano{width:100%;height:min(68vh,720px);min-height:320px;border-radius:6px;overflow:hidden;background:#2a241e;color:#eee}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px 32px;align-items:start}
+.where{font-family:"Gilda Display",Georgia,serif;font-size:28px;line-height:1.1;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.where .sm{font-family:Jost,system-ui,sans-serif}
+.here p{margin:0 0 10px}
+.nav2{display:flex;gap:8px;flex-wrap:wrap}
+.map{width:100%;height:auto;display:block}
+.map .rm{fill:var(--bg);stroke:var(--soft);stroke-width:.12}
+.map .rm.out{fill:color-mix(in srgb,var(--sage) 22%,var(--bg))}
+.map .rl{font:1px Jost,system-ui,sans-serif;fill:var(--soft);text-anchor:middle;dominant-baseline:middle}
+.map .dot{fill:var(--brass);cursor:pointer}
+.map .hit{fill:transparent;cursor:pointer}
+.map .cur{fill:var(--ink)}
+.map .cone{fill:color-mix(in srgb,var(--brass) 38%,transparent)}
+.map .dl{font:600 1.05px Jost,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:.35px}
+.hint{grid-column:1/-1;margin:0}
+.cuts{display:grid;gap:clamp(18px,2.4vw,32px)}
+.cuts img{aspect-ratio:auto;object-fit:contain;background:#efe7d3}
+.hs{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.93);border:2px solid #9a733a;box-shadow:0 2px 12px rgba(0,0,0,.4);cursor:pointer}
+.hs::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#9a733a}
+.hsl{position:absolute;left:50%;top:40px;transform:translateX(-50%);white-space:nowrap;background:rgba(25,20,15,.8);color:#fff;font:14px/1.2 Jost,system-ui,sans-serif;padding:6px 10px;border-radius:14px;pointer-events:none}
+@media(max-width:760px){.side{grid-template-columns:minmax(0,1fr)}.map .rl{display:none}.pano{height:62vh}}
+"""
+
+JS = r"""
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script>
+{
+const T = __TOUR__;
+const ORDER = ['living','dining','kitchen','backyard','understair','guest','lounge','parents','master','mbath','balcony','office','terrace','pooja'];
+const NOTE = {
+  living: 'Sofa on the south wall, your TV on the travertine wall opposite, a console and tall plant in the window corner.',
+  dining: 'Table for six under the double-height void. The whole south wall is crockery: two lit glass units and a 6 ft sideboard.',
+  kitchen: 'Hob and chimney on the south wall (where the booklet puts the gas point), your fridge at the end of that run, sink at the rear window, 18-inch pantry opposite.',
+  backyard: 'Covered wet kitchen for utensil washing and the dishwasher, the rest kept as garden.',
+  understair: 'Pull-outs under the first flight, louvered inverter cabinet under the landing, laundry tower by the toilet.',
+  guest: 'King storage bed with the head to the east, 7 ft wardrobe with loft on the south wall, bench by the window.',
+  lounge: 'The landing at the glass railing, kept clear: there is no room for seating here.',
+  parents: 'King storage bed with the head to the east (not against the toilet wall), a low dresser that can take a TV later, dressing through the side opening.',
+  master: 'Queen storage bed with the head to the south, away from the toilet and balcony. Two wardrobes, a fold-down desk by the east window, no TV for now.',
+  mbath: 'Wall-hung WC, oak vanity with a brass mirror, glass shower, ivory tiles to 7 ft.',
+  balcony: 'Wood-look tiles, two cane chairs and a tea table, facing east.',
+  office: 'Desk where you face north with the window on your left, sofa-cum-bed, gym mirror and yoga corner.',
+  terrace: 'Half the terrace under a bronze polycarbonate roof with a clothes-drying stand; the open half has only plants. No outdoor seating to maintain through the rains.',
+  pooja: 'Pooja room in the north-east corner of the top floor. The mandir is on the east wall, so you face east while praying.'
+};
+const NB = __NB__; if (NB) Object.assign(NOTE, NB);
+const S = T.scenes;
+const tip = (div, text) => { const b = document.createElement('span'); b.className = 'hsl'; b.textContent = text; div.appendChild(b); };
+const scenes = {};
+for (const k of ORDER) {
+  const s = S[k];
+  scenes[k] = { title: s.title, type: 'equirectangular', panorama: 'tour/pano_' + k + '.jpg', yaw: s.yaw, pitch: -4, hfov: 105,
+    hotSpots: s.hs.map(h => ({ pitch: h.pitch, yaw: h.yaw, type: 'scene', sceneId: h.to, cssClass: 'hs', createTooltipFunc: tip, createTooltipArgs: h.text })) };
+}
+const el = id => document.getElementById(id);
+let viewer = null;
+try {
+  viewer = pannellum.viewer('pano', { default: { firstScene: 'living', sceneFadeDuration: 600, autoLoad: true, showFullscreenCtrl: false, compass: false, hfov: 105, minHfov: 45, maxHfov: 120 }, scenes });
+} catch (e) { el('pano').textContent = 'The 3D viewer could not load. Check your connection and reload the page.'; }
+
+const NS = 'http://www.w3.org/2000/svg';
+const map = el('map');
+let mapFl = -1, cone = null, cur = '';
+function mk(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const a in attrs) n.setAttribute(a, attrs[a]); parent.appendChild(n); return n; }
+function drawMap(fl) {
+  mapFl = fl; map.textContent = '';
+  const x0 = fl === 0 ? -10 : -1.5, x1 = 42, Y = u => 20.6 - u;
+  map.setAttribute('viewBox', `${x0} -1 ${x1 - x0} 23`);
+  for (const [u0, u1, v0, v1, name] of T.rooms[fl]) {
+    const outside = /backyard|terrace|balcony|parking/i.test(name);
+    mk('rect', { x: v0, y: Y(u1), width: v1 - v0, height: u1 - u0, class: 'rm' + (outside ? ' out' : '') }, map);
+    if (!/void|stair|passage|lobby/i.test(name) && (v1 - v0) > 5) {
+      const t = mk('text', { x: (v0 + v1) / 2, y: Y(u0) - 1.1, class: 'rl' }, map); t.textContent = name;
+    }
+  }
+  cone = mk('path', { class: 'cone', d: '' }, map);
+  for (const k of ORDER) {
+    const s = S[k]; if (s.fl !== fl) continue;
+    const g = mk('g', { 'data-k': k, tabindex: '0', role: 'button', 'aria-label': 'Go to ' + s.title }, map);
+    mk('circle', { cx: s.v, cy: Y(s.u), r: 2.4, class: 'hit' }, g);
+    mk('circle', { cx: s.v, cy: Y(s.u), r: 0.75, class: 'dot', id: 'dot-' + k }, g);
+    const t = mk('text', { x: s.v, y: Y(s.u) + 2.2, class: 'dl' }, g); t.textContent = s.title.replace(' bedroom', '').replace('First-floor ', '').replace(' storage', '');
+    g.addEventListener('click', () => go(k));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(k); } });
+  }
+}
+function go(k) { if (viewer && k !== cur) viewer.loadScene(k); }
+function setUI(k) {
+  cur = k; const s = S[k], i = ORDER.indexOf(k);
+  el('roomname').textContent = s.title;
+  el('roomstep').textContent = `${i + 1} of ${ORDER.length}`;
+  el('roomnote').textContent = NOTE[k] || '';
+  if (s.fl !== mapFl) drawMap(s.fl);
+  for (const n of map.querySelectorAll('.dot')) n.classList.toggle('cur', n.id === 'dot-' + k);
+  for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(+b.dataset.fl === s.fl));
+}
+function tick() {
+  if (viewer && !document.hidden) {
+    const k = viewer.getScene();
+    if (k && k !== cur) setUI(k);
+    const s = S[cur];
+    if (s && cone) {
+      const yaw = viewer.getYaw() * Math.PI / 180, hf = viewer.getHfov() * Math.PI / 360, r = 7, cx = s.v, cy = 20.6 - s.u;
+      const p = a => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+      cone.setAttribute('d', `M${cx} ${cy}L${p(yaw - hf)}A${r} ${r} 0 0 1 ${p(yaw + hf)}Z`);
+    }
+  }
+}
+setUI('living');
+setInterval(tick, 90);
+el('next').addEventListener('click', () => go(ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]));
+el('prev').addEventListener('click', () => go(ORDER[(ORDER.indexOf(cur) - 1 + ORDER.length) % ORDER.length]));
+for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => {
+  const fl = +b.dataset.fl; const k = ORDER.find(x => S[x].fl === fl); if (S[cur].fl !== fl) go(k);
+});
+}
+</script>
+"""
+
+NB = None
+if BUD:
+    NB = {
+      'living': 'Sofa on the south wall, a wall-hung laminate TV unit for your TV on the wall opposite, plain painted ceiling with LED panels, one plant in the window corner.',
+      'dining': 'Table for six under the double-height void, one 6 ft laminate crockery sideboard on the south wall and three simple pendants instead of the chandelier.',
+      'kitchen': 'Same layout: hob and chimney on the south wall, your fridge at the end of the run, sink at the rear window, pantry opposite. Laminate shutters, builder granite top.',
+      'backyard': 'A utensil sink under a simple polycarbonate cover; the dishwasher can come later. The rest is garden.',
+      'guest': 'King box-storage bed with the head to the east, 7 ft laminate wardrobe, ready-made curtains.',
+      'parents': 'King box-storage bed with the head to the east, L-shaped wardrobes with lofts, a low dresser. An AC is included here.',
+      'master': 'Queen hydraulic bed with the head to the south, two hinged laminate wardrobes, the fold-down desk. An AC is included here.',
+      'mbath': 'Builder fittings and tiles, a ready-made vanity, one fixed glass shower panel.',
+      'office': 'Desk where you face north, sofa-cum-bed and gym mirror; no false ceiling.',
+    }
+JS = JS.replace('__NB__', json.dumps(NB))
+
+def budget(s):
+    s = s.replace('<title>Villament Interior Design</title>', '<title>Villament Interiors, Budget</title>')
+    s = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="The budget version of a villament interior design folio: a 360-degree room-by-room walkthrough, a rotatable 3D model of each floor, photoreal renders, furnished plans and a complete room-by-room cost sheet for about 17 lakh rupees. Laminate joinery, plain ceilings, ready-made furniture. Also called a budget fit-out plan or virtual tour.">', s, 1)
+    a = s.index('<section class="band">'); b = s.index('</section>', a) + len('</section>')
+    s = s[:a] + BUD_INTRO + s[b:]
+    s = s.replace('<a href="#tiles">Tiles for the builder</a>', '<a href="#diff">What changes</a><a href="#tiles">Tiles for the builder</a>', 1)
+    s = s.replace('<section class="band" id="rooms" style="padding-top:0">', '<section class="band" id="rooms" style="padding-top:0"><div class="wrap"><p class="note">These room notes describe the full version. In this budget version the layout, beds, wardrobes and Vastu choices stay the same; the <a href="#diff">What changes</a> table lists every finish that is simpler.</p></div>', 1)
+    i = s.index('const plates = ['); j = s.index('];', i) + 2
+    s = s[:i] + BUD_PLATES + s[j:]
+    return s
+
+BUD_PLATES = r"""const plates = [
+  ['living_eve', 'Living room in the evening', 'Plain painted ceiling with warm LED panels, laminate TV unit for your TV, ready-made sofa and two accent chairs.', 1],
+  ['living', 'Living room, daylight', 'Same layout as the full version: sofa on the south wall, TV on the wall opposite, one tall plant in the window corner, ready-made curtains.', 0],
+  ['dining', 'Dining under the double-height void', 'Table for six, one 6 ft laminate crockery sideboard, three simple pendants instead of the cascade chandelier.', 0],
+  ['dining_eve', 'Dining with the lights on', 'The pendants and downlights in the evening.', 0],
+  ['kitchen', 'Kitchen, looking towards the backyard', 'Same layout, laminate shutters, builder granite top, 3-burner glass hob and 60 cm chimney on the south wall, your fridge at the end of the run.', 0],
+  ['backyard', 'Backyard', 'Utensil sink under a polycarbonate cover; the dishwasher can come later.', 0],
+  ['guest', 'Guest bedroom (ground floor)', 'King box-storage bed with the head to the east, 7 ft laminate wardrobe, no false ceiling.', 0],
+  ['parents', "Parents' bedroom (first floor)", 'King box-storage bed with the head to the east, low dresser, L-shaped wardrobes with lofts, AC included.', 0],
+  ['master', 'Master bedroom', 'Queen hydraulic bed with the head to the south, two hinged laminate wardrobes, the fold-down desk by the window, AC included.', 0],
+  ['bath', 'Master toilet', 'Builder tiles and fittings, a ready-made vanity and one fixed glass shower panel.', 0],
+  ['office', 'Second-floor office and gym', 'Desk where you face north, sofa-cum-bed, gym mirror.', 0],
+  ['pooja', 'Pooja room (top floor, north-east)', 'A simpler laminate mandir with a CNC jaali on the east wall, so you face east while praying.', 0],
+  ['terrace', 'Terrace', 'Half under an MS-frame polycarbonate roof with a drying stand; the open half for plants.', 0],
+  ['understair', 'Under-stair storage', 'One deep pull-out, the inverter bay and a laundry shelf.', 0],
+];"""
+
+BUD_INTRO = '''<section class="band" id="diff">
+  <div class="wrap">
+    <h2>The same house for about Rs 17 lakh</h2>
+    <p class="lede">The layout, room sizes, storage beds, wardrobes, pooja room, half-covered terrace and Vastu choices stay exactly as in the full version. The savings come from finishes: laminate instead of veneer, plain painted ceilings instead of false ceilings with coves, ready-made furniture, two ACs instead of five, and no decorative extras. Everything you need to move in is in the cost sheet below, with a 10% contingency.</p>
+    <table class="stack"><thead><tr><th>Item</th><th>Full version (Rs 39 lakh)</th><th>Budget version (Rs 17 lakh)</th></tr></thead><tbody>
+      <tr><td>Ceilings</td><td>Gypsum false ceilings with warm LED coves in 5 rooms</td><td>Plain painted ceilings with LED panel lights</td></tr>
+      <tr><td>Joinery</td><td>BWP ply, oak veneer and acrylic, Hettich-class hardware</td><td>HDHMR or BWR ply with laminate, basic soft-close hinges</td></tr>
+      <tr><td>Kitchen</td><td>Quartz top, subway backsplash, 4-burner built-in hob, 90 cm chimney, air fryer</td><td>Builder granite and dado, 3-burner glass hob, 60 cm filterless chimney</td></tr>
+      <tr><td>Living</td><td>Travertine TV wall, fluted floating console, side table and lamp, console in the window corner</td><td>Painted TV wall, wall-hung laminate TV unit, one plant in the corner</td></tr>
+      <tr><td>Dining</td><td>Two lit glass crockery units + 6 ft sideboard, travertine void wall, cascade chandelier</td><td>One 6 ft laminate sideboard, three simple pendants</td></tr>
+      <tr><td>Bedrooms</td><td>Solid sheesham storage beds, wall mouldings, sconces, reading chairs, sliding wardrobe</td><td>Engineered-wood storage beds, plain walls, bedside lamps, hinged wardrobes</td></tr>
+      <tr><td>Toilets</td><td>Frameless 10 mm glass enclosures, Jaquar fitting upgrade, quartz vanity</td><td>One fixed 8 mm glass panel each, builder fittings, ready-made vanity</td></tr>
+      <tr><td>ACs</td><td>5 Daikin 5-star</td><td>2 Lloyd 3-star (master and parents); add the rest later on the same points</td></tr>
+      <tr><td>Inverter</td><td>3 kVA with 3 batteries</td><td>1.5 kVA with 2 batteries (lights, fans, router, fridge)</td></tr>
+      <tr><td>Backyard and terrace</td><td>Teak pergola, dishwasher, garden bench; aluminium-frame roof</td><td>MS-frame polycarbonate covers, utensil sink only (dishwasher later)</td></tr>
+      <tr><td>Kept the same</td><td colspan="2">Marble-look 600×1200 floor tile, pooja room, fold-down desk, under-stair storage, BLDC fans, curtains in every room</td></tr>
+    </tbody></table>
+  </div>
+</section>'''
+
+# 1. head: pannellum css
+s = s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">',
+              '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">', 1)
+# 2. css
+s = s.replace('@media(max-width:820px)', CSS.strip() + '\n@media(max-width:820px)', 1)
+# 3. replace hero with tour
+a = s.index('<figure class="hero">'); b = s.index('</figure>', a) + len('</figure>')
+s = s[:a] + frag + s[b:]
+# 4. nav links
+s = s.replace('<a href="#tiles">Tiles for the builder</a>', '<a href="#walk">Walkthrough</a><a href="#cutaways">Floors in 3D</a><a href="#tiles">Tiles for the builder</a>', 1)
+# 5. script before final </body>
+i = s.rindex('</body>')
+s = s[:i] + JS.replace('__TOUR__', json.dumps(tour, separators=(',', ':'))) + s[i:]
+# 6. search meta
+s = re.sub(r'<meta name="claude:search" content="[^"]*">',
+           '<meta name="claude:search" content="An interior design folio for a three-storey villament with a 360-degree room-by-room virtual walkthrough, a floor map showing where you stand, 3D cutaways of each floor, photoreal renders, furnished floor plans, a tile schedule and a builder checklist. Warm ivory, light oak, sage and brass styling. Also called a virtual tour, lookbook or design proposal.">', s, 1)
+# 7. costs section
+cfrag = open(OUT + 'costs_fragment.html').read(); ccss = open(OUT + 'costs.css').read()
+s = s.replace('@media(max-width:820px)', ccss.strip() + '\n@media(max-width:820px)', 1)
+s = s.replace('<section class="band" id="builder">', cfrag + '\n\n<section class="band" id="builder">', 1)
+s = s.replace('<a href="#builder">', '<a href="#costs">Costs</a><a href="#builder">', 1)
+
+# 8. interactive 3D model + picture zoom
+mfrag = open(D + 'model3d.html').read()
+glb = 'house_b.glb' if BUD else 'house.glb'
+nbytes = os.path.getsize('/tmp/claude-0/s/502535891025/scratchpad/glb/' + glb)
+glb_url = open(D + ('glb_url_b.txt' if BUD else 'glb_url.txt')).read().strip()
+mfrag = mfrag.replace('__GLB__', glb_url).replace('__BYTES__', str(nbytes)).replace('__MB__', f'{nbytes / 1048576:.0f}')
+a = s.index('<section class="band" id="cutaways">'); b = s.index('</section>', a) + len('</section>')
+s = s[:b] + '\n' + mfrag + s[b:]
+s = s.replace('<a href="#cutaways">Floors in 3D</a>', '<a href="#cutaways">Floors in 3D</a><a href="#model3d">3D model</a>', 1)
+CSS3 = '''.m3{display:grid;gap:12px}.m3bar{display:flex;flex-wrap:wrap;gap:8px}
+.m3bar .tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.m3stage{position:relative;height:min(74vh,760px);min-height:360px;border-radius:6px;overflow:hidden;background:#e9e2d4;touch-action:none}
+.m3stage canvas{display:block;width:100%;height:100%}
+.m3load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;color:#3b342c}
+.m3prog{width:min(320px,70vw);height:8px;border-radius:4px;background:#d6ccba;overflow:hidden}.m3prog div{height:100%;width:0;background:#9a733a}
+.m3n{position:absolute;left:12px;bottom:10px;font-size:13px;color:#3b342c;background:rgba(255,255,255,.75);padding:3px 9px;border-radius:12px;pointer-events:none}
+.zbox{position:fixed;inset:0;z-index:50;background:rgba(20,16,12,.94);display:grid;place-items:center;overflow:hidden;touch-action:none}
+.zbox[hidden]{display:none}.zbox img{max-width:100vw;max-height:100vh;transform-origin:center;user-select:none;-webkit-user-drag:none}
+.zclose{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px}
+.zhint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#d8d0c4;font-size:13px;margin:0;pointer-events:none}
+.ver{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.ver b{background:var(--ink);color:var(--bg);border-radius:14px;padding:3px 12px;font-weight:500}
+'''
+s = s.replace('@media(max-width:820px)', CSS3 + '@media(max-width:820px)', 1)
+i = s.rindex('</body>'); s = s[:i] + open(D + 'zoom.html').read() + s[i:]
+# 9. version switch line under the walkthrough title
+other = URL_FULL if BUD else URL_BUD
+lab = ('Budget version (about Rs 17 lakh)', 'See the full version (about Rs 39 lakh)') if BUD else ('Full version (about Rs 39 lakh)', 'See the budget version (about Rs 17 lakh)')
+sw = f'<p class="ver"><b>{lab[0]}</b>' + (f'<a href="{other}">{lab[1]}</a>' if other else '') + '</p>'
+s = s.replace('<h1>Walk through your house</h1>', '<div><h1>Walk through your house</h1>' + sw + '</div>', 1)
+if BUD: s = budget(s)
+os.makedirs(OUT, exist_ok=True)
+open(OUT + 'index.html', 'w').write(s)
+print('ok', len(s))

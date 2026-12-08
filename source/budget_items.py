@@ -1,0 +1,133 @@
+L.update({
+ 'bq': 'https://www.flipkart.com/wakefit-taurus-engineered-wood-queen-box-bed/p/itm228a5d3c8a12c',
+ 'bk': 'https://flipkart.com/wakefit-leo-engineered-wood-king-box-bed/p/itm015c885647b40',
+ 'bqh': 'https://www.flipkart.com/wakefit-orion-engineered-wood-queen-hydraulic-bed/p/itm53135c2f0bc5f',
+ 'sofa_b': 'https://www.flipkart.com/wakefit-napper-mini-sofa-fabric-3-seater/p/itmc063c1bf8a73a',
+ 'chim_b': 'https://www.smartprix.com/chimneys/elica-brand',
+ 'ac_b': 'https://www.reliancedigital.in/collection/lloyd-1-5-ton-3-star-ac',
+ 'inv_b': 'https://www.luminousindia.com/product/zelio-1700',
+ 'invbat': 'https://www.bajajfinserv.in/luminous-zelio-1700-inverter',
+ 'kit_b': 'https://www.houseyog.com/blog/modular-kitchen-cost-in-india/',
+})
+W = 'Whole house'
+add(W, 'Floor tile upgrade', 'Kajaria/Somany 600x1200 satin marble-look GVT; you pay the difference over the builder\'s basic 2x2 (kept: it is the cheapest way to make the house look premium)', 1375, 'sq ft', 45, 'rate', 'tile')
+add(W, 'Paint', 'Asian Paints Apcolite/Tractor Shyne-class emulsion over builder putty, walls + ceilings', 7000, 'sq ft', 14, 'rate', 'paint')
+add(W, 'Inverter', 'Luminous Zelio+ 1700 (1.5 kVA, 24 V pure sine)', 1, 'no', 8735, 'seen', 'inv_b')
+add(W, 'Inverter batteries', '150 Ah tall tubular, 2 nos for 24 V', 2, 'no', 15000, 'rate', 'invbat')
+add(W, 'Inverter wiring + trolley', 'Separate inverter circuit at the DB (lights, fans, router, fridge)', 1, 'lot', 6000, 'est')
+add(W, 'BLDC ceiling fans', 'Atomberg Renesa 1200 mm (living, guest, parents, master, office)', 5, 'no', 3899, 'seen', 'fan')
+add(W, 'LED lights', 'Surface/recessed 12-15 W round panels + a few COB spots, 2700-3000 K (no false ceilings)', 35, 'no', 450, 'rate', 'cob')
+add(W, 'Electrician labour', 'Fixing lights/fans, light-point shifting', 1, 'lot', 15000, 'est')
+add(W, 'Split ACs (master + parents)', 'Lloyd 1.5 T 3-star inverter; others later', 2, 'no', 38490, 'seen', 'ac_b')
+add(W, 'AC installation + copper', 'Standard install + extra copper/stand', 2, 'no', 5000, 'est')
+add(W, 'Curtain rods + tracks', 'All windows (fabric listed per room)', 1, 'lot', 9000, 'est')
+add(W, 'Transport, carpenter misc, hardware top-ups', 'Delivery of furniture, small fixes, handles/locks', 1, 'lot', 20000, 'est')
+add(W, 'Decor allowance', 'Cushions, a few prints, plants', 1, 'lot', 20000, 'est')
+
+LV = 'Living'
+add(LV, '3-seater sofa', 'Wakefit fabric 3-seater (Napper class), ivory/grey', 1, 'no', 19247, 'seen', 'sofa_b')
+add(LV, 'Accent chairs', 'Fabric/cane-look, pair', 2, 'no', 8000, 'est')
+add(LV, 'Coffee table', 'Engineered wood, oak finish', 1, 'no', 7000, 'est')
+add(LV, 'Rug 5x7 ft', 'Machine-made, ivory', 1, 'no', 5000, 'est')
+add(LV, 'Wall-hung TV unit', 'Engineered wood + laminate, 6 ft, for your existing TV', 1, 'no', 14000, 'est')
+add(LV, 'Shoe cabinet', 'Tilt-out, ready-made', 1, 'no', 6500, 'est')
+add(LV, 'Plant + pot', 'Window corner', 1, 'lot', 3000, 'est')
+add(LV, 'Curtains', 'Ready-made sheer + lined, 1 window', 1, 'window', 5000, 'est', 'curt')
+
+DN = 'Dining'
+add(DN, '6-seater dining set', 'Sheesham/engineered wood, cushioned chairs', 1, 'set', 30000, 'est', 'dine')
+add(DN, 'Crockery sideboard 6 ft', 'BWR ply + laminate, drawers + shutters (one unit, no glass cabinets)', 1, 'no', 28000, 'est')
+add(DN, 'Pendant light', 'Rattan/brass-look over the table', 1, 'no', 7000, 'est')
+add(DN, 'Art print', 'Large framed print for the void wall', 1, 'no', 4000, 'est')
+
+KT = 'Kitchen'
+add(KT, 'Modular kitchen: base + wall units', 'HDHMR/BWR ply carcass, laminate shutters, soft-close hinges, 2 tandem drawers; ~13 rft', 13, 'rft', 8500, 'rate', 'kit_b')
+add(KT, 'Tall pantry 4\'10" x 7\'', 'Laminate, shelves + 2 pull-out baskets', 34, 'sq ft', 1100, 'rate', 'kit_b')
+add(KT, 'Counter + backsplash', 'Builder granite + dado (no upgrade)', 1, 'lot', 0, 'est')
+add(KT, 'Hob 3-burner glass top', 'Elica/Faber 3B, auto-ignition', 1, 'no', 9000, 'est', 'hob')
+add(KT, 'Chimney 60 cm', 'Elica filterless auto-clean (WDFL 606 HAC class)', 1, 'no', 12299, 'seen', 'chim_b')
+add(KT, 'Microwave 25-28 L convection', 'IFB/LG basic convection', 1, 'no', 11000, 'est', 'mw')
+add(KT, 'Induction cooktop', 'Prestige PIC 6.1 V3', 1, 'no', 4780, 'seen', 'ind')
+add(KT, 'RO purifier', 'Kent/Aquaguard basic RO+UV', 1, 'no', 10000, 'est', 'ro')
+add(KT, 'Roller blind', 'Small window', 1, 'no', 1500, 'est')
+
+BY = 'Backyard wet kitchen'
+add(BY, 'Utensil sink + tap + granite ledge', 'Deep SS sink on brick/granite counter, open below', 1, 'lot', 14000, 'est')
+add(BY, 'Rain cover over wet kitchen', 'MS frame + polycarbonate, ~8x8 ft', 64, 'sq ft', 650, 'rate', 'perg')
+add(BY, 'Plants', 'Pots + a few shrubs (bench later)', 1, 'lot', 5000, 'est')
+
+US = 'Under-stair + laundry'
+add(US, 'Pull-out + inverter shelf', 'One deep pull-out + ventilated inverter bay, laminate', 1, 'lot', 26000, 'est')
+add(US, 'Laundry shelf', 'Open shelf over/beside the washer', 1, 'no', 4000, 'est')
+
+GB = 'Guest bedroom (GF)'
+add(GB, 'King box-storage bed', 'Wakefit Leo engineered wood king box bed', 1, 'no', 18000, 'rate', 'bk')
+add(GB, 'Mattress king 6"', 'Wakefit orthopaedic memory foam', 1, 'no', 11000, 'est', 'matt')
+add(GB, 'Bedside tables', 'Pair, ready-made', 2, 'no', 3000, 'est')
+add(GB, 'Wardrobe 6\'10" x 7\'', 'HDHMR/BWR ply + laminate, hinged, no loft', 48, 'sq ft', 1100, 'rate', 'ward')
+add(GB, 'Curtains', 'Sheer + blackout, ready-made', 1, 'window', 4500, 'est', 'curt')
+
+T0 = 'Guest toilet (GF)'
+add(T0, 'Fixed glass shower panel', '8 mm toughened, one fixed panel (walk-in), ~15 sq ft', 15, 'sq ft', 650, 'rate', 'glass')
+add(T0, 'Mirror + accessories', 'Mirror, towel rail, soap shelf (builder CP fittings)', 1, 'lot', 4000, 'est')
+
+PB = "Parents' bedroom (1F)"
+add(PB, 'King box-storage bed', 'Engineered wood, head east', 1, 'no', 18000, 'rate', 'bk')
+add(PB, 'Mattress king 6"', 'Wakefit orthopaedic memory foam', 1, 'no', 11000, 'est', 'matt')
+add(PB, 'Bedside tables', 'Pair', 2, 'no', 3000, 'est')
+add(PB, 'L-shaped dressing wardrobes', '4\'10" + 4\'1" x 7\', HDHMR/BWR ply + laminate', 62, 'sq ft', 1100, 'rate', 'ward')
+add(PB, 'Lofts', 'Over the wardrobes (parents need the storage)', 18, 'sq ft', 800, 'rate', 'ward2')
+add(PB, 'Curtains', 'Sheer + blackout, ready-made', 1, 'window', 4500, 'est', 'curt')
+
+T1 = "Parents' toilet (1F)"
+add(T1, 'Fixed glass shower panel', '8 mm, ~15 sq ft', 15, 'sq ft', 650, 'rate', 'glass')
+add(T1, 'Grab bars + mirror + accessories', 'Grab bar near WC and shower for parents', 1, 'lot', 6000, 'est')
+
+MB = 'Master bedroom (1F)'
+add(MB, 'Queen hydraulic storage bed', 'Wakefit Orion engineered wood queen hydraulic, head south', 1, 'no', 22000, 'rate', 'bqh')
+add(MB, 'Mattress queen 6"', 'Wakefit orthopaedic memory foam', 1, 'no', 9500, 'est', 'matt')
+add(MB, 'Bedside tables + 2 lamps', '', 1, 'lot', 8000, 'est')
+add(MB, 'Wardrobe 6\'8" (hinged)', 'HDHMR/BWR ply + laminate (sliding saves no money here)', 47, 'sq ft', 1100, 'rate', 'ward')
+add(MB, 'Wardrobe 7\'9" x 7\'', 'Hinged, HDHMR/BWR ply + laminate', 54, 'sq ft', 1100, 'rate', 'ward')
+add(MB, 'Fold-down wall desk + folding chair', 'Wall-mounted, folds flat when not in use', 1, 'lot', 9000, 'est')
+add(MB, 'Curtains', 'Window + balcony door, ready-made', 2, 'window', 4500, 'est', 'curt')
+
+T2 = 'Master toilet (1F)'
+add(T2, 'Fixed glass shower panel', '8 mm, ~18 sq ft', 18, 'sq ft', 650, 'rate', 'glass')
+add(T2, 'Vanity', 'Ready-made 2\'6" PVC/ply vanity with basin', 1, 'no', 12000, 'est')
+add(T2, 'Mirror + accessories', '', 1, 'lot', 5000, 'est')
+
+BL = 'Balcony (1F)'
+add(BL, 'Two chairs + small table', 'Outdoor cane-look', 1, 'set', 6000, 'est')
+add(BL, 'Planters', '', 1, 'lot', 2000, 'est')
+
+OF = 'Office + gym (2F)'
+add(OF, 'Work desk 5 ft', 'Engineered wood, 2 drawers', 1, 'no', 12000, 'est')
+add(OF, 'Ergonomic chair', 'Green Soul / similar mid-back mesh', 1, 'no', 8000, 'est', 'chair')
+add(OF, 'Sofa-cum-bed', 'Fabric, opens to 4.5 x 6.5 ft', 1, 'no', 20000, 'est')
+add(OF, 'Gym mirror', '4\'7" x 6\', 5 mm, wall-fixed', 28, 'sq ft', 200, 'est')
+add(OF, 'Yoga mat', '', 1, 'no', 1500, 'est')
+add(OF, 'Curtains', 'Sheer + blackout, ready-made', 1, 'window', 4500, 'est', 'curt')
+
+T3 = 'Toilet (2F)'
+add(T3, 'Fixed glass shower panel', '8 mm, ~15 sq ft', 15, 'sq ft', 650, 'rate', 'glass')
+add(T3, 'Mirror + accessories', '', 1, 'lot', 3500, 'est')
+
+WS = 'Walk-in store (2F)'
+add(WS, 'Shelving + hanging rod', 'Powder-coated steel racks + one hanging rail', 1, 'lot', 15000, 'est')
+
+TR = 'Terrace'
+add(TR, 'Roof over half the terrace', 'MS frame + bronze polycarbonate, ~160 sq ft (no seating)', 160, 'sq ft', 650, 'rate', 'perg')
+add(TR, 'Clothes-drying stand', 'Steel', 1, 'no', 3000, 'est')
+add(TR, 'Planters', 'Open half', 1, 'lot', 5000, 'est')
+add(TR, 'Outdoor lights', '2 wall lights under the cover', 1, 'lot', 2500, 'est')
+
+PR = 'Pooja room (2F, north-east)'
+add(PR, 'Pooja room walls + roof', 'Brick walls on 2 sides + roof slab, ~6\'4" x 5\'7" (builder)', 1, 'lot', 55000, 'est')
+add(PR, 'Pooja room door', 'Flush door with laminate + brass bells', 1, 'no', 12000, 'est')
+add(PR, 'Pooja unit', 'Ply + laminate with CNC MDF jaali, 1 drawer, platform; 4\'7" wide', 1, 'no', 28000, 'est')
+add(PR, 'Floor, light, paint', 'Same floor tile, one light, paint', 1, 'lot', 8000, 'est')
+add(PR, 'Prayer mat + diyas', '', 1, 'lot', 3000, 'est')
+
+PK = 'Parking'
+add(PK, 'Wall guards + wheel stop', 'Rubber, for the Grand Vitara bay', 1, 'lot', 4000, 'est')

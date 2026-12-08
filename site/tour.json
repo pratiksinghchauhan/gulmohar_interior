@@ -1,0 +1,474 @@
+{
+"scenes": {
+"living": {
+"title": "Living room",
+"fl": 0,
+"u": 7.95,
+"v": 29.0,
+"yaw": 58.0,
+"hs": [
+{
+"to": "dining",
+"yaw": 164.2,
+"pitch": -10.5,
+"text": "Go to Dining"
+},
+{
+"to": "understair",
+"yaw": -162.4,
+"pitch": -10.4,
+"text": "Go to Under-stair storage"
+}
+]
+},
+"dining": {
+"title": "Dining",
+"fl": 0,
+"u": 8.65,
+"v": 17.2,
+"yaw": 97.9,
+"hs": [
+{
+"to": "living",
+"yaw": 23.4,
+"pitch": -10.3,
+"text": "Go to Living room"
+},
+{
+"to": "kitchen",
+"yaw": 143.9,
+"pitch": -10.7,
+"text": "Go to Kitchen"
+},
+{
+"to": "understair",
+"yaw": -108.1,
+"pitch": -20.9,
+"text": "Go to Under-stair storage"
+},
+{
+"to": "lounge",
+"yaw": -138.7,
+"pitch": 23.9,
+"text": "Up to first-floor landing"
+}
+]
+},
+"kitchen": {
+"title": "Kitchen",
+"fl": 0,
+"u": 3.75,
+"v": 5.0,
+"yaw": 118.4,
+"hs": [
+{
+"to": "dining",
+"yaw": -0.0,
+"pitch": -16.9,
+"text": "Go to Dining"
+},
+{
+"to": "backyard",
+"yaw": 175.8,
+"pitch": -16.9,
+"text": "Go to Backyard"
+}
+]
+},
+"understair": {
+"title": "Under-stair storage",
+"fl": 0,
+"u": 11.95,
+"v": 16.6,
+"yaw": -122.7,
+"hs": [
+{
+"to": "dining",
+"yaw": 84.8,
+"pitch": -20.4,
+"text": "Go to Dining"
+},
+{
+"to": "guest",
+"yaw": 153.8,
+"pitch": -13.0,
+"text": "Go to Guest bedroom"
+},
+{
+"to": "lounge",
+"yaw": -160.0,
+"pitch": 37.6,
+"text": "Up to first-floor landing"
+}
+]
+},
+"guest": {
+"title": "Guest bedroom",
+"fl": 0,
+"u": 10.65,
+"v": 7.8,
+"yaw": -62.1,
+"hs": [
+{
+"to": "understair",
+"yaw": 37.6,
+"pitch": -28.4,
+"text": "Go to Under-stair storage"
+}
+]
+},
+"backyard": {
+"title": "Backyard",
+"fl": 0,
+"u": 10.55,
+"v": -3.5,
+"yaw": 119.7,
+"hs": [
+{
+"to": "kitchen",
+"yaw": 64.1,
+"pitch": -13.8,
+"text": "Go to Kitchen"
+}
+]
+},
+"lounge": {
+"title": "First-floor landing",
+"fl": 1,
+"u": 8.55,
+"v": 15.6,
+"yaw": 86.2,
+"hs": [
+{
+"to": "dining",
+"yaw": 75.7,
+"pitch": -60.0,
+"text": "Down to dining"
+},
+{
+"to": "parents",
+"yaw": 178.3,
+"pitch": -18.0,
+"text": "Go to Parents' bedroom"
+},
+{
+"to": "master",
+"yaw": -1.2,
+"pitch": -19.6,
+"text": "Go to Master bedroom"
+},
+{
+"to": "office",
+"yaw": -121.0,
+"pitch": 22.9,
+"text": "Up to office and gym"
+}
+]
+},
+"parents": {
+"title": "Parents' bedroom",
+"fl": 1,
+"u": 10.55,
+"v": 4.5,
+"yaw": -35.9,
+"hs": [
+{
+"to": "lounge",
+"yaw": 19.6,
+"pitch": -14.3,
+"text": "Go to First-floor landing"
+}
+]
+},
+"master": {
+"title": "Master bedroom",
+"fl": 1,
+"u": 6.55,
+"v": 33.6,
+"yaw": 134.1,
+"hs": [
+{
+"to": "lounge",
+"yaw": -171.1,
+"pitch": -6.9,
+"text": "Go to First-floor landing"
+},
+{
+"to": "mbath",
+"yaw": -119.1,
+"pitch": -19.5,
+"text": "Go to Master toilet"
+},
+{
+"to": "balcony",
+"yaw": -85.8,
+"pitch": -22.0,
+"text": "Go to Balcony"
+}
+]
+},
+"mbath": {
+"title": "Master toilet",
+"fl": 1,
+"u": 13.55,
+"v": 29.8,
+"yaw": 171.1,
+"hs": [
+{
+"to": "master",
+"yaw": 62.3,
+"pitch": -26.2,
+"text": "Go to Master bedroom"
+}
+]
+},
+"balcony": {
+"title": "Balcony",
+"fl": 1,
+"u": 15.15,
+"v": 37.6,
+"yaw": -0.0,
+"hs": [
+{
+"to": "master",
+"yaw": 129.1,
+"pitch": -15.6,
+"text": "Go to Master bedroom"
+}
+]
+},
+"office": {
+"title": "Office and gym",
+"fl": 2,
+"u": 13.75,
+"v": 5.5,
+"yaw": 109.0,
+"hs": [
+{
+"to": "lounge",
+"yaw": 42.0,
+"pitch": -23.3,
+"text": "Down to first-floor landing"
+},
+{
+"to": "terrace",
+"yaw": 48.7,
+"pitch": -7.3,
+"text": "Go to Terrace"
+}
+]
+},
+"terrace": {
+"title": "Terrace",
+"fl": 2,
+"u": 8.05,
+"v": 33.0,
+"yaw": 4.1,
+"hs": [
+{
+"to": "office",
+"yaw": 179.0,
+"pitch": -10.1,
+"text": "Go to Office and gym"
+},
+{
+"to": "pooja",
+"yaw": -123.7,
+"pitch": -16.0,
+"text": "Go to Pooja room"
+}
+]
+},
+"pooja": {
+"title": "Pooja room",
+"fl": 2,
+"u": 16.55,
+"v": 28.0,
+"yaw": -2.5,
+"hs": [
+{
+"to": "terrace",
+"yaw": 66.8,
+"pitch": -28.3,
+"text": "Go to Terrace"
+}
+]
+}
+},
+"rooms": {
+"0": [
+[
+0.0,
+10.9,
+22.0,
+34.6,
+"Living"
+],
+[
+0.0,
+9.15,
+10.4,
+22.0,
+"Dining"
+],
+[
+0.0,
+6.85,
+0,
+10.0,
+"Kitchen"
+],
+[
+7.25,
+19.55,
+0,
+10.0,
+"Guest bedroom"
+],
+[
+11.3,
+19.55,
+19.8,
+24.2,
+"Toilet"
+],
+[
+11.3,
+19.55,
+24.6,
+41.0,
+"Car parking"
+],
+[
+0.0,
+19.55,
+-9.0,
+-0.75,
+"Backyard"
+]
+],
+"1": [
+[
+6.6,
+19.55,
+0,
+10.3,
+"Parents' bedroom"
+],
+[
+0.0,
+6.3,
+0,
+5.6,
+"Toilet"
+],
+[
+0.0,
+6.3,
+6.0,
+10.8,
+"Dressing"
+],
+[
+5.0,
+10.4,
+11.2,
+20.0,
+"Landing"
+],
+[
+0.0,
+10.4,
+20.4,
+39.7,
+"Master bedroom"
+],
+[
+10.8,
+19.55,
+26.6,
+32.4,
+"Master toilet"
+],
+[
+10.8,
+19.55,
+32.9,
+39.7,
+"Balcony"
+],
+[
+10.8,
+19.55,
+19.4,
+26.1,
+"Passage"
+],
+[
+0.0,
+5.0,
+11.2,
+20.0,
+"Void"
+]
+],
+"2": [
+[
+7.2,
+19.55,
+0,
+10.4,
+"Office + gym"
+],
+[
+0.0,
+6.8,
+0,
+5.0,
+"Toilet"
+],
+[
+0.0,
+6.8,
+5.4,
+10.4,
+"Walk-in store"
+],
+[
+0.0,
+4.9,
+10.8,
+20.0,
+"Void + skylight"
+],
+[
+0.0,
+19.55,
+26.5,
+40.0,
+"Terrace"
+],
+[
+13.95,
+19.55,
+26.5,
+32.5,
+"Pooja room"
+],
+[
+5.3,
+10.4,
+10.8,
+26.0,
+"Lobby"
+],
+[
+10.6,
+19.55,
+10.8,
+26.1,
+"Stair"
+]
+]
+}
+}

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villament Interior Design</title>
+<meta name="claude:search" content="An interior design folio for a three-storey east-facing villament: photoreal room renders, furnished floor plans, a tile schedule for the builder, storage and power plans, and a checklist of site decisions. Warm ivory, light oak, sage and brass styling, laid out like a designer's presentation board. Also called a lookbook, mood board or design proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion, calm and elegant: a family's first look at their home
+   IDEA an interior designer's presentation folio: plates of renders, swatch board, drawings, site memo
+   PICTURE the living-room render full-bleed as the opening plate, a swatch strip of real finishes beside it
+   COLOUR warm white ground, ink brown-black, sage support band, brass accent for what needs action
+   TYPE Gilda Display for titles, Jost for text
+   LAYOUT laptop: plate full width, title in its lower-left corner, swatches + ask under it; phone: title, plate, ask */
+:root{color-scheme:light dark;--bg:light-dark(#fcfaf6,#191714);--ink:light-dark(#2a241e,#ede6da);--soft:light-dark(#6e6458,#b3a998);--rule:light-dark(#e4dccf,#3a342c);--card:light-dark(#f4efe6,#232019);--sage:light-dark(#7f8b6e,#97a585);--sageb:light-dark(#e7ebdf,#262b20);--brass:light-dark(#9a733a,#d1a865)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Gilda Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+h3{font-size:22px;margin-bottom:4px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--brass)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+.hero{position:relative;margin:0}
+.hero img{width:100%;height:min(74vh,760px);object-fit:cover}
+.hero::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(to bottom,rgba(28,22,16,0),rgba(28,22,16,.62));pointer-events:none}
+.hero .cap{position:absolute;z-index:1;left:max(5vw,16px);bottom:28px;right:max(5vw,16px);color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.hero .cap p{color:#f4eee4;font-size:17px;margin:8px 0 0}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:22px}
+.chip{border-radius:6px;overflow:hidden;background:var(--card);border:1px solid var(--rule)}
+.chip i{display:block;height:64px}
+.chip b{display:block;font-weight:500;font-size:14px;padding:8px 10px 0}
+.chip span{display:block;font-size:13px;color:var(--soft);padding:0 10px 9px}
+.ask{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.note{background:var(--sageb);border-left:3px solid var(--sage);padding:16px 18px;border-radius:4px}
+.note.act{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 10%,var(--bg))}
+.note p:last-child{margin:0}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:4px}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;text-align:left;font-size:14px;color:var(--soft);border-bottom:1.5px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td b{font-weight:600}
+.sm{font-size:14px;color:var(--soft)}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+.plate{margin:0}
+.plate.wide{grid-column:1/-1}
+.plate img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;background:var(--card)}
+.plate figcaption{padding-top:10px}
+.plate figcaption b{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:20px;display:block}
+.plate figcaption span{font-size:15px;color:var(--soft)}
+.plan{margin:0 0 34px}
+.plan img{width:100%;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px 36px}
+.room{border-top:1px solid var(--rule);padding-top:14px}
+.room ul,.list{margin:6px 0 0;padding-left:18px}
+.room li,.list li{margin-bottom:5px}
+.sagebar{background:var(--sageb)}
+.chk{list-style:none;padding:0;margin:0;counter-reset:c}
+.chk li{counter-increment:c;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.chk li::before{content:counter(c);font-family:"Gilda Display",Georgia,serif;font-size:26px;color:var(--brass);line-height:1}
+.chk li p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:color-mix(in srgb,var(--brass) 18%,transparent);color:var(--ink);margin-left:6px;white-space:nowrap}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:820px){.ask{grid-template-columns:minmax(0,1fr)}.plates{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero img{height:56vh}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left;flex:none;max-width:45%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<figure class="hero">
+  <img src="img/living_eve.jpg" alt="Render of the living room: ivory sofa, sage armchairs, travertine coffee table, console with a tall plant and linen curtains at the front window">
+  <div class="cap">
+    <h1>Gulmohar villament, the first cut</h1>
+    <p>Warm ivory, light oak, sage and brass. Quiet, airy and built for storage.</p>
+  </div>
+</figure>
+
+<section class="band">
+  <div class="wrap ask">
+    <div>
+      <h2>One floor finish, light walls, lots of hidden storage</h2>
+      <p class="lede">The whole house (as built: the booklet as drawn, a villament with both side walls shared) is planned around one continuous warm-ivory marble-look floor, ivory walls and light oak joinery. Everything you asked for fits without crowding: a 6-seat dining with two crockery walls, a pantry kitchen with the washing moved outside, three storage beds, about 40 running feet of wardrobes, an inverter tucked under the stairs, an office with a sofa-cum-bed and a gym corner, and a pooja room on the top floor.</p>
+      <div class="sw" aria-label="Material palette">
+        <div class="chip"><i style="background:linear-gradient(115deg,#efe7da 0 40%,#e3d8c7 41% 43%,#efe8dc 44% 100%)"></i><b>Floor</b><span>Ivory marble-look GVT, 600×1200</span></div>
+        <div class="chip"><i style="background:#dcd2c2"></i><b>Walls</b><span>Warm ivory, matte</span></div>
+        <div class="chip"><i style="background:linear-gradient(90deg,#c9a77a,#d8bc93,#c7a477)"></i><b>Joinery</b><span>Light white-oak veneer</span></div>
+        <div class="chip"><i style="background:#9aa688"></i><b>Accent</b><span>Sage, on tall units and chairs</span></div>
+        <div class="chip"><i style="background:linear-gradient(135deg,#b8914f,#e1c58a,#a98345)"></i><b>Metal</b><span>Brushed brass handles, lights</span></div>
+        <div class="chip"><i style="background:repeating-linear-gradient(0deg,#d9c8ad 0 6px,#e2d3bb 6px 9px)"></i><b>Feature</b><span>Travertine-look, TV and void walls</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="note act">
+        <h3>Needed from you this week</h3>
+        <p>The builder is waiting on tiles. The <a href="#tiles">tile schedule</a> below is ready to hand over. Please approve the main floor tile (or tell me what to change), then pick actual samples at the showroom against the swatches here.</p>
+      </div>
+      <div class="note" style="margin-top:14px">
+        <p><b>How to read this:</b> renders show the real room sizes from the plan, measured to about an inch. Furniture models, fabrics and art are stand-ins for the look and scale, not specific products.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#tiles">Tiles for the builder</a><a href="#renders">Renders</a><a href="#plans">Plans</a><a href="#rooms">Room by room</a><a href="#storage">Storage</a><a href="#power">Inverter and under-stair</a><a href="#vastu">Vastu</a><a href="#builder">Builder checklist</a><a href="#questions">Open questions</a>
+</div></nav>
+
+<section class="band" id="tiles">
+  <div class="wrap">
+    <h2>Tile schedule: one floor everywhere you walk barefoot</h2>
+    <p class="lede">One continuous large-format tile through living, dining, kitchen, bedrooms and passages makes the house read as one big, calm space. The booklet's 2'×2' vitrified tile is the base; upgrading to 600×1200 (2'×4') is the single upgrade I'd pay for, because fewer joints is what makes a floor look expensive.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Area</th><th>Tile</th><th>Size, finish</th><th>Laying</th><th class="n">Net sq ft</th><th class="n">Order (+wastage)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Living, dining, kitchen, guest, under-stair floor, all bedrooms, dressing, landing, passages, office, walk-in, pooja room</b></td><td>Glazed vitrified (GVT), warm ivory marble-look, soft grey-beige veining, no strong pink or green</td><td>600×1200 mm, satin or matte (not high gloss)</td><td>Long side east–west, straight stack, 2 mm joints, epoxy grout matched to tile, levelling clips, no thresholds between rooms</td><td class="n">≈1,250</td><td class="n">≈1,375 (≈178 tiles) +20 tiles for skirting</td></tr>
+        <tr><td><b>Skirting</b></td><td>Cut from the floor tile</td><td>100 mm high</td><td>Flush, polished edge up</td><td class="n">≈450 rft</td><td class="n">included above</td></tr>
+        <tr><td><b>4 toilets, floor</b></td><td>Anti-skid stone-look porcelain, light greige</td><td>600×600 mm, matte, R11 or better</td><td>Slope to drain, 10–15 mm step-down with stone threshold at door</td><td class="n">≈156</td><td class="n">≈172 (≈45 tiles)</td></tr>
+        <tr><td><b>4 toilets, walls to 7 ft</b></td><td>Large-format ivory stone-look, one shade lighter than floor</td><td>600×1200 mm, matte or satin, laid vertical</td><td>Joints aligned with floor joints; shower niche in each</td><td class="n">≈650</td><td class="n">≈715 (≈93 tiles)</td></tr>
+        <tr><td><b>Kitchen backsplash + backyard wet kitchen</b></td><td>Warm-white gloss subway</td><td>75×300 mm, glossy</td><td>Horizontal stack, full height counter to wall cabinets</td><td class="n">≈45</td><td class="n">≈52 (≈215 tiles)</td></tr>
+        <tr><td><b>Balcony + terrace</b></td><td>Wood-look outdoor porcelain, light honey oak</td><td>200×1200 mm, anti-skid R11</td><td>Planks east–west, slope to outlets</td><td class="n">≈355</td><td class="n">≈390 (≈152 planks)</td></tr>
+        <tr><td><b>Car parking</b></td><td>Heavy-duty anti-skid parking tile, mid grey, or flamed grey granite</td><td>600×600 mm, 12 mm+ (or 20 mm outdoor)</td><td>Fall to the road, no gap at the gate</td><td class="n">≈135</td><td class="n">≈150</td></tr>
+        <tr><td><b>Stairs (2 flights per floor, GF to 2F)</b></td><td>Light ivory or beige granite, leathered or honed (not mirror polish)</td><td>18 mm single-piece treads ≈3'8"×1'1" with rounded nosing</td><td>28 treads, 28 risers, 2 landings; two anti-slip grooves per tread</td><td class="n">28 + 28</td><td class="n">+2 spare treads</td></tr>
+        <tr><td><b>Feature walls (optional)</b></td><td>Travertine-look matte porcelain</td><td>600×1200 mm, matte</td><td>TV wall full height; dining void wall to the skylight</td><td class="n">≈440</td><td class="n">≈480</td></tr>
+        <tr><td><b>Backyard covered area + garden path</b></td><td>Outdoor anti-skid stone-look, or Kota stone</td><td>600×600 mm</td><td>Stepping stones through grass</td><td class="n">≈60</td><td class="n">≈70</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sm" style="margin-top:12px">Quantities come from my measurement of the booklet plan; ask the builder to confirm on site before ordering. Buy each tile from one batch (same shade code) with 3–4 spare tiles kept for repairs. If the feature wall feels like too much, a lime-wash paint in the same tone costs a fraction.</p>
+    <div class="cols" style="margin-top:18px">
+      <div class="note"><p><b>Kitchen counter.</b> The booklet gives granite. If you can upgrade, use an ivory quartz with soft veins; if not, pick a light granite (white or beige family), never black, so the kitchen stays bright.</p></div>
+      <div class="note"><p><b>Why satin, not glossy.</b> Gloss shows every footprint and glares under the skylight. Satin GVT still reflects light softly, which is the "old money" look, and is safer when wet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sagebar" id="renders">
+  <div class="wrap">
+    <h2>Walk through it</h2>
+    <p class="lede">Daylight renders from about eye height (1.4 m), with an evening view of the living and dining areas and the terrace.</p>
+    <div class="plates" id="plates"></div>
+  </div>
+</section>
+
+<section class="band" id="plans">
+  <div class="wrap">
+    <h2>Furnished plans, as built</h2>
+    <p class="lede">North is up and the road (east) is to the right. This is the booklet drawing turned so north is up; both side walls are shared with the neighbours. Dimensions are clear inside the walls. Dashed boxes are wall-hung cabinets above counters.</p>
+    <figure class="plan"><img src="img/plan_0.png" alt="Ground floor furnished plan"></figure>
+    <figure class="plan"><img src="img/plan_1.png" alt="First floor furnished plan"></figure>
+    <figure class="plan"><img src="img/plan_2.png" alt="Second floor and terrace furnished plan"></figure>
+  </div>
+</section>
+
+<section class="band" id="rooms" style="padding-top:0">
+  <div class="wrap">
+    <h2>Room by room</h2>
+    <div class="cols" id="roomcards"></div>
+  </div>
+</section>
+
+<section class="band sagebar" id="storage">
+  <div class="wrap">
+    <h2>Storage: about 40 ft of wardrobes, three storage beds, two crockery walls</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Where</th><th>What</th><th class="n">Run</th><th>Holds</th></tr></thead>
+      <tbody id="store"></tbody>
+    </table>
+    </div>
+    <p class="sm" style="margin-top:12px">Every wardrobe goes to the ceiling with a loft for suitcases and seasonal bedding. Beds are hydraulic lift-up storage (no drawers to block in tight rooms).</p>
+  </div>
+</section>
+
+<section class="band" id="power">
+  <div class="wrap cols">
+    <div>
+      <h2>Inverter: under the stairs, wired at the DB now</h2>
+      <p>Siliguri has frequent cuts, so the inverter is designed in rather than added later.</p>
+      <ul class="list">
+        <li><b>Unit:</b> 2.5–3 kVA pure sine-wave inverter, 24 V or 48 V, with either 2 × 150–200 Ah tubular batteries or a 2.5–5 kWh lithium (LiFePO₄) pack. Lithium costs more but needs no water top-ups or venting and lasts much longer.</li>
+        <li><b>Runs:</b> all lights, all fans (choose BLDC fans at about 30 W each to double backup time), fridge, Wi-Fi, TV, your work desk, RO and the pooja room lights.</li>
+        <li><b>Does not run:</b> ACs, geysers, induction, microwave, washing machine. These stay on mains only.</li>
+        <li><b>Ask the builder now:</b> run a separate "inverter" bus at the distribution board feeding the circuits above, and a 16 A point plus earthing in the under-stair cabinet. This is far cheaper before plastering is finished.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Under the stairs, every inch used</h2>
+      <ul class="list">
+        <li><b>Tallest part (by the landing):</b> louvered cabinet for the inverter and batteries, ventilated top and bottom, with a lockable door.</li>
+        <li><b>Laundry tower:</b> front-load washing machine with a detergent and cleaning-supplies cabinet above, next to the GF toilet's plumbing.</li>
+        <li><b>Lower steps:</b> two full-depth pull-out trolleys on heavy runners for the big vessels, dinner sets and festive items you use a few times a year.</li>
+        <li>Fronts in warm oak shaker panels, so it reads as a piece of furniture rather than a cupboard under the stairs.</li>
+      </ul>
+      <figure class="plate" style="margin-top:14px"><img src="img/understair.jpg" alt="Render of the under-stair storage: pull-outs, louvered inverter cabinet and laundry tower"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band sagebar" id="vastu">
+  <div class="wrap">
+    <h2>Vastu, checked room by room</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Rule</th><th>How the plan meets it</th></tr></thead>
+      <tbody id="vastu-rows"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="builder">
+  <div class="wrap">
+    <h2>Builder checklist: things to lock before tiling</h2>
+    <ol class="chk" id="chk"></ol>
+  </div>
+</section>
+
+<section class="band sagebar" id="questions">
+  <div class="wrap cols">
+    <div>
+      <h2>Calls I made for you</h2>
+      <ul class="list" id="calls"></ul>
+    </div>
+    <div>
+      <h2>Open questions</h2>
+      <ul class="list" id="qs"></ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">First cut of the interior design, December 2026. Renders made in Blender (Cycles) from the measured plan; furniture, art and fabrics are representative.</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const plates = [
+  ['dining_eve', 'Dining with the lights on', 'The pendant cluster and the lit crockery units are the jewellery of the house.', 1],
+  ['dining', 'Dining under the double-height void', 'Table for six, two glass crockery displays flanking a 6 ft drawer sideboard, brass cascade chandelier dropping from the skylight.', 0],
+  ['living', 'Living room, daylight with one lamp', 'Sofa on the south wall, sage armchairs, travertine-look coffee table, your TV on a fluted-oak console on the travertine wall, and a console with a tall plant in the window corner. Ceiling-to-floor linen sheers make the room feel taller. Lights are warm 2700 K everywhere.', 0],
+  ['kitchen', 'Kitchen, looking towards the backyard', 'Hob and chimney on the south wall where the booklet puts them, your fridge at the end of that run (well away from the door), sink and RO at the window, 18-inch pantry opposite. Fluted-glass slider separates it from dining for heavy cooking.', 0],
+  ['backyard', 'Backyard: garden and covered wet kitchen', 'Utensil sink, dishwasher and drying rack under a teak pergola with a polycarbonate roof, so the house help never needs to enter the main kitchen.', 0],
+  ['guest', 'Guest bedroom (ground floor)', 'King storage bed with the head to the east, 7 ft wardrobe with loft, bench at the foot.', 0],
+  ['parents', "Parents' bedroom (first floor)", 'King storage bed with the head to the east, so it is not against the toilet wall. Low dresser (a TV can go above it later), morning-tea armchair, L-shaped dressing to the side.', 0],
+  ['master', 'Master bedroom, from the window', 'Queen storage bed with the head on the south wall, away from the toilet and balcony. Nightstands with brass wall sconces, sliding wardrobe by the entry, tall wardrobe beside the bed. No TV for now.', 0],
+  ['master2', 'Master bedroom, towards the window', 'A fold-down wall desk beside the front window (shown open) for the occasional workday, and a reading chair.', 0],
+  ['bath', 'Master toilet', 'Large-format ivory tiles to 7 ft, wall-hung WC, oak vanity with a round brass mirror, glass shower.', 0],
+  ['office', 'Second-floor office and gym', 'Executive desk where you face north with the window on your left, a sofa-cum-bed for gatherings, gym mirror and yoga corner, picture-frame mouldings.', 0],
+  ['pooja', 'Pooja room (top floor, north-east)', 'Backlit jaali mandir on the east wall with brass bells and diyas, so you face east while praying. The door opens from the covered terrace.', 0],
+  ['terrace', 'Terrace', 'Half under a bronze polycarbonate roof (clothes-drying stand, pooja room door), the open half kept for plants only. No outdoor seating to maintain in the rains.', 0],
+  ['terrace_eve', 'Terrace in the evening', 'Warm lights under the covered half.', 1],
+];
+document.getElementById('plates').innerHTML = plates.map(([f, t, d, w]) =>
+  `<figure class="plate${w ? ' wide' : ''}"><img loading="lazy" src="img/${f}.jpg" alt="${esc(t)}"><figcaption><b>${esc(t)}</b><span>${esc(d)}</span></figcaption></figure>`).join('');
+
+const rooms = [
+  ['Living (front, south-east)', ['3-seater sofa (7\'10") on the south wall facing the TV; two armchairs make it seat 6–7 without crowding.', 'Your TV on the north wall above a floating fluted-oak console, framed by travertine-look tiles.', 'The pooja moves to its own room on the top floor; this corner gets a console and a tall plant.', 'Slim 9-inch shoe console with an arched brass mirror at the entry, so shoes never reach the sofa.', 'Picture-frame wall mouldings and an LED cove for the old-money feel, without clutter.']],
+  ['Dining (void)', ['6-seater table (6×3 ft) with upholstered chairs centred under the skylight.', 'South wall is all crockery: two glass display units with LED shelves and a 6 ft drawer sideboard between them.', 'Brass cascade chandelier hung from the skylight down to about 5\'4" above the floor.']],
+  ['Kitchen (rear, south-west)', ['Only 6\'10" wide, so: deep 2 ft counter on the hob side, a shallow 18-inch pantry opposite, leaving a 3\'4" aisle.', 'Hob under the chimney on the south wall, as in the booklet; your fridge sits at the end of that run beside the dining opening, not at the door, with a loft above it. The slot is 70 cm wide: please measure your fridge.', 'Microwave and air fryer on the north counter; RO by the sink at the window.', 'Utensil washing and the dishwasher move to the covered backyard wet kitchen through the rear door.']],
+  ['Guest room (rear, north-west, GF)', ['King hydraulic storage bed, head east, two nightstands.', '7 ft wardrobe with loft on the south wall, upholstered bench at the window.']],
+  ['Parents\' room (rear, north-west, 1F)', ['King storage bed, head east: south would put the headboard on the toilet wall, and north is the direction Vastu avoids.', 'Low dresser with drawers; a TV can go above it later.', 'L-shaped wardrobes in the dressing area, about 9 ft of run.', 'Door re-hung so it no longer blocks the dressing opening (see the checklist).']],
+  ['Master bedroom (front, south-east, 1F)', ['Queen storage bed with the head on the south wall, opposite the toilet and balcony, with nightstands and brass sconces.', 'Sliding 6\'8" wardrobe by the entry plus a 7\'9" wardrobe with loft beside the bed: about 14½ ft of storage.', 'No TV for now (the wall stays ready for one); fold-down wall desk beside the east window, sage reading chair.', 'Balcony with cane chairs and a tea table, opening straight off the bedroom.']],
+  ['Office + gym (rear, north-west, 2F)', ['5 ft executive desk where you face north, window on your left, so video calls are lit from the side.', 'Navy or linen sofa-cum-bed (opens to about 4.5×6.5 ft) for gatherings and overflow guests.', 'Full-length gym mirror, yoga rug and a compact dumbbell rack along the passage wall.', 'Walk-in store next door for luggage and seasonal clothes.']],
+  ['Pooja room (2F, north-east)', ['A small room (about 6\'4" × 5\'7") built on the terrace beside the stair block, in the north-east of the top floor, with nothing above it.', 'Backlit jaali mandir on the east wall: you face east while praying.', 'Solid wood door with brass bells, opening from the covered terrace.']],
+  ['Terrace + parking', ['Terrace: half under a bronze polycarbonate roof (the side by the stairs and the pooja room), with a clothes-drying stand; the open half has planters only. No sofa or swing to maintain through the monsoon.', 'Parking: the Grand Vitara is about 5\'11" wide in an 8\'3" bay. Park with the passenger side 5–6 inches off the south wall so the driver gets about 2 ft; add rubber wall guards and a wheel stop. EV point at the end wall.']],
+];
+document.getElementById('roomcards').innerHTML = rooms.map(([t, l]) =>
+  `<div class="room"><h3>${esc(t)}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const store = [
+  ['Master bedroom', 'Sliding wardrobe + tall wardrobe with loft', '14½ ft', 'Both your clothes, with drawers and a long-hanging bay'],
+  ['Parents\' dressing', 'L-shaped wardrobes', '9 ft', 'Clothes, saris on pull-out rods, a locker'],
+  ['2F walk-in', 'Hanging + shelves, seasonal storage', '10 ft', 'Winter wear, luggage, extra bedding'],
+  ['Guest room', 'Wardrobe with loft', '7 ft', 'Guest use plus overflow linen'],
+  ['3 beds', 'Hydraulic lift-up storage', '3 beds', 'Quilts, blankets, rarely used items'],
+  ['Dining', 'Two glass crockery units + drawer sideboard', '11 ft', 'Display crockery, glassware, cutlery, table linen'],
+  ['Kitchen', 'Base and wall cabinets, 18" tall pantry, fridge loft', '≈20 ft', 'Daily crockery, groceries, appliances'],
+  ['Under-stair', 'Two deep pull-outs + laundry tower', '≈8 ft', 'Big vessels, festive dinner sets, cleaning supplies'],
+  ['Living', 'TV console drawers, window console, shoe console', '≈12 ft', 'Media, everyday shoes, odds and ends'],
+  ['Pooja room', 'Drawer base under the mandir', '4½ ft', 'Pooja items, diyas, incense'],
+];
+document.getElementById('store').innerHTML = store.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+const vastu = [
+  ['Pooja in the north-east, nothing above it', 'Pooja room in the north-east of the top floor, so no floor sits above it; the mandir is on the east wall and you face east while praying.'],
+  ['Kitchen in the south-east or north-west', 'Not possible here: the kitchen is in the south-west as built, and the cook faces south because the booklet puts the hob and gas point on the south wall. If this matters to you, the hob run can move to the north wall (cook faces north) before the builder fixes the gas line; tell me and I will redraw the kitchen.'],
+  ['Head to the south or east while sleeping', 'Master: head south. Parents and guest: head east (in those rooms the south wall is the toilet or wardrobe wall). No bed has its head to the north.'],
+  ['Master in the south-west', 'Not possible here: the south-west corners hold the kitchen, the parents\' toilet and dressing, and the top-floor toilet and walk-in. You take the bigger front room (south-east) and your parents the quieter rear room (north-west).'],
+  ['No toilet in the north-east', 'As built, the master toilet sits towards the north-east of the first floor. Keep it light and always clean; this cannot be moved.'],
+  ['Centre open and light', 'The double-height void with the skylight keeps the brahmasthan open and bright.'],
+  ['Heavy storage in the south and west', 'Bedroom wardrobes and the dining crockery wall are on south and west walls. The stairs (and so the inverter and under-stair storage) are on the north side as built.'],
+  ['Work facing north or east', 'Office desk faces north.'],
+];
+document.getElementById('vastu-rows').innerHTML = vastu.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+
+const chk = [
+  ['Approve and order tiles', 'Per the schedule above, one batch per tile type, with the 600×1200 upgrade for the main floor.', 'Urgent'],
+  ['Inverter wiring', 'Separate inverter circuit at the DB for lights, fans and key sockets, plus a 16 A point and earthing in the under-stair cabinet.', 'Before plaster'],
+  ['Re-hang two doors', 'Parents\' bedroom door: move the hinge to the other jamb so the leaf opens against the wall, not across the dressing. Second-floor office door: same, so it does not block the walk-in store.', 'Before frames are fixed'],
+  ['Backyard wet kitchen', 'Water inlet and drain for a utensil sink and dishwasher outside the kitchen rear door, a 16 A socket, and a light point. Confirm the society allows a polycarbonate roof on a pergola.', 'Before tiling'],
+  ['Kitchen chimney duct', 'Both side walls are shared with the neighbours, so the 6-inch chimney duct must run along the ceiling to the rear (west) wall and out there.', 'Before tiling'],
+  ['Pooja room on the terrace', 'Two brick walls and a roof slab (about 6\'4" × 5\'7") beside the stair block in the north-east of the terrace, a door opening, a light point and a socket on the inverter circuit. Check that the society allows it.', 'Before terrace tiling'],
+  ['Terrace roof', 'Fixing points for a powder-coated frame and bronze polycarbonate roof over the half of the terrace next to the stairs, with the slope draining to a rainwater outlet.', 'Before terrace tiling'],
+  ['Stairs', 'Single-piece light granite treads with rounded nosing in place of tiles on treads.', 'With flooring'],
+  ['Toilet levels', 'A 10–15 mm step-down at every toilet door with a stone threshold, and floors sloped to the drain inside the glass shower area.', 'With flooring'],
+  ['Ceiling plan', 'Keep the clear height; only a 6-inch perimeter drop for the LED cove in the living room, bedrooms and office. Fans on short downrods.', 'After tiling'],
+  ['Parking', 'Anti-skid parking tiles with a fall to the road; EV charging point at the inner end of the bay.', 'With flooring'],
+  ['Shower niches', 'One recessed niche (about 12×24 inch) inside each shower, cut before wall tiling.', 'Before wall tiling'],
+];
+document.getElementById('chk').innerHTML = chk.map(([t, d, w]) => `<li><div><b>${esc(t)}</b><span class="tag">${esc(w)}</span><p>${esc(d)}</p></div></li>`).join('');
+
+const calls = [
+  'Queen bed in the master instead of a king, so the doors open fully and the tall wardrobe still fits beside the bed.',
+  'Pooja moved to its own room in the north-east of the top floor, with nothing built above it.',
+  'No seating on the terrace; half of it covered for drying clothes and getting to the pooja room in the rain.',
+  'No lounge furniture at the first-floor landing: it stays a clear passage.',
+  'Utensil washing and the dishwasher moved outside to a covered wet kitchen; the inside kitchen stays clean and open to the dining area.',
+  'Fluted-glass sliding partition between the kitchen and the dining area, so the kitchen can be open or closed during heavy cooking.',
+  'One floor tile for the whole house instead of a different tile per room.',
+  'No smart-home: plain switches, warm LEDs, a few lamps.',
+  'Travertine-look feature walls, which add warmth for little cost because they come from the same tile order.',
+];
+document.getElementById('calls').innerHTML = calls.map(x => `<li>${esc(x)}</li>`).join('');
+const qs = [
+  'Do you approve the main floor tile (warm ivory marble-look GVT, 600×1200, satin)? Budget for the upgrade?',
+  'Kitchen counter: builder granite in a light shade, or upgrade to quartz?',
+  'Your fridge and washing machine: what are their widths? The fridge slot is 70 cm and the laundry slot about 66 cm.',
+  'Kitchen: keep the hob on the south wall as the booklet has it, or move it to the north wall so you cook facing north?',
+  'Does the society allow a pooja room and a polycarbonate roof on the terrace?',
+  'Does the society allow a covered pergola in the backyard?',
+  'Feature walls: travertine-look tiles, or lime-wash paint to save money?',
+  'Sofa-cum-bed colour: navy (more character) or linen (calmer)?',
+];
+document.getElementById('qs').innerHTML = qs.map(x => `<li>${esc(x)}</li>`).join('');
+}
+</script>
+</body>
+</html>

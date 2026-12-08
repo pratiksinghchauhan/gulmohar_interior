@@ -1,0 +1,74 @@
+# Gulmohar Villa interior project: state notes (for context compaction)
+
+## Client brief (user, 30, engineer WFH; wife 26; father 57; mother 51; kids planned in ~2 yrs; no pets)
+- Villa in Siliguri, east-facing (road east, tea estate north), IGBC project. WHOLE HOUSE IS MIRRORED vs booklet.
+- Brickwork done; tiling NOT done: builder waiting for tile selection (urgent). Plumbing/electrical points fixed.
+- Want: big, airy, luxurious "old money", not dark, not over the top; lots of storage (clothes + crockery);
+  storage beds, wardrobes + lofts; Vastu important (pooja very important); modern-minimal; inverter needed (no backup);
+  use under-stair space; glass shower partitions; TV near entrance OK; dining for 6 + crockery storage;
+  heavy Indian cooking, kitchen can be open, backyard can extend kitchen; appliances: big fridge, microwave,
+  dishwasher, RO, chimney, air fryer, induction; house help only washes utensils.
+- Rooms: user+wife = 1F master (NE); parents = 1F SW room; guest = GF SW room (rare guests);
+  2F = office (desk) + gatherings (sofa-cum-bed) + gym if possible. Car: Grand Vitara (wants nice parking). No smart home.
+- Booklet spec: 2x2 vitrified tiles (living/dining/bed/kitchen), granite kitchen counter, toilet anti-skid floor +
+  wall tiles to door height, balcony vitrified + alu sliding door, stairs vitrified/stone, flush doors, alu windows,
+  AC + TV points, EV point, parking pavers. Upgrades possible by paying difference.
+
+## Deliverables so far
+- Artifact (published, owner-only): https://claude.ai/artifact/MoBReHDPN3A8jUqP8zn8aP
+  slug a8696942-e9e5-4b2f-9577-557147b14104, last version 1796754077-2a92. Files: site/index.html + site/img/*.
+- Page sections: hero, tile schedule, renders gallery, plans, room cards, storage, inverter/under-stair, Vastu,
+  builder checklist, calls I made, open questions.
+- Renders in final/*.png (1440x900, 96spp): living, living_eve, dining, dining_eve, kitchen, understair, guest,
+  parents, master, master2, bath, lounge, office, terrace, terrace_eve, backyard. Plans final/plan_0..2.png.
+
+## USER FEEDBACK (latest): wants a 3D WALKTHROUGH OF EACH ROOM; the still renders only show part of each room.
+- Plan: 360-degree equirectangular panoramas per room (viewer: Pannellum from cdnjs) with hotspots + clickable
+  minimap; plus 3D cutaway "dollhouse" render of each floor (geometry clamped at ~2.2 m, upper floors hidden).
+
+## Tech
+- Scratch: /tmp/claude-0/s/502535891025/scratchpad ; Blender 5 bpy in venv: ./venv/bin/python
+- viz/lib.py (helpers; bx() grows each box by 0.3-1.5 mm random to avoid coplanar black artifacts),
+  viz/furn.py (furniture builders, palette P()), viz/house.py (build(day, evening); records FOOT + PLAN json),
+  viz/render.py (--view --res --samples --evening --out --exposure; VIEWS dict), viz/plans.py (2D plans),
+  viz/probe.py (ray-cast debug), conv.py (final/*.png -> site/img jpg/png).
+- Coordinates: u = south->north ft (0..19.55 interior), v = rear(west)->front(east) ft (0..~40).
+  Blender X = east = v*FT, Y = north = u*FT. FLOOR_Z = 0, 3.048, 6.096 m. CEIL 2.85 m.
+- Render time: ~6 min per 1440x900 @96spp on 4 CPU cores.
+
+## Key design decisions
+- One warm-ivory marble-look GVT 600x1200 satin floor throughout (~1,375 sq ft incl. wastage);
+  toilets: 600x600 anti-skid greige floor + 600x1200 ivory walls to 7 ft; balcony/terrace wood-look 200x1200;
+  parking 600x600 heavy-duty grey; stairs light granite treads; kitchen backsplash 75x300 gloss subway;
+  optional travertine-look feature walls (TV wall, dining void wall).
+- GF: living NE (sofa north wall, TV south wall, pooja NE corner), dining under double-height void with
+  crockery wall (2 glass units + 6 ft sideboard), kitchen NW 6'10" wide (hob north wall, fridge at end of hob run,
+  sink at rear window, 18" pantry opposite, fluted-glass slider to dining), backyard wet kitchen (sink + dishwasher)
+  under pergola, guest SW (king bed head south), under-stair: pull-outs, louvered inverter cabinet, laundry tower.
+- 1F: parents SW (king head south, TV north, L dressing), lounge at void (2 chairs), master NE (QUEEN bed head south
+  because king blocks doors; sconces; sliding wardrobe + 8'5" wardrobe; desk at east window; balcony).
+- 2F: office SW (desk, user faces north, window on left; sofa-cum-bed; gym mirror; dumbbells), walk-in store,
+  terrace (pergola, sofa set, jhoola, planters).
+- Builder: inverter circuit at DB; re-hinge parents' door + 2F office door; backyard wet kitchen plumbing;
+  chimney duct; toilet step-down + slopes; shower niches; granite stair treads.
+- Inverter: 2.5-3 kVA pure sine, tubular 2x150-200Ah or LiFePO4; BLDC fans; no ACs/geysers on inverter.
+- Open questions: approve floor tile/budget; quartz vs granite; parents SW vs master SW; society OK for pergola;
+  travertine-look vs lime-wash; sofa-cum-bed colour.
+
+## Costs (Dec 2026 request: room-by-room + total with online products)
+- costs.py -> costs.csv/json + site/costs_fragment.html/costs.css; build_page.py injects section #costs before #builder.
+- Total Rs 42.27 lakh incl. 8% contingency (Rs 39.33 lakh without 5 ACs). Biggest: whole-house items, master, kitchen.
+- Goof caught: fridge slot is 70 cm wide -> no side-by-side/French door; ~460 L <=70 cm.
+- Inverter Optimus 3500 may be 36 V (3 batteries) — priced 3.
+
+## v2 (user's change list + orientation fix)
+- REAL ORIENTATION = booklet as drawn (user confirmed). Old model was mirrored N-S. Implemented as lib.mirror_ns() at end of
+  house.build(); all house.py coords are still in OLD frame (old north = real south). Cameras/tour use MU(u)=19.55-u.
+- Villament: both side walls shared (boundary walls along backyard; no side windows assumed beyond builder's).
+- Real layout: GF living SE, dining centre, kitchen SW (hob on south wall as built, flagged), guest NW. 1F parents NW
+  (head east), landing (no lounge), master SE (queen head SOUTH, away from toilet/balcony), fold-down desk in master.
+  2F office NW (desk, user faces north), new POOJA ROOM in NE corner off terrace, half-covered terrace (polycarbonate
+  roof, drying stand, planters; no seating).
+- User owns fridge, washing machine, TV: removed from costs. No bedroom TVs (master later).
+- Costs v2: subtotal 36.18 L, +8% contingency = 39.07 L total; ACs extra 2.72 L. Pooja room 1.76 L.
+- Open questions: fridge/washer widths, hob to north wall?, society approval for pooja room + terrace roof.
