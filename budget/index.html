@@ -207,7 +207,7 @@ let renderer, scene, camera, controls, groups = {}, level = 0, need = true;
 async function fetchProgress(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  const total = +r.headers.get('Content-Length') || 10777276;
+  const total = +r.headers.get('Content-Length') || 10590452;
   const rd = r.body.getReader(); const parts = []; let got = 0;
   for (;;) {
     const { done, value } = await rd.read(); if (done) break;
@@ -245,7 +245,7 @@ function size() {
 async function start() {
   $('m3go').hidden = true; document.querySelector('.m3prog').hidden = false;
   try {
-    const buf = await fetchProgress('model/house_b.glb');
+    const buf = await fetchProgress('/_blob/134c533011dd1e9cbf2462c910b13664');
     $('m3msg').textContent = 'Building the model…';
     const gltf = await new Promise((ok, no) => new GLTFLoader().parse(buf, '', ok, no));
     renderer = new THREE.WebGLRenderer({ antialias: true });

@@ -2,6 +2,13 @@
 
 Interior design for a three-storey, east-facing villament in Siliguri (both side walls shared with the neighbours), laid out exactly as the builder's booklet draws it: parking, stairs and toilets on the north side, living room front-south, kitchen rear-south. The look is warm ivory, light oak, sage and brass: airy and quiet, with a lot of hidden storage, a Vastu-led layout and an inverter planned in.
 
+## Live pages
+
+- Full version (about Rs 39 lakh): https://claude.ai/artifact/MoBReHDPN3A8jUqP8zn8aP
+- Budget version (about Rs 17 lakh): https://claude.ai/artifact/8CTGF1W8fhF5veEn7B26X3
+
+Both have the 360° walkthrough, a 3D model you can rotate and pinch-zoom, zoomable renders and plans, and a room-by-room cost sheet.
+
 ## What's here
 
 | Folder | Contents |

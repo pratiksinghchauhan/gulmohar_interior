@@ -135,7 +135,12 @@ def place(kind, u0, u1, v0, v1, fl, facing, label=None, z=0.0, build=None, **kw)
 
 def cove(u0, u1, v0, v1, fl, drop=0.18, width=0.42, on=1.0, skip=()):
     """Gypsum perimeter drop ceiling with concealed warm LED cove."""
-    if BUDGET: return   # budget: plain painted ceilings, no false ceiling
+    if BUDGET:   # budget: plain painted ceiling, one 2x2 ft surface LED panel at the centre
+        if on:
+            zc = FLOOR_Z[fl] + CEIL; cu, cv = (u0 + u1) / 2, (v0 + v1) / 2
+            box_uv('led_panel', cu - 1, cu + 1, cv - 1, cv + 1, zc - 0.03, zc, emit_mat('panel_led', (1.0, 0.86, 0.68), 1.5 * on))
+            light_area('panel_l', W(cu, cv, zc - 0.035), size=(0.6, 0.6), energy=16 * on, color=(1.0, 0.86, 0.68))
+        return
     M = F.P(); zc = FLOOR_Z[fl] + CEIL; w = width / FT
     led = emit_mat('cove_led', (1.0, 0.76, 0.48), 4.0 * on)
     ua = u0 + w if 's' not in skip else u0; ub = u1 - w if 'n' not in skip else u1
