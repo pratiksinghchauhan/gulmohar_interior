@@ -149,13 +149,13 @@
 "to": "parents",
 "yaw": 178.3,
 "pitch": -18.0,
-"text": "Go to Parents' bedroom"
+"text": "Go to Master Bedroom 2"
 },
 {
 "to": "master",
 "yaw": -1.2,
 "pitch": -19.6,
-"text": "Go to Master bedroom"
+"text": "Go to Master Bedroom 1"
 },
 {
 "to": "office",
@@ -166,7 +166,7 @@
 ]
 },
 "parents": {
-"title": "Parents' bedroom",
+"title": "Master Bedroom 2",
 "fl": 1,
 "u": 10.55,
 "v": 4.5,
@@ -181,7 +181,7 @@
 ]
 },
 "master": {
-"title": "Master bedroom",
+"title": "Master Bedroom 1",
 "fl": 1,
 "u": 6.55,
 "v": 33.6,
@@ -197,7 +197,7 @@
 "to": "mbath",
 "yaw": -119.1,
 "pitch": -19.5,
-"text": "Go to Master toilet"
+"text": "Go to Master Bedroom 1 toilet"
 },
 {
 "to": "balcony",
@@ -208,7 +208,7 @@
 ]
 },
 "mbath": {
-"title": "Master toilet",
+"title": "Master Bedroom 1 toilet",
 "fl": 1,
 "u": 13.55,
 "v": 29.8,
@@ -218,7 +218,7 @@
 "to": "master",
 "yaw": 62.3,
 "pitch": -26.2,
-"text": "Go to Master bedroom"
+"text": "Go to Master Bedroom 1"
 }
 ]
 },
@@ -233,7 +233,7 @@
 "to": "master",
 "yaw": 129.1,
 "pitch": -15.6,
-"text": "Go to Master bedroom"
+"text": "Go to Master Bedroom 1"
 }
 ]
 },
@@ -353,7 +353,7 @@
 19.55,
 0,
 10.3,
-"Parents' bedroom"
+"Master bedroom 2"
 ],
 [
 0.0,
@@ -381,14 +381,14 @@
 10.4,
 20.4,
 39.7,
-"Master bedroom"
+"Master bedroom 1"
 ],
 [
 10.8,
 19.55,
 26.6,
 32.4,
-"Master toilet"
+"Master 1 toilet"
 ],
 [
 10.8,

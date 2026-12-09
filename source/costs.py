@@ -42,6 +42,9 @@ L = {  # sources
  'swing': 'https://www.pepperfry.com/discover/wicker-swings.html',
  'perg': 'https://alukraft.pages.dev/products/pergolas/',
  'wpc': 'https://m.indiamart.com/impcat/wpc-pergola.html',
+ 'wdesk': 'https://www.pepperfry.com/category/wall-mounted-tables.html',
+ 'shade': 'https://m.indiamart.com/impcat/waterproof-canopies.html',
+ 'blind': 'https://m.indiamart.com/impcat/roll-up-blind.html',
 }
 
 # (room, item, spec/product, qty, unit, rate, basis, src)
@@ -53,14 +56,15 @@ W = 'Whole house'
 add(W, 'Floor tile upgrade', 'Kajaria/Somany 600x1200 satin marble-look GVT; you pay the difference over the builder\'s basic 2x2 (assumed ~Rs 45/sq ft credit)', 1375, 'sq ft', 45, 'rate', 'tile')
 add(W, 'Terrace + balcony wood-look tiles', '200x1200 matt anti-skid, incl. 8% wastage', 350, 'sq ft', 65, 'rate', 'tile')
 add(W, 'Granite stair treads upgrade', 'Light granite treads + risers instead of vitrified (difference)', 1, 'lot', 35000, 'est')
+add(W, 'Sage accent tile (toilets)', 'Glazed subway tile on the basin wall of each toilet, extra over the builder tile', 180, 'sq ft', 120, 'est')
 add(W, 'Premium paint', 'Asian Paints Royale-class emulsion over builder putty, walls + ceilings', 7000, 'sq ft', 22, 'rate', 'paint')
 add(W, 'Inverter', 'Luminous Optimus 3500 (3 kVA pure sine)', 1, 'no', 20899, 'seen', 'inv')
 add(W, 'Inverter batteries', '150 Ah tall tubular (Luminous LPTT12150H class); 3 if the inverter is 36 V, 2 if 24 V', 3, 'no', 16000, 'est', 'inv')
 add(W, 'Inverter wiring + trolley', 'Separate inverter circuit at the DB (lights, fans, router, fridge)', 1, 'lot', 7000, 'est')
-add(W, 'BLDC ceiling fans', 'Atomberg Renesa 1200 mm (living, guest, parents, master, office)', 5, 'no', 3899, 'seen', 'fan')
+add(W, 'BLDC ceiling fans', 'Atomberg Renesa 1200 mm (living, guest, both master bedrooms, office)', 5, 'no', 3899, 'seen', 'fan')
 add(W, 'COB downlights', 'Wipro/Philips 6-9 W COB, 2700 K (all rooms + passages)', 60, 'no', 740, 'seen', 'cob')
 add(W, 'Electrician labour (lights, fans, coves)', 'Fixing + cove drivers + switch changes', 1, 'lot', 30000, 'est')
-add(W, 'Split ACs (optional)', 'Daikin 1.5 T 5-star inverter, living + guest + parents + master + office', 5, 'no', 48990, 'seen', 'ac')
+add(W, 'Split ACs (optional)', 'Daikin 1.5 T 5-star inverter, living + guest + both master bedrooms + office', 5, 'no', 48990, 'seen', 'ac')
 add(W, 'AC installation + copper', 'Standard install + extra copper/stand', 5, 'no', 5500, 'est')
 add(W, 'Decor allowance', 'Cushions, throws, art prints, vases, indoor plants', 1, 'lot', 60000, 'est')
 
@@ -124,7 +128,7 @@ add(T0, 'CP fitting upgrade', 'Jaquar shower mixer + basin mixer + overhead show
 add(T0, 'Mirror + accessories', 'LED mirror, towel rails, niches', 1, 'lot', 10000, 'est')
 
 
-PB = "Parents' bedroom (1F)"
+PB = "Master Bedroom 2 (1F)"
 add(PB, 'King bed, hydraulic storage', 'Solid sheesham (Wakefit Andromeda class), head east', 1, 'no', 42000, 'est', 'bed_sw')
 add(PB, 'Mattress king 8"', 'Wakefit ShapeSense Orthopedic Classic', 1, 'no', 16349, 'seen', 'matt')
 add(PB, 'Nightstands', 'Pair', 2, 'no', 7500, 'est')
@@ -135,12 +139,12 @@ add(PB, 'Armchair + tea table + rug', '', 1, 'lot', 36000, 'est')
 add(PB, 'False ceiling with cove', '', 134, 'sq ft', 140, 'rate', 'ceil')
 add(PB, 'Curtains', 'Sheer + blackout', 1, 'window', 12000, 'rate', 'curt')
 
-T1 = "Parents' toilet (1F)"
+T1 = "Master Bedroom 2 toilet (1F)"
 add(T1, 'Glass shower partition', '10 mm, corner, ~26 sq ft', 26, 'sq ft', 950, 'rate', 'glass')
 add(T1, 'CP fitting upgrade', 'Jaquar set', 1, 'set', 12000, 'seen', 'jaq')
 add(T1, 'Grab bar + mirror + accessories', 'Grab bar near WC and shower for parents', 1, 'lot', 12000, 'est')
 
-MB = 'Master bedroom (1F)'
+MB = 'Master Bedroom 1 (1F)'
 add(MB, 'Queen bed, hydraulic storage', 'Solid sheesham (Wakefit Andromeda queen class), head south', 1, 'no', 38000, 'est', 'bed_q')
 add(MB, 'Mattress queen 8"', 'Wakefit ShapeSense Orthopedic Classic 78x60', 1, 'no', 14000, 'est', 'matt')
 add(MB, 'Nightstands + wall sconces', '', 1, 'lot', 22000, 'est')
@@ -152,21 +156,21 @@ add(MB, 'Reading chair + side table + rug', '', 1, 'lot', 38000, 'est')
 add(MB, 'False ceiling with cove', '', 200, 'sq ft', 140, 'rate', 'ceil')
 add(MB, 'Curtains', 'Window + balcony door, sheer + blackout', 2, 'window', 12000, 'rate', 'curt')
 
-T2 = 'Master toilet (1F)'
+T2 = 'Master Bedroom 1 toilet (1F)'
 add(T2, 'Glass shower enclosure', '10 mm frameless, ~38 sq ft', 38, 'sq ft', 950, 'rate', 'glass')
 add(T2, 'Vanity with quartz top', '2\'8" wide, drawers', 1, 'no', 38000, 'est')
 add(T2, 'CP fitting upgrade', 'Jaquar set', 1, 'set', 12000, 'seen', 'jaq')
 add(T2, 'LED mirror + accessories', '', 1, 'lot', 12000, 'est')
 
 BL = 'Balcony (1F)'
-add(BL, 'Cane chairs + tea table', 'Pair + table', 1, 'set', 18000, 'est')
+add(BL, 'Two chairs + tea table', 'Teak frame, cane or fabric seat (no sofa)', 1, 'set', 14000, 'est')
 add(BL, 'Planters', '', 1, 'lot', 4000, 'est')
 
 OF = 'Office + gym (2F)'
-add(OF, 'Executive desk 5 ft', 'Sheesham/oak, drawers', 1, 'no', 28000, 'est')
+add(OF, 'Wall-mounted desk 4.5 ft', 'Floating oak-veneer top with one drawer, fixed to the north wall, no legs (the only desk in the room)', 1, 'no', 18000, 'est', 'wdesk')
 add(OF, 'Ergonomic chair', 'Green Soul Jupiter Superb (2026)', 1, 'no', 10690, 'seen', 'chair')
 add(OF, 'Sofa-cum-bed', 'Opens to 4.5 x 6.5 ft', 1, 'no', 38000, 'est')
-add(OF, 'Gym mirror', '4\'7" x 6\', 5 mm, wall-fixed', 28, 'sq ft', 250, 'est')
+add(OF, 'Gym mirror', '4\'5" x 6\', 5 mm, wall-fixed facing the yoga mat', 27, 'sq ft', 250, 'est')
 add(OF, 'Dumbbells with rack', 'Rubber hex set with rack', 1, 'set', 12000, 'est', 'db')
 add(OF, 'Yoga mat / rug', '', 1, 'no', 2500, 'est')
 add(OF, 'False ceiling with cove', '', 128, 'sq ft', 140, 'rate', 'ceil')
@@ -181,7 +185,9 @@ add(WS, 'Open shelving + hanging', '5 ft + 4\'10", 7 ft high, no shutters', 69, 
 
 TR = 'Terrace'
 
-add(TR, 'Roof over half the terrace', 'Bronze multiwall polycarbonate on powder-coated frame, ~160 sq ft (no seating: rain)', 160, 'sq ft', 1000, 'rate', 'perg')
+add(TR, 'Removable shade over half the terrace', 'Free-standing aluminium frame, waterproof PVC-coated canvas, ~160 sq ft; nothing drilled into the slab or parapet', 160, 'sq ft', 400, 'rate', 'shade')
+add(TR, 'Weighted planter bases', 'Six heavy planters that hold the frame down (no civil work)', 6, 'no', 3500, 'est')
+add(TR, 'Roll-down side blinds', 'Outdoor PVC, bamboo-look, on the open side: 2 bays, ~95 sq ft', 95, 'sq ft', 130, 'rate', 'blind')
 add(TR, 'Clothes-drying stand', 'Steel, under the covered half', 1, 'no', 6000, 'est')
 add(TR, 'Planters + herb boxes', 'Open half: plants only', 1, 'lot', 15000, 'est')
 add(TR, 'Outdoor lights', 'Wall lights under the cover', 1, 'lot', 6000, 'est')

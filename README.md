@@ -4,7 +4,7 @@ Interior design for a three-storey, east-facing villament in Siliguri (both side
 
 ## Live pages
 
-- Full version (about Rs 39 lakh): https://claude.ai/artifact/MoBReHDPN3A8jUqP8zn8aP
+- Full version (about Rs 38 lakh): https://claude.ai/artifact/MoBReHDPN3A8jUqP8zn8aP
 - Budget version (about Rs 17 lakh): https://claude.ai/artifact/8CTGF1W8fhF5veEn7B26X3
 
 Both have the 360° walkthrough, a 3D model you can rotate and pinch-zoom, zoomable renders and plans, and a room-by-room cost sheet.
@@ -13,7 +13,7 @@ Both have the 360° walkthrough, a 3D model you can rotate and pinch-zoom, zooma
 
 | Folder | Contents |
 |---|---|
-| `site/` | The full design page (about Rs 39 lakh), self-contained. Open `site/index.html` through a local web server to use the 360° walkthrough (the panorama viewer cannot load images over `file://`). |
+| `site/` | The full design page (about Rs 38 lakh), self-contained. Open `site/index.html` through a local web server to use the 360° walkthrough (the panorama viewer cannot load images over `file://`). |
 | `site/tour/` | 360° room panoramas (`pano_*.jpg`, equirectangular 3072×1536) and 3D floor cutaways (`cut_0..2.jpg`). |
 | `site/img/` | Web-sized renders and furnished floor plans used by the page. |
 | `site/model/` | The interactive 3D model (`house.glb`): rotate, pinch-zoom, one floor at a time. The published page loads its own uploaded copy; open the `.glb` in any glTF viewer (e.g. Windows 3D Viewer, gltf-viewer.donmccurdy.com). |

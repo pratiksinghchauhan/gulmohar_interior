@@ -7,7 +7,7 @@ from lib import *
 # ---------------------------------------------------------------- palette
 def P():
     return dict(
-        wall=mat('wall_paint', (0.84, 0.80, 0.73), 0.85, bump_noise=0.05),
+        wall=mat('wall_paint', (0.80, 0.74, 0.65), 0.85, bump_noise=0.05),
         ceiling=mat('ceiling_paint', (0.90, 0.89, 0.86), 0.9),
         trim=mat('trim_paint', (0.86, 0.83, 0.77), 0.45),
         cab_ivory=mat('cab_ivory', (0.83, 0.79, 0.71), 0.38, coat=0.1),
@@ -145,6 +145,15 @@ def desk(p, w=1.6, d=0.72, h=0.75, top=None):
         B(p, 'desk_pull', w / 2 - 0.28, w / 2 - 0.18, -d / 2 + 0.015, -d / 2 + 0.03, zz + 0.1, zz + 0.115, M['brass'])
     for xx in (-w / 2 + 0.05,):
         B(p, 'desk_leg', xx - 0.025, xx + 0.025, -d / 2 + 0.04, d / 2 - 0.04, 0, h - 0.035, M['brass_brushed'])
+    return p
+
+def wall_desk(p, w=1.37, d=0.53, h=0.75, top=None):
+    """Floating desk fixed to the wall: slab top, one hanging drawer box, hidden wall cleat. No legs."""
+    M = P(); top = top or M['oak']
+    B(p, 'wd_top', -w / 2, w / 2, -d / 2, d / 2, h - 0.035, h, top, 0.004, 2)
+    B(p, 'wd_cleat', -w / 2, w / 2, d / 2 - 0.03, d / 2, h - 0.16, h - 0.035, top)
+    B(p, 'wd_drawer', w / 2 - 0.50, w / 2 - 0.04, -d / 2 + 0.04, d / 2 - 0.02, h - 0.17, h - 0.035, top, 0.004, 2)
+    B(p, 'wd_pull', w / 2 - 0.32, w / 2 - 0.22, -d / 2 + 0.025, -d / 2 + 0.04, h - 0.11, h - 0.095, M['brass'])
     return p
 
 def office_chair(p):

@@ -8,17 +8,21 @@ L.update({
  'inv_b': 'https://www.luminousindia.com/product/zelio-1700',
  'invbat': 'https://www.bajajfinserv.in/luminous-zelio-1700-inverter',
  'kit_b': 'https://www.houseyog.com/blog/modular-kitchen-cost-in-india/',
+ 'wdesk': 'https://www.pepperfry.com/category/wall-mounted-tables.html',
+ 'shade': 'https://m.indiamart.com/impcat/waterproof-canopies.html',
+ 'blind': 'https://m.indiamart.com/impcat/roll-up-blind.html',
 })
 W = 'Whole house'
 add(W, 'Floor tile upgrade', 'Kajaria/Somany 600x1200 satin marble-look GVT; you pay the difference over the builder\'s basic 2x2 (kept: it is the cheapest way to make the house look premium)', 1375, 'sq ft', 45, 'rate', 'tile')
+add(W, 'Sage accent tile (toilets)', 'Glazed subway tile on the basin wall of each toilet, extra over the builder tile', 180, 'sq ft', 90, 'est')
 add(W, 'Paint', 'Asian Paints Apcolite/Tractor Shyne-class emulsion over builder putty, walls + ceilings', 7000, 'sq ft', 14, 'rate', 'paint')
 add(W, 'Inverter', 'Luminous Zelio+ 1700 (1.5 kVA, 24 V pure sine)', 1, 'no', 8735, 'seen', 'inv_b')
 add(W, 'Inverter batteries', '150 Ah tall tubular, 2 nos for 24 V', 2, 'no', 15000, 'rate', 'invbat')
 add(W, 'Inverter wiring + trolley', 'Separate inverter circuit at the DB (lights, fans, router, fridge)', 1, 'lot', 6000, 'est')
-add(W, 'BLDC ceiling fans', 'Atomberg Renesa 1200 mm (living, guest, parents, master, office)', 5, 'no', 3899, 'seen', 'fan')
+add(W, 'BLDC ceiling fans', 'Atomberg Renesa 1200 mm (living, guest, both master bedrooms, office)', 5, 'no', 3899, 'seen', 'fan')
 add(W, 'LED lights', 'Surface/recessed 12-15 W round panels + a few COB spots, 2700-3000 K (no false ceilings)', 35, 'no', 450, 'rate', 'cob')
 add(W, 'Electrician labour', 'Fixing lights/fans, light-point shifting', 1, 'lot', 15000, 'est')
-add(W, 'Split ACs (master + parents)', 'Lloyd 1.5 T 3-star inverter; others later', 2, 'no', 38490, 'seen', 'ac_b')
+add(W, 'Split ACs (Master Bedrooms 1 + 2)', 'Lloyd 1.5 T 3-star inverter; others later', 2, 'no', 38490, 'seen', 'ac_b')
 add(W, 'AC installation + copper', 'Standard install + extra copper/stand', 2, 'no', 5000, 'est')
 add(W, 'Curtain rods + tracks', 'All windows (fabric listed per room)', 1, 'lot', 9000, 'est')
 add(W, 'Transport, carpenter misc, hardware top-ups', 'Delivery of furniture, small fixes, handles/locks', 1, 'lot', 20000, 'est')
@@ -71,19 +75,19 @@ T0 = 'Guest toilet (GF)'
 add(T0, 'Fixed glass shower panel', '8 mm toughened, one fixed panel (walk-in), ~15 sq ft', 15, 'sq ft', 650, 'rate', 'glass')
 add(T0, 'Mirror + accessories', 'Mirror, towel rail, soap shelf (builder CP fittings)', 1, 'lot', 4000, 'est')
 
-PB = "Parents' bedroom (1F)"
+PB = "Master Bedroom 2 (1F)"
 add(PB, 'King box-storage bed', 'Engineered wood, head east', 1, 'no', 18000, 'rate', 'bk')
 add(PB, 'Mattress king 6"', 'Wakefit orthopaedic memory foam', 1, 'no', 11000, 'est', 'matt')
 add(PB, 'Bedside tables', 'Pair', 2, 'no', 3000, 'est')
 add(PB, 'L-shaped dressing wardrobes', '4\'10" + 4\'1" x 7\', HDHMR/BWR ply + laminate', 62, 'sq ft', 1100, 'rate', 'ward')
-add(PB, 'Lofts', 'Over the wardrobes (parents need the storage)', 18, 'sq ft', 800, 'rate', 'ward2')
+add(PB, 'Lofts', 'Over the wardrobes (extra storage)', 18, 'sq ft', 800, 'rate', 'ward2')
 add(PB, 'Curtains', 'Sheer + blackout, ready-made', 1, 'window', 4500, 'est', 'curt')
 
-T1 = "Parents' toilet (1F)"
+T1 = "Master Bedroom 2 toilet (1F)"
 add(T1, 'Fixed glass shower panel', '8 mm, ~15 sq ft', 15, 'sq ft', 650, 'rate', 'glass')
 add(T1, 'Grab bars + mirror + accessories', 'Grab bar near WC and shower for parents', 1, 'lot', 6000, 'est')
 
-MB = 'Master bedroom (1F)'
+MB = 'Master Bedroom 1 (1F)'
 add(MB, 'Queen hydraulic storage bed', 'Wakefit Orion engineered wood queen hydraulic, head south', 1, 'no', 22000, 'rate', 'bqh')
 add(MB, 'Mattress queen 6"', 'Wakefit orthopaedic memory foam', 1, 'no', 9500, 'est', 'matt')
 add(MB, 'Bedside tables + 2 lamps', '', 1, 'lot', 8000, 'est')
@@ -92,7 +96,7 @@ add(MB, 'Wardrobe 7\'9" x 7\'', 'Hinged, HDHMR/BWR ply + laminate', 54, 'sq ft',
 add(MB, 'Fold-down wall desk + folding chair', 'Wall-mounted, folds flat when not in use', 1, 'lot', 9000, 'est')
 add(MB, 'Curtains', 'Window + balcony door, ready-made', 2, 'window', 4500, 'est', 'curt')
 
-T2 = 'Master toilet (1F)'
+T2 = 'Master Bedroom 1 toilet (1F)'
 add(T2, 'Fixed glass shower panel', '8 mm, ~18 sq ft', 18, 'sq ft', 650, 'rate', 'glass')
 add(T2, 'Vanity', 'Ready-made 2\'6" PVC/ply vanity with basin', 1, 'no', 12000, 'est')
 add(T2, 'Mirror + accessories', '', 1, 'lot', 5000, 'est')
@@ -102,10 +106,10 @@ add(BL, 'Two chairs + small table', 'Outdoor cane-look', 1, 'set', 6000, 'est')
 add(BL, 'Planters', '', 1, 'lot', 2000, 'est')
 
 OF = 'Office + gym (2F)'
-add(OF, 'Work desk 5 ft', 'Engineered wood, 2 drawers', 1, 'no', 12000, 'est')
+add(OF, 'Wall-mounted desk 4.5 ft', 'Laminate top with one drawer, fixed to the north wall, no legs', 1, 'no', 8000, 'est', 'wdesk')
 add(OF, 'Ergonomic chair', 'Green Soul / similar mid-back mesh', 1, 'no', 8000, 'est', 'chair')
 add(OF, 'Sofa-cum-bed', 'Fabric, opens to 4.5 x 6.5 ft', 1, 'no', 20000, 'est')
-add(OF, 'Gym mirror', '4\'7" x 6\', 5 mm, wall-fixed', 28, 'sq ft', 200, 'est')
+add(OF, 'Gym mirror', '4\'5" x 6\', 5 mm, wall-fixed', 27, 'sq ft', 200, 'est')
 add(OF, 'Yoga mat', '', 1, 'no', 1500, 'est')
 add(OF, 'Curtains', 'Sheer + blackout, ready-made', 1, 'window', 4500, 'est', 'curt')
 
@@ -117,7 +121,9 @@ WS = 'Walk-in store (2F)'
 add(WS, 'Shelving + hanging rod', 'Powder-coated steel racks + one hanging rail', 1, 'lot', 15000, 'est')
 
 TR = 'Terrace'
-add(TR, 'Roof over half the terrace', 'MS frame + bronze polycarbonate, ~160 sq ft (no seating)', 160, 'sq ft', 650, 'rate', 'perg')
+add(TR, 'Removable shade over half the terrace', 'Free-standing frame, waterproof PVC canvas, ~160 sq ft; nothing drilled into the slab', 160, 'sq ft', 300, 'rate', 'shade')
+add(TR, 'Weighted planter bases', 'Six heavy planters that hold the frame down', 6, 'no', 1500, 'est')
+add(TR, 'Roll-down side blinds', 'Outdoor PVC, 2 bays, ~95 sq ft', 95, 'sq ft', 75, 'rate', 'blind')
 add(TR, 'Clothes-drying stand', 'Steel', 1, 'no', 3000, 'est')
 add(TR, 'Planters', 'Open half', 1, 'lot', 5000, 'est')
 add(TR, 'Outdoor lights', '2 wall lights under the cover', 1, 'lot', 2500, 'est')

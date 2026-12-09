@@ -27,23 +27,23 @@ ROOMS = {
         (12.7, 19.55, 0, 10.0, 'KITCHEN'), (0, 12.3, 0, 10.0, 'GUEST BEDROOM'), (0, 8.25, 19.8, 24.2, 'TOILET'),
         (0, 8.25, 24.6, 41.0, 'CAR PARKING\nGrand Vitara 15\'x5.9\''), (0, 9.05, 10.4, 19.4, ''), (8.65, 10.4, 10.4, 22.0, ''), (9.05, 12.3, 10.4, 10.4, ''),
         (0, 19.55, -9.0, -0.75, 'BACKYARD\ngarden + covered\nwet kitchen')],
-    1: [(0, 12.95, 0, 10.3, "PARENTS' BEDROOM"), (13.25, 19.55, 0, 5.6, 'TOILET'), (13.25, 19.55, 6.0, 10.8, 'DRESSING'),
-        (9.15, 14.55, 11.2, 20.0, 'LANDING'), (9.15, 19.55, 20.4, 39.7, 'MASTER BEDROOM'), (0, 8.75, 26.6, 32.4, 'MASTER TOILET'),
+    1: [(0, 12.95, 0, 10.3, 'MASTER BEDROOM 2'), (13.25, 19.55, 0, 5.6, 'TOILET'), (13.25, 19.55, 6.0, 10.8, 'DRESSING'),
+        (9.15, 14.55, 11.2, 20.0, 'LANDING'), (9.15, 19.55, 20.4, 39.7, 'MASTER BEDROOM 1'), (0, 8.75, 26.6, 32.4, 'MASTER 1 TOILET'),
         (0, 8.75, 32.9, 39.7, 'BALCONY'), (0, 8.75, 19.4, 26.1, 'PASSAGE'), (14.55, 19.55, 11.2, 20.0, 'VOID\n(open to dining)')],
     2: [(0, 12.35, 0, 10.4, 'OFFICE + GYM'), (12.75, 19.55, 0, 5.0, 'TOILET'), (12.75, 19.55, 5.4, 10.4, 'WALK-IN STORE'),
         (14.65, 19.55, 10.8, 20.0, 'VOID + SKYLIGHT'), (0, 19.55, 26.5, 40.0, 'TERRACE'), (0, 5.6, 26.5, 32.5, 'POOJA ROOM'), (9.15, 14.25, 10.8, 26.0, 'LOBBY'), (14.25, 19.55, 20.4, 26.5, ''), (0, 8.95, 10.8, 26.1, 'STAIR')],
 }
 # door swing side: +1 = opens toward +v (or +u for along v), -1 toward -v
-DOOR_SIDE = {'d_gbed': -1, 'd_gtoil': 1, 'd_kback': 1, 'd_main': -1, 'd_par': -1, 'd_mas': 1, 'd_mtoil': -1, 'd_off': -1}
+DOOR_SIDE = {'d_gbed': -1, 'd_gtoil': 1, 'd_kback': -1, 'd_main': -1, 'd_par': -1, 'd_mas': 1, 'd_mtoil': -1, 'd_off': -1}
 FIXTURES = {  # (kind, u, v) or ('shower', u0,u1,v0,v1) / ('vanity', u0,u1,v0,v1)
     0: [('wc', 4.15, 23.5), ('basin', 7.3, 23.6), ('shower', 0, 2.35, 19.8, 24.2),
-        ('sink', 13.8, 1.0), ('hob', 18.55, 4.75), ('sink', 15.8, -7.5)],
+        ('sink', 13.6, 2.6), ('hob', 18.55, 4.75), ('sink', 15.8, -7.5)],
     1: [('wc', 18.9, 2.8), ('basin', 14.2, 0.6), ('shower', 15.6, 17.6, 3.6, 5.6),
         ('wc', 4.45, 27.3), ('vanity', 5.9, 8.6, 26.6, 28.2), ('shower', 0, 3.35, 26.6, 32.4)],
     2: [('wc', 18.9, 2.5), ('basin', 13.8, 0.6), ('shower', 15.0, 17.4, 3.2, 5.0)],
 }
 LABEL_AT = {'LIVING': (27.0, 11.2), 'DINING  (double-height void)': (16.0, 10.95), 'GUEST BEDROOM': (5.0, 9.45),
-            'KITCHEN': (6.0, 16.3), "PARENTS' BEDROOM": (5.0, 9.4), 'MASTER BEDROOM': (32.8, 11.6), 'MASTER TOILET': (31.0, 5.0), 'BALCONY': (38.3, 4.4), 'DRESSING': (7.2, 15.6), 'TOILET': (1.9, 16.6), 'BACKYARD\ngarden + covered\nwet kitchen': (-4.9, 6.5), 'TERRACE': (36.0, 4.0)}
+            'KITCHEN': (6.0, 16.3), 'MASTER BEDROOM 2': (5.0, 9.4), 'MASTER BEDROOM 1': (32.8, 11.6), 'MASTER 1 TOILET': (31.0, 5.0), 'BALCONY': (38.3, 4.4), 'DRESSING': (7.2, 15.6), 'TOILET': (1.9, 16.6), 'BACKYARD\ngarden + covered\nwet kitchen': (-4.9, 6.5), 'TERRACE': (36.0, 4.0)}
 SHORT = {'Deep pull-out: dinner sets / big vessels': 'Deep pull-outs', 'Low pull-out: festive/ occasional items': 'Low pull-outs',
          'Laundry: front-load W/M + detergent cabinet': 'Washer +\ncabinet', 'Inverter + batteries (louvered)': 'Inverter\n(louvered)',
          'Appliance counter (microwave, air fryer)': 'Appliance counter', 'Tall pantry 18" deep': 'Tall pantry 18"',
@@ -213,7 +213,7 @@ def draw(fl, out):
     if fl == 2:
         for r in [(9.15, 14.25, 14.8, 31.5), (14.25, 19.55, 20.4, 31.5), (5.95, 9.15, 26.5, 31.5)]:
             R(ax, *r, fc='none', ec=ACC, lw=0.8, ls='--', zorder=2)
-        ax.text(23.0, 17.2, 'covered half: polycarbonate roof', fontsize=6, color=ACC, ha='center', zorder=9)
+        ax.text(23.0, 17.2, 'covered half: removable canvas shade\n+ roll-down blinds (no fixed roof)', fontsize=6, color=ACC, ha='center', zorder=9)
         ax.text(34.5, 8.0, 'open half: plants only\n(no seating, rain)', fontsize=6, color=ACC, ha='center', zorder=9)
     if fl == 1:
         ax.plot([11.2, 20.0], [14.55, 14.55], color='#6c8fb3', lw=1.6, zorder=6)

@@ -35,6 +35,17 @@
   },
   {
    "room": "Whole house",
+   "item": "Sage accent tile (toilets)",
+   "spec": "Glazed subway tile on the basin wall of each toilet, extra over the builder tile",
+   "qty": 180,
+   "unit": "sq ft",
+   "rate": 120,
+   "amount": 21600,
+   "basis": "est",
+   "src": null
+  },
+  {
+   "room": "Whole house",
    "item": "Premium paint",
    "spec": "Asian Paints Royale-class emulsion over builder putty, walls + ceilings",
    "qty": 7000,
@@ -80,7 +91,7 @@
   {
    "room": "Whole house",
    "item": "BLDC ceiling fans",
-   "spec": "Atomberg Renesa 1200 mm (living, guest, parents, master, office)",
+   "spec": "Atomberg Renesa 1200 mm (living, guest, both master bedrooms, office)",
    "qty": 5,
    "unit": "no",
    "rate": 3899,
@@ -113,7 +124,7 @@
   {
    "room": "Whole house",
    "item": "Split ACs (optional)",
-   "spec": "Daikin 1.5 T 5-star inverter, living + guest + parents + master + office",
+   "spec": "Daikin 1.5 T 5-star inverter, living + guest + both master bedrooms + office",
    "qty": 5,
    "unit": "no",
    "rate": 48990,
@@ -639,7 +650,7 @@
    "src": null
   },
   {
-   "room": "Parents' bedroom (1F)",
+   "room": "Master Bedroom 2 (1F)",
    "item": "King bed, hydraulic storage",
    "spec": "Solid sheesham (Wakefit Andromeda class), head east",
    "qty": 1,
@@ -650,7 +661,7 @@
    "src": "https://www.flipkart.com/wakefit-andromeda-solid-wood-king-hydraulic-bed/p/itm1a5a61271fb15"
   },
   {
-   "room": "Parents' bedroom (1F)",
+   "room": "Master Bedroom 2 (1F)",
    "item": "Mattress king 8\"",
    "spec": "Wakefit ShapeSense Orthopedic Classic",
    "qty": 1,
@@ -661,7 +672,7 @@
    "src": "https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm"
   },
   {
-   "room": "Parents' bedroom (1F)",
+   "room": "Master Bedroom 2 (1F)",
    "item": "Nightstands",
    "spec": "Pair",
    "qty": 2,
@@ -672,7 +683,7 @@
    "src": null
   },
   {
-   "room": "Parents' bedroom (1F)",
+   "room": "Master Bedroom 2 (1F)",
    "item": "L-shaped dressing wardrobes",
    "spec": "4'10\" + 4'1\" x 7', BWR ply + laminate",
    "qty": 62,
@@ -683,7 +694,7 @@
    "src": "https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/"
   },
   {
-   "room": "Parents' bedroom (1F)",
+   "room": "Master Bedroom 2 (1F)",
    "item": "Lofts",
    "spec": "",
    "qty": 18,
@@ -694,7 +705,7 @@
    "src": "https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost"
   },
   {
-   "room": "Parents' bedroom (1F)",
+   "room": "Master Bedroom 2 (1F)",
    "item": "Low dresser with drawers 5 ft",
    "spec": "TV can go above it later",
    "qty": 1,
@@ -705,7 +716,7 @@
    "src": null
   },
   {
-   "room": "Parents' bedroom (1F)",
+   "room": "Master Bedroom 2 (1F)",
    "item": "Armchair + tea table + rug",
    "spec": "",
    "qty": 1,
@@ -716,7 +727,7 @@
    "src": null
   },
   {
-   "room": "Parents' bedroom (1F)",
+   "room": "Master Bedroom 2 (1F)",
    "item": "False ceiling with cove",
    "spec": "",
    "qty": 134,
@@ -727,7 +738,7 @@
    "src": "https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026"
   },
   {
-   "room": "Parents' bedroom (1F)",
+   "room": "Master Bedroom 2 (1F)",
    "item": "Curtains",
    "spec": "Sheer + blackout",
    "qty": 1,
@@ -738,7 +749,7 @@
    "src": "https://www.studiomatrx.org/guides/curtain-cost-per-window-india"
   },
   {
-   "room": "Parents' toilet (1F)",
+   "room": "Master Bedroom 2 toilet (1F)",
    "item": "Glass shower partition",
    "spec": "10 mm, corner, ~26 sq ft",
    "qty": 26,
@@ -749,7 +760,7 @@
    "src": "https://www.studiomatrx.org/guides/shower-cost-india"
   },
   {
-   "room": "Parents' toilet (1F)",
+   "room": "Master Bedroom 2 toilet (1F)",
    "item": "CP fitting upgrade",
    "spec": "Jaquar set",
    "qty": 1,
@@ -760,7 +771,7 @@
    "src": "https://m.indiamart.com/impcat/jaquar-wall-mixer.html"
   },
   {
-   "room": "Parents' toilet (1F)",
+   "room": "Master Bedroom 2 toilet (1F)",
    "item": "Grab bar + mirror + accessories",
    "spec": "Grab bar near WC and shower for parents",
    "qty": 1,
@@ -771,7 +782,7 @@
    "src": null
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "Queen bed, hydraulic storage",
    "spec": "Solid sheesham (Wakefit Andromeda queen class), head south",
    "qty": 1,
@@ -782,7 +793,7 @@
    "src": "https://www.flipkart.com/wakefit-andromeda-solid-wood-queen-hydraulic-bed/p/itm6570afffffec7"
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "Mattress queen 8\"",
    "spec": "Wakefit ShapeSense Orthopedic Classic 78x60",
    "qty": 1,
@@ -793,7 +804,7 @@
    "src": "https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm"
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "Nightstands + wall sconces",
    "spec": "",
    "qty": 1,
@@ -804,7 +815,7 @@
    "src": null
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "Sliding wardrobe 6'8\"",
    "spec": "21\" deep, sliding hardware",
    "qty": 47,
@@ -815,7 +826,7 @@
    "src": "https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/"
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "Wardrobe 7'9\" x 7'",
    "spec": "Hinged, BWR ply + laminate",
    "qty": 54,
@@ -826,7 +837,7 @@
    "src": "https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/"
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "Lofts",
    "spec": "",
    "qty": 17,
@@ -837,7 +848,7 @@
    "src": "https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost"
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "Fold-down wall desk + folding chair",
    "spec": "Wall-mounted, folds flat when not in use",
    "qty": 1,
@@ -848,7 +859,7 @@
    "src": null
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "Reading chair + side table + rug",
    "spec": "",
    "qty": 1,
@@ -859,7 +870,7 @@
    "src": null
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "False ceiling with cove",
    "spec": "",
    "qty": 200,
@@ -870,7 +881,7 @@
    "src": "https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026"
   },
   {
-   "room": "Master bedroom (1F)",
+   "room": "Master Bedroom 1 (1F)",
    "item": "Curtains",
    "spec": "Window + balcony door, sheer + blackout",
    "qty": 2,
@@ -881,7 +892,7 @@
    "src": "https://www.studiomatrx.org/guides/curtain-cost-per-window-india"
   },
   {
-   "room": "Master toilet (1F)",
+   "room": "Master Bedroom 1 toilet (1F)",
    "item": "Glass shower enclosure",
    "spec": "10 mm frameless, ~38 sq ft",
    "qty": 38,
@@ -892,7 +903,7 @@
    "src": "https://www.studiomatrx.org/guides/shower-cost-india"
   },
   {
-   "room": "Master toilet (1F)",
+   "room": "Master Bedroom 1 toilet (1F)",
    "item": "Vanity with quartz top",
    "spec": "2'8\" wide, drawers",
    "qty": 1,
@@ -903,7 +914,7 @@
    "src": null
   },
   {
-   "room": "Master toilet (1F)",
+   "room": "Master Bedroom 1 toilet (1F)",
    "item": "CP fitting upgrade",
    "spec": "Jaquar set",
    "qty": 1,
@@ -914,7 +925,7 @@
    "src": "https://m.indiamart.com/impcat/jaquar-wall-mixer.html"
   },
   {
-   "room": "Master toilet (1F)",
+   "room": "Master Bedroom 1 toilet (1F)",
    "item": "LED mirror + accessories",
    "spec": "",
    "qty": 1,
@@ -926,12 +937,12 @@
   },
   {
    "room": "Balcony (1F)",
-   "item": "Cane chairs + tea table",
-   "spec": "Pair + table",
+   "item": "Two chairs + tea table",
+   "spec": "Teak frame, cane or fabric seat (no sofa)",
    "qty": 1,
    "unit": "set",
-   "rate": 18000,
-   "amount": 18000,
+   "rate": 14000,
+   "amount": 14000,
    "basis": "est",
    "src": null
   },
@@ -948,14 +959,14 @@
   },
   {
    "room": "Office + gym (2F)",
-   "item": "Executive desk 5 ft",
-   "spec": "Sheesham/oak, drawers",
+   "item": "Wall-mounted desk 4.5 ft",
+   "spec": "Floating oak-veneer top with one drawer, fixed to the north wall, no legs (the only desk in the room)",
    "qty": 1,
    "unit": "no",
-   "rate": 28000,
-   "amount": 28000,
+   "rate": 18000,
+   "amount": 18000,
    "basis": "est",
-   "src": null
+   "src": "https://www.pepperfry.com/category/wall-mounted-tables.html"
   },
   {
    "room": "Office + gym (2F)",
@@ -982,11 +993,11 @@
   {
    "room": "Office + gym (2F)",
    "item": "Gym mirror",
-   "spec": "4'7\" x 6', 5 mm, wall-fixed",
-   "qty": 28,
+   "spec": "4'5\" x 6', 5 mm, wall-fixed facing the yoga mat",
+   "qty": 27,
    "unit": "sq ft",
    "rate": 250,
-   "amount": 7000,
+   "amount": 6750,
    "basis": "est",
    "src": null
   },
@@ -1069,14 +1080,36 @@
   },
   {
    "room": "Terrace",
-   "item": "Roof over half the terrace",
-   "spec": "Bronze multiwall polycarbonate on powder-coated frame, ~160 sq ft (no seating: rain)",
+   "item": "Removable shade over half the terrace",
+   "spec": "Free-standing aluminium frame, waterproof PVC-coated canvas, ~160 sq ft; nothing drilled into the slab or parapet",
    "qty": 160,
    "unit": "sq ft",
-   "rate": 1000,
-   "amount": 160000,
+   "rate": 400,
+   "amount": 64000,
    "basis": "rate",
-   "src": "https://alukraft.pages.dev/products/pergolas/"
+   "src": "https://m.indiamart.com/impcat/waterproof-canopies.html"
+  },
+  {
+   "room": "Terrace",
+   "item": "Weighted planter bases",
+   "spec": "Six heavy planters that hold the frame down (no civil work)",
+   "qty": 6,
+   "unit": "no",
+   "rate": 3500,
+   "amount": 21000,
+   "basis": "est",
+   "src": null
+  },
+  {
+   "room": "Terrace",
+   "item": "Roll-down side blinds",
+   "spec": "Outdoor PVC, bamboo-look, on the open side: 2 bays, ~95 sq ft",
+   "qty": 95,
+   "unit": "sq ft",
+   "rate": 130,
+   "amount": 12350,
+   "basis": "rate",
+   "src": "https://m.indiamart.com/impcat/roll-up-blind.html"
   },
   {
    "room": "Terrace",
@@ -1179,7 +1212,7 @@
   }
  ],
  "subtotals": {
-  "Whole house": 775869,
+  "Whole house": 797469,
   "Living": 261179,
   "Dining": 246989,
   "Kitchen": 348398,
@@ -1187,20 +1220,20 @@
   "Under-stair + laundry": 97000,
   "Guest bedroom (GF)": 187028,
   "Guest toilet (GF)": 49550,
-  "Parents' bedroom (1F)": 280909,
-  "Parents' toilet (1F)": 48700,
-  "Master bedroom (1F)": 366300,
-  "Master toilet (1F)": 98100,
-  "Balcony (1F)": 22000,
-  "Office + gym (2F)": 128110,
+  "Master Bedroom 2 (1F)": 280909,
+  "Master Bedroom 2 toilet (1F)": 48700,
+  "Master Bedroom 1 (1F)": 366300,
+  "Master Bedroom 1 toilet (1F)": 98100,
+  "Balcony (1F)": 18000,
+  "Office + gym (2F)": 117860,
   "Toilet (2F)": 33650,
   "Walk-in store (2F)": 62100,
-  "Terrace": 187000,
+  "Terrace": 124350,
   "Pooja room (2F, north-east)": 176000,
   "Parking": 4000
  },
- "total": 3617882,
- "contingency": 289431,
- "grand": 3907313,
+ "total": 3562582,
+ "contingency": 285007,
+ "grand": 3847589,
  "ac": 272450
 }

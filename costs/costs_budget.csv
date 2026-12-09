@@ -1,13 +1,14 @@
 Room,Item,Product / spec,Qty,Unit,Rate (Rs),Amount (Rs),Price basis,Source
 Whole house,Floor tile upgrade,Kajaria/Somany 600x1200 satin marble-look GVT; you pay the difference over the builder's basic 2x2 (kept: it is the cheapest way to make the house look premium),1375,sq ft,45,61875,rate,https://m.indiamart.com/impcat/glazed-vitrified-tiles.html
+Whole house,Sage accent tile (toilets),"Glazed subway tile on the basin wall of each toilet, extra over the builder tile",180,sq ft,90,16200,est,
 Whole house,Paint,"Asian Paints Apcolite/Tractor Shyne-class emulsion over builder putty, walls + ceilings",7000,sq ft,14,98000,rate,https://www.asianpaints.com/blogs/painting-cost-per-sq-ft-india.html
 Whole house,Inverter,"Luminous Zelio+ 1700 (1.5 kVA, 24 V pure sine)",1,no,8735,8735,seen,https://www.luminousindia.com/product/zelio-1700
 Whole house,Inverter batteries,"150 Ah tall tubular, 2 nos for 24 V",2,no,15000,30000,rate,https://www.bajajfinserv.in/luminous-zelio-1700-inverter
 Whole house,Inverter wiring + trolley,"Separate inverter circuit at the DB (lights, fans, router, fridge)",1,lot,6000,6000,est,
-Whole house,BLDC ceiling fans,"Atomberg Renesa 1200 mm (living, guest, parents, master, office)",5,no,3899,19495,seen,https://zoutons.com/news/vijay-sales-fan-price-october-2026
+Whole house,BLDC ceiling fans,"Atomberg Renesa 1200 mm (living, guest, both master bedrooms, office)",5,no,3899,19495,seen,https://zoutons.com/news/vijay-sales-fan-price-october-2026
 Whole house,LED lights,"Surface/recessed 12-15 W round panels + a few COB spots, 2700-3000 K (no false ceilings)",35,no,450,15750,rate,https://m.indiamart.com/impcat/wipro-led-light.html
 Whole house,Electrician labour,"Fixing lights/fans, light-point shifting",1,lot,15000,15000,est,
-Whole house,Split ACs (master + parents),Lloyd 1.5 T 3-star inverter; others later,2,no,38490,76980,seen,https://www.reliancedigital.in/collection/lloyd-1-5-ton-3-star-ac
+Whole house,Split ACs (Master Bedrooms 1 + 2),Lloyd 1.5 T 3-star inverter; others later,2,no,38490,76980,seen,https://www.reliancedigital.in/collection/lloyd-1-5-ton-3-star-ac
 Whole house,AC installation + copper,Standard install + extra copper/stand,2,no,5000,10000,est,
 Whole house,Curtain rods + tracks,All windows (fabric listed per room),1,lot,9000,9000,est,
 Whole house,"Transport, carpenter misc, hardware top-ups","Delivery of furniture, small fixes, handles/locks",1,lot,20000,20000,est,
@@ -45,36 +46,38 @@ Guest bedroom (GF),"Wardrobe 6'10"" x 7'","HDHMR/BWR ply + laminate, hinged, no 
 Guest bedroom (GF),Curtains,"Sheer + blackout, ready-made",1,window,4500,4500,est,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
 Guest toilet (GF),Fixed glass shower panel,"8 mm toughened, one fixed panel (walk-in), ~15 sq ft",15,sq ft,650,9750,rate,https://www.studiomatrx.org/guides/shower-cost-india
 Guest toilet (GF),Mirror + accessories,"Mirror, towel rail, soap shelf (builder CP fittings)",1,lot,4000,4000,est,
-Parents' bedroom (1F),King box-storage bed,"Engineered wood, head east",1,no,18000,18000,rate,https://flipkart.com/wakefit-leo-engineered-wood-king-box-bed/p/itm015c885647b40
-Parents' bedroom (1F),"Mattress king 6""",Wakefit orthopaedic memory foam,1,no,11000,11000,est,https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm
-Parents' bedroom (1F),Bedside tables,Pair,2,no,3000,6000,est,
-Parents' bedroom (1F),L-shaped dressing wardrobes,"4'10"" + 4'1"" x 7', HDHMR/BWR ply + laminate",62,sq ft,1100,68200,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
-Parents' bedroom (1F),Lofts,Over the wardrobes (parents need the storage),18,sq ft,800,14400,rate,https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost
-Parents' bedroom (1F),Curtains,"Sheer + blackout, ready-made",1,window,4500,4500,est,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
-Parents' toilet (1F),Fixed glass shower panel,"8 mm, ~15 sq ft",15,sq ft,650,9750,rate,https://www.studiomatrx.org/guides/shower-cost-india
-Parents' toilet (1F),Grab bars + mirror + accessories,Grab bar near WC and shower for parents,1,lot,6000,6000,est,
-Master bedroom (1F),Queen hydraulic storage bed,"Wakefit Orion engineered wood queen hydraulic, head south",1,no,22000,22000,rate,https://www.flipkart.com/wakefit-orion-engineered-wood-queen-hydraulic-bed/p/itm53135c2f0bc5f
-Master bedroom (1F),"Mattress queen 6""",Wakefit orthopaedic memory foam,1,no,9500,9500,est,https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm
-Master bedroom (1F),Bedside tables + 2 lamps,,1,lot,8000,8000,est,
-Master bedroom (1F),"Wardrobe 6'8"" (hinged)",HDHMR/BWR ply + laminate (sliding saves no money here),47,sq ft,1100,51700,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
-Master bedroom (1F),"Wardrobe 7'9"" x 7'","Hinged, HDHMR/BWR ply + laminate",54,sq ft,1100,59400,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
-Master bedroom (1F),Fold-down wall desk + folding chair,"Wall-mounted, folds flat when not in use",1,lot,9000,9000,est,
-Master bedroom (1F),Curtains,"Window + balcony door, ready-made",2,window,4500,9000,est,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
-Master toilet (1F),Fixed glass shower panel,"8 mm, ~18 sq ft",18,sq ft,650,11700,rate,https://www.studiomatrx.org/guides/shower-cost-india
-Master toilet (1F),Vanity,"Ready-made 2'6"" PVC/ply vanity with basin",1,no,12000,12000,est,
-Master toilet (1F),Mirror + accessories,,1,lot,5000,5000,est,
+Master Bedroom 2 (1F),King box-storage bed,"Engineered wood, head east",1,no,18000,18000,rate,https://flipkart.com/wakefit-leo-engineered-wood-king-box-bed/p/itm015c885647b40
+Master Bedroom 2 (1F),"Mattress king 6""",Wakefit orthopaedic memory foam,1,no,11000,11000,est,https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm
+Master Bedroom 2 (1F),Bedside tables,Pair,2,no,3000,6000,est,
+Master Bedroom 2 (1F),L-shaped dressing wardrobes,"4'10"" + 4'1"" x 7', HDHMR/BWR ply + laminate",62,sq ft,1100,68200,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
+Master Bedroom 2 (1F),Lofts,Over the wardrobes (extra storage),18,sq ft,800,14400,rate,https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost
+Master Bedroom 2 (1F),Curtains,"Sheer + blackout, ready-made",1,window,4500,4500,est,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
+Master Bedroom 2 toilet (1F),Fixed glass shower panel,"8 mm, ~15 sq ft",15,sq ft,650,9750,rate,https://www.studiomatrx.org/guides/shower-cost-india
+Master Bedroom 2 toilet (1F),Grab bars + mirror + accessories,Grab bar near WC and shower for parents,1,lot,6000,6000,est,
+Master Bedroom 1 (1F),Queen hydraulic storage bed,"Wakefit Orion engineered wood queen hydraulic, head south",1,no,22000,22000,rate,https://www.flipkart.com/wakefit-orion-engineered-wood-queen-hydraulic-bed/p/itm53135c2f0bc5f
+Master Bedroom 1 (1F),"Mattress queen 6""",Wakefit orthopaedic memory foam,1,no,9500,9500,est,https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm
+Master Bedroom 1 (1F),Bedside tables + 2 lamps,,1,lot,8000,8000,est,
+Master Bedroom 1 (1F),"Wardrobe 6'8"" (hinged)",HDHMR/BWR ply + laminate (sliding saves no money here),47,sq ft,1100,51700,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
+Master Bedroom 1 (1F),"Wardrobe 7'9"" x 7'","Hinged, HDHMR/BWR ply + laminate",54,sq ft,1100,59400,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
+Master Bedroom 1 (1F),Fold-down wall desk + folding chair,"Wall-mounted, folds flat when not in use",1,lot,9000,9000,est,
+Master Bedroom 1 (1F),Curtains,"Window + balcony door, ready-made",2,window,4500,9000,est,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
+Master Bedroom 1 toilet (1F),Fixed glass shower panel,"8 mm, ~18 sq ft",18,sq ft,650,11700,rate,https://www.studiomatrx.org/guides/shower-cost-india
+Master Bedroom 1 toilet (1F),Vanity,"Ready-made 2'6"" PVC/ply vanity with basin",1,no,12000,12000,est,
+Master Bedroom 1 toilet (1F),Mirror + accessories,,1,lot,5000,5000,est,
 Balcony (1F),Two chairs + small table,Outdoor cane-look,1,set,6000,6000,est,
 Balcony (1F),Planters,,1,lot,2000,2000,est,
-Office + gym (2F),Work desk 5 ft,"Engineered wood, 2 drawers",1,no,12000,12000,est,
+Office + gym (2F),Wall-mounted desk 4.5 ft,"Laminate top with one drawer, fixed to the north wall, no legs",1,no,8000,8000,est,https://www.pepperfry.com/category/wall-mounted-tables.html
 Office + gym (2F),Ergonomic chair,Green Soul / similar mid-back mesh,1,no,8000,8000,est,https://www.pricebefore.com/green-soul-jupiter-superb-2026-edition-b0dst8jhb6-m1030672
 Office + gym (2F),Sofa-cum-bed,"Fabric, opens to 4.5 x 6.5 ft",1,no,20000,20000,est,
-Office + gym (2F),Gym mirror,"4'7"" x 6', 5 mm, wall-fixed",28,sq ft,200,5600,est,
+Office + gym (2F),Gym mirror,"4'5"" x 6', 5 mm, wall-fixed",27,sq ft,200,5400,est,
 Office + gym (2F),Yoga mat,,1,no,1500,1500,est,
 Office + gym (2F),Curtains,"Sheer + blackout, ready-made",1,window,4500,4500,est,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
 Toilet (2F),Fixed glass shower panel,"8 mm, ~15 sq ft",15,sq ft,650,9750,rate,https://www.studiomatrx.org/guides/shower-cost-india
 Toilet (2F),Mirror + accessories,,1,lot,3500,3500,est,
 Walk-in store (2F),Shelving + hanging rod,Powder-coated steel racks + one hanging rail,1,lot,15000,15000,est,
-Terrace,Roof over half the terrace,"MS frame + bronze polycarbonate, ~160 sq ft (no seating)",160,sq ft,650,104000,rate,https://alukraft.pages.dev/products/pergolas/
+Terrace,Removable shade over half the terrace,"Free-standing frame, waterproof PVC canvas, ~160 sq ft; nothing drilled into the slab",160,sq ft,300,48000,rate,https://m.indiamart.com/impcat/waterproof-canopies.html
+Terrace,Weighted planter bases,Six heavy planters that hold the frame down,6,no,1500,9000,est,
+Terrace,Roll-down side blinds,"Outdoor PVC, 2 bays, ~95 sq ft",95,sq ft,75,7125,rate,https://m.indiamart.com/impcat/roll-up-blind.html
 Terrace,Clothes-drying stand,Steel,1,no,3000,3000,est,
 Terrace,Planters,Open half,1,lot,5000,5000,est,
 Terrace,Outdoor lights,2 wall lights under the cover,1,lot,2500,2500,est,
@@ -85,6 +88,6 @@ Terrace,Outdoor lights,2 wall lights under the cover,1,lot,2500,2500,est,
 "Pooja room (2F, north-east)",Prayer mat + diyas,,1,lot,3000,3000,est,
 Parking,Wall guards + wheel stop,"Rubber, for the Grand Vitara bay",1,lot,4000,4000,est,
 
-,Subtotal,,,,,1576211
-,Contingency 10%,,,,,157621
-,TOTAL,,,,,1733832
+,Subtotal,,,,,1548336
+,Contingency 10%,,,,,154834
+,TOTAL,,,,,1703170
