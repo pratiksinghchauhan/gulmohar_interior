@@ -253,6 +253,64 @@ other = URL_FULL if BUD else URL_BUD
 lab = ('Budget version (about Rs 17 lakh)', 'See the full version (about Rs 38 lakh)') if BUD else ('Full version (about Rs 38 lakh)', 'See the budget version (about Rs 17 lakh)')
 sw = f'<p class="ver"><b>{lab[0]}</b>' + (f'<a href="{other}">{lab[1]}</a>' if other else '') + '</p>'
 s = s.replace('<h1>Walk through your house</h1>', '<div><h1>Walk through your house</h1>' + sw + '</div>', 1)
+
+# 10. full-screen buttons for the 360 view and the 3D model
+FSCSS = """.fsw{position:relative}
+.fsbtn{position:absolute;top:10px;right:10px;z-index:20;display:inline-flex;align-items:center;gap:8px;font:15px Jost,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:0;background:rgba(25,20,15,.78);color:#fff;cursor:pointer}
+.fsbtn:hover{background:rgba(25,20,15,.92)}.fsbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fsbtn svg{width:18px;height:18px;flex:none}
+.fs{position:fixed!important;inset:0;z-index:100;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;border-radius:0!important;background:#1d1915}
+.fsw.fs .pano{height:100%!important;border-radius:0}
+.m3.fs{display:flex;flex-direction:column;gap:8px;padding:8px;background:var(--bg)}
+.m3.fs .m3stage{flex:1;height:auto;min-height:0}
+:fullscreen{width:100%;height:100%}
+"""
+s = s.replace('@media(max-width:820px)', FSCSS + '@media(max-width:820px)', 1)
+ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
+FSB = lambda t: f'<button type="button" class="fsbtn" data-fs="{t}" aria-pressed="false">{ICON}<span>Full screen</span></button>'
+old = s[s.index('<div id="pano"'):]; old = old[:old.index('</div>') + 6]
+s = s.replace(old, '<div class="fsw" id="panofs">' + old + FSB('panofs') + '</div>', 1)
+s = s.replace('<div class="m3">', '<div class="m3" id="m3fs">', 1)
+s = s.replace('<div class="m3stage" id="m3stage">', '<div class="m3stage" id="m3stage">' + FSB('m3fs'), 1)
+FSJS = """<script>
+(() => {
+  const btns = document.querySelectorAll('.fsbtn');
+  let cur = null;
+  const kick = () => { try { if (typeof viewer !== 'undefined' && viewer) viewer.resize(); } catch (e) {} window.dispatchEvent(new Event('resize')); };
+  function mark(el, on) {
+    el.classList.toggle('fs', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    const b = el.querySelector('.fsbtn');
+    b.setAttribute('aria-pressed', String(on));
+    b.querySelector('span').textContent = on ? 'Exit full screen' : 'Full screen';
+    cur = on ? el : null;
+    requestAnimationFrame(kick); setTimeout(kick, 250);
+  }
+  function exit() {
+    if (!cur) return;
+    const el = cur;
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document).catch?.(() => {});
+    mark(el, false);
+  }
+  async function enter(el) {
+    mark(el, true);
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      try { await req.call(el); } catch (e) { /* not allowed here: the page-filling view stays on */ }
+    }
+  }
+  for (const b of btns) b.addEventListener('click', () => { const el = document.getElementById(b.dataset.fs); if (cur === el) exit(); else { if (cur) exit(); enter(el); } });
+  const onchange = () => { if (cur && !(document.fullscreenElement || document.webkitFullscreenElement)) mark(cur, false); };
+  let wasNative = false;
+  for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => {
+    const n = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (n) wasNative = true; else if (wasNative) { wasNative = false; onchange(); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) exit(); });
+})();
+</script>
+"""
+i = s.rindex('</body>'); s = s[:i] + FSJS + s[i:]
 if BUD: s = budget(s)
 os.makedirs(OUT, exist_ok=True)
 open(OUT + 'index.html', 'w').write(s)

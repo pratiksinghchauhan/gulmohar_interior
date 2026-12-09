@@ -127,6 +127,15 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .zhint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#d8d0c4;font-size:13px;margin:0;pointer-events:none}
 .ver{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
 .ver b{background:var(--ink);color:var(--bg);border-radius:14px;padding:3px 12px;font-weight:500}
+.fsw{position:relative}
+.fsbtn{position:absolute;top:10px;right:10px;z-index:20;display:inline-flex;align-items:center;gap:8px;font:15px Jost,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:0;background:rgba(25,20,15,.78);color:#fff;cursor:pointer}
+.fsbtn:hover{background:rgba(25,20,15,.92)}.fsbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fsbtn svg{width:18px;height:18px;flex:none}
+.fs{position:fixed!important;inset:0;z-index:100;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;border-radius:0!important;background:#1d1915}
+.fsw.fs .pano{height:100%!important;border-radius:0}
+.m3.fs{display:flex;flex-direction:column;gap:8px;padding:8px;background:var(--bg)}
+.m3.fs .m3stage{flex:1;height:auto;min-height:0}
+:fullscreen{width:100%;height:100%}
 @media(max-width:820px){.ask{grid-template-columns:minmax(0,1fr)}.plates{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero img{height:56vh}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left;flex:none;max-width:45%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -145,7 +154,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </div>
   <div class="stage">
-    <div id="pano" class="pano" aria-label="360 degree view of the room. Drag to look around."></div>
+    <div class="fsw" id="panofs"><div id="pano" class="pano" aria-label="360 degree view of the room. Drag to look around."></div><button type="button" class="fsbtn" data-fs="panofs" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button></div>
     <aside class="side">
       <div class="here">
         <div class="where"><span id="roomname">Living room</span><span id="roomstep" class="sm"></span></div>
@@ -176,7 +185,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="wrap">
     <h2>Turn the house in your hands</h2>
     <p class="lede">An interactive 3D model of every floor with its furniture. Drag with one finger to turn it, pinch to zoom, drag with two fingers to slide it. On a computer, scroll to zoom and right-drag to slide. The colours are simplified to keep the file small; the photos and the walkthrough above show the real finishes.</p>
-    <div class="m3">
+    <div class="m3" id="m3fs">
       <div class="m3bar" role="group" aria-label="Choose a floor">
         <button type="button" class="tab" data-show="0" aria-pressed="true">Ground</button>
         <button type="button" class="tab" data-show="1" aria-pressed="false">First</button>
@@ -184,7 +193,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
         <button type="button" class="tab" data-show="3" aria-pressed="false">Whole house</button>
         <button type="button" class="btn" id="m3reset">Reset view</button>
       </div>
-      <div class="m3stage" id="m3stage">
+      <div class="m3stage" id="m3stage"><button type="button" class="fsbtn" data-fs="m3fs" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
         <div class="m3load" id="m3load">
           <button type="button" class="btn pri" id="m3go">Load the 3D model (13 MB)</button>
           <div class="m3prog" hidden><div id="m3bar"></div></div>
@@ -889,6 +898,43 @@ for (const b of document.querySelectorAll('.tab[data-fl]')) b.addEventListener('
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
   box.addEventListener('click', e => { if (e.target === box && s === 1) close(); });
 }
+</script>
+<script>
+(() => {
+  const btns = document.querySelectorAll('.fsbtn');
+  let cur = null;
+  const kick = () => { try { if (typeof viewer !== 'undefined' && viewer) viewer.resize(); } catch (e) {} window.dispatchEvent(new Event('resize')); };
+  function mark(el, on) {
+    el.classList.toggle('fs', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    const b = el.querySelector('.fsbtn');
+    b.setAttribute('aria-pressed', String(on));
+    b.querySelector('span').textContent = on ? 'Exit full screen' : 'Full screen';
+    cur = on ? el : null;
+    requestAnimationFrame(kick); setTimeout(kick, 250);
+  }
+  function exit() {
+    if (!cur) return;
+    const el = cur;
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document).catch?.(() => {});
+    mark(el, false);
+  }
+  async function enter(el) {
+    mark(el, true);
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      try { await req.call(el); } catch (e) { /* not allowed here: the page-filling view stays on */ }
+    }
+  }
+  for (const b of btns) b.addEventListener('click', () => { const el = document.getElementById(b.dataset.fs); if (cur === el) exit(); else { if (cur) exit(); enter(el); } });
+  const onchange = () => { if (cur && !(document.fullscreenElement || document.webkitFullscreenElement)) mark(cur, false); };
+  let wasNative = false;
+  for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => {
+    const n = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (n) wasNative = true; else if (wasNative) { wasNative = false; onchange(); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) exit(); });
+})();
 </script>
 </body>
 </html>
