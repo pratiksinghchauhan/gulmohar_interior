@@ -217,7 +217,7 @@ def build(day=True, evening=False):
     M = F.P()
     on = 1.0 if evening else 0.35
     floor_m = marble_floor_mat('floor_marble', tile=(4.0, 2.0))          # 600x1200 (2'x4') laid along the length
-    bath_floor = tiled_tex_mat('bath_floor', 'marble_01', tile=(2.0, 2.0), tex_scale=0.9, tint=(0.66, 0.58, 0.50), rough=0.6)
+    bath_floor = tiled_tex_mat('bath_floor', 'granite_tile', tile=(2.0, 2.0), tex_scale=1.1, tint=(1.75, 1.6, 1.38), rough=0.92, nor=1.4)   # 600x600 matt anti-skid (R11)
     bath_wall = marble_floor_mat('bath_wall', tile=(2.0, 4.0), base=(0.73, 0.63, 0.51), vein=(0.55, 0.46, 0.37), gloss=0.12)
     deck = tiled_tex_mat('deck_tile', 'teak_veneer', tile=(0.66, 4.0), tex_scale=0.8, tint=(0.95, 0.82, 0.68), rough=0.6, grout=(0.3, 0.27, 0.24), joint_mm=4)
     park = tiled_tex_mat('parking_tile', 'granite_tile', tile=(2.0, 2.0), tex_scale=1.2, tint=(1.4, 1.4, 1.38), rough=0.7)
@@ -418,7 +418,7 @@ def build(day=True, evening=False):
     F.shaker_door(p, -lw / 2 + 0.02, 0, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='right')
     F.shaker_door(p, 0, lw / 2 - 0.02, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='left')
     # GF toilet fixtures (common)
-    bathroom_fixtures(0, 8.25, 19.8, 24.2, 0, wc=(3.35, 4.95, '-v'), basin=(6.55, 8.05, '-v'), shower=(0, 2.35, 'u'), bath_wall=bath_wall)
+    bathroom_fixtures(0, 8.25, 19.8, 24.2, 0, wc=(3.35, 4.95, '-v'), basin=(6.55, 8.05, '-v'), shower=(0, 2.35, 'u'), bath_wall=bath_wall, heater=(None if BUDGET else (3.6, 19.9, '+v')))
 
     # ---------------- BACKYARD: covered wet kitchen + garden
     set_coll('backyard')
@@ -435,7 +435,6 @@ def build(day=True, evening=False):
     import_model('pachira_aquatica_01', W(10.8, -7.6, 0), 0, target_h=2.1)
     for k in range(5):
         box_uv('step_stone', 5.0, 7.0, -7.5 + k * 1.4, -6.5 + k * 1.4, 0, 0.03, paver)
-    if not BUDGET: place('swing_bench', 1.0, 3.6, -7.8, -3.0, 0, '+u', 'Garden bench', build=lambda p, w, d: F.sofa(p, w, d, h=0.75, fab=M['linen'], legs=M['teak'], n_seat=2, arm=0.08))
 
     # ================================================== FIRST FLOOR
     set_coll('1F')
@@ -497,16 +496,15 @@ def build(day=True, evening=False):
     place('ns', 8.05, 9.45, 8.8, 10.2, 1, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
     F.table_lamp(group('l', 0.85, 9.5, FLOOR_Z[1] + 0.52, '-v'), on=on); F.table_lamp(group('l', 8.75, 9.5, FLOOR_Z[1] + 0.52, '-v'), on=on)
     F.wall_mouldings(group('mould', 4.8, 10.3, FLOOR_Z[1], '-v'), 9.4 * FT, CEIL - 0.2)
-    place('dresser', 11.65, 12.95, 0.6, 5.6, 1, '-u', 'Low dresser with drawers (TV later)', build=lambda p, w, d: F.floating_console(p, w, d, h=0.45, z=0.25))
-    import_model('fancy_picture_frame_01', W(12.9, 3.1, FLOOR_Z[1] + 1.45), math.radians(180), target_w=0.9)
+    place('dresser', 11.65, 12.95, 0.6, 5.6, 1, '-u', 'Dressing table + mirror', build=lambda p, w, d: F.dressing_table(p, w, d, body=(M['cab_ivory'] if BUDGET else M['oak']), mirror_w=1.0))
     if not BUDGET: place('armchair', 8.6, 11.0, 0.5, 2.9, 1, '+v', 'Armchair (morning tea)', build=lambda p, w, d: F.armchair(p, w, d, fab=M['sage']))
     place('rug', 1.2, 8.4, 2.2, 8.6, 1, '-v', 'Rug', build=lambda p, w, d: F.rug(p, w, d))
     place('wardrobe', 17.55, 19.55, 6.0, 10.8, 1, '-u', 'Wardrobe (dressing)', build=lambda p, w, d: F.wardrobe(p, w, d))
-    place('wardrobe', 13.45, 17.55, 8.8, 10.8, 1, '-v', 'Wardrobe (dressing)', build=lambda p, w, d: F.wardrobe(p, w, d))
+    place('wardrobe', 13.45, 17.55, 8.8, 10.8, 1, '-v', 'Wardrobe, mirror door', build=lambda p, w, d: F.wardrobe(p, w, d, mirror_idx=(1,)))
     cp = group('curt', 6.0, 0.22, FLOOR_Z[1], '+v'); cp.rotation_euler.z = math.radians(90); F.curtain(cp, 6.0 * FT, 2.3)
     F.ac_unit(group('ac', 6.0, 0.0, FLOOR_Z[1] + 2.33, '+v'))
     F.ceiling_fan(group('fan', 6.0, 5.0, FLOOR_Z[1], '-u'), CEIL - 0.18)
-    bathroom_fixtures(13.25, 19.55, 0, 5.6, 1, wc=(17.75, 19.55, '-u_at_n'), basin=(13.4, 15.0, '+v'), shower=None, bath_wall=bath_wall)
+    bathroom_fixtures(13.25, 19.55, 0, 5.6, 1, wc=(17.75, 19.55, '-u_at_n'), basin=(13.4, 15.0, '+v'), shower=None, bath_wall=bath_wall, heater=(17.3, 5.5, '-v'))
 
     # ---------------- MASTER BEDROOM (model frame NE = real SE, 1F)
     room_skirt(9.15, 19.55, 20.4, 39.7, 1)
@@ -530,12 +528,13 @@ def build(day=True, evening=False):
         F.B(fd, 'fd_arm', x - 0.008, x + 0.008, -0.45, -0.13, 0.70, 0.725, M['brass_brushed'])
     place('dchair', 15.55, 17.15, 36.9, 38.5, 1, '+v', 'Folding chair', build=lambda p, w, d: F.dining_chair(p, fab=M['camel']))
     import_model('classic_laptop', W(16.35, 39.25, FLOOR_Z[1] + 0.75), math.radians(-90), target_w=0.33)
+    place('dress', 9.15, 10.45, 35.3, 38.9, 1, '+u', 'Dressing table', build=lambda p, w, d: F.dressing_table(p, w, d, body=(M['cab_ivory'] if BUDGET else M['oak'])))
     if not BUDGET: place('armchair', 13.9, 16.5, 33.4, 36.0, 1, '-u', 'Reading chair', build=lambda p, w, d: F.armchair(p, w, d, fab=M['sage']))
     cp = group('curt', 12.25, 39.45, FLOOR_Z[1], '-v'); F.curtain(cp, 6.4 * FT, 2.3)
     F.ac_unit(group('ac', 16.3, 39.7, FLOOR_Z[1] + 2.33, '-v'))
     F.ceiling_fan(group('fan', 14.4, 28.8, FLOOR_Z[1], '-u'), CEIL - 0.18)
     # master bath
-    bathroom_fixtures(0, 8.75, 26.6, 32.4, 1, wc=(3.75, 5.15, '+v'), basin=(5.9, 8.6, '+v'), shower=(0, 3.35, 'u'), bath_wall=bath_wall, vanity=True)
+    bathroom_fixtures(0, 8.75, 26.6, 32.4, 1, wc=(3.75, 5.15, '+v'), basin=(5.9, 8.6, '+v'), shower=(0, 3.35, 'u'), bath_wall=bath_wall, vanity=True, heater=(None if BUDGET else (8.65, 28.9, '-u')))
     # balcony furniture
     place('bal_chair', 1.6, 3.3, 34.4, 36.0, 1, '+u', 'Chair', build=lambda p, w, d: F.dining_chair(p, fab=M['linen'], wood=M['teak']))
     place('bal_chair', 5.1, 6.8, 34.4, 36.0, 1, '-u', 'Chair', build=lambda p, w, d: F.dining_chair(p, fab=M['linen'], wood=M['teak']))
@@ -549,10 +548,7 @@ def build(day=True, evening=False):
     z2 = FLOOR_Z[2]
     wall('sf_S', -0.85, 0, -0.75, 26.5, 2)
     wall('sf_S_par', -0.85, 0, 32.85, 38.0, 2, h=1.05)
-    wall('pj_side', -0.85, 0, 26.5, 32.85, 2)
-    wall('pj_n', 5.6, 5.95, 26.5, 32.85, 2, ops=[(27.9, 30.4, 0, 7.0)])
-    wall('pj_e', 0, 5.6, 32.5, 32.85, 2)
-    door('d_pooja', 5.6, 5.95, 27.9, 30.4, 2, 'v', open_deg=75)
+    wall('pj_side', -0.85, 0, 26.5, 32.85, 2, h=1.05)     # parapet only: no construction on the terrace
     wall('sf_N', 19.55, 20.4, -0.75, 20.4, 2)
     wall('sf_N_par', 19.55, 20.4, 20.4, 40.45, 2, h=1.05)
     wall('sf_rear', 0, 19.55, -0.75, 0, 2, ops=[(3.05, 8.45, 2.5, 7.0), (14.55, 18.55, 5.0, 7.0)])
@@ -574,15 +570,13 @@ def build(day=True, evening=False):
     for r in [(0, 12.35, 0, 10.4), (12.35, 19.55, 5.4, 10.4), (0, 8.95, 19.4, 26.1), (3.35, 8.95, 14.2, 19.4), (9.15, 14.25, 10.8, 14.8)]:
         floor_finish(*r, 2, floor_m)
     floor_finish(12.75, 19.55, 0, 5.0, 2, bath_floor)
-    for r in rects_minus((0, 19.55, 14.8, 40.45), [(0, 9.15, 14.8, 26.5), (14.25, 19.55, 14.8, 20.4), (0, 8.35, 38.0, 40.45), (0, 5.95, 26.5, 32.85)]):
+    for r in rects_minus((0, 19.55, 14.8, 40.45), [(0, 9.15, 14.8, 26.5), (14.25, 19.55, 14.8, 20.4), (0, 8.35, 38.0, 40.45)]):
         floor_finish(*r, 2, deck)
     floor_finish(0, 9.15, 10.8, 14.8, 2, deck)
-    floor_finish(0, 5.6, 26.5, 32.5, 2, floor_m)
     # roof slab over enclosed 2F parts + skylight over void
     for r in [(-0.85, 20.4, -0.75, 10.8), (-0.85, 9.15, 10.8, 26.5), (9.15, 14.25, 10.8, 14.8)]:
         box_uv('roof', *r, z2 + CEIL, z2 + CEIL + 0.2, M['ceiling'])
     box_uv('roof_cut', 14.25, 20.4, 10.8, 11.2, z2 + CEIL, z2 + CEIL + 0.2, M['ceiling'])
-    box_uv('roof_pooja', -0.85, 5.95, 26.5, 32.85, z2 + CEIL, z2 + CEIL + 0.2, M['ceiling'])
     box_uv('skylight', 14.65, 19.55, 11.2, 20.0, z2 + CEIL + 0.15, z2 + CEIL + 0.17, glass_mat('skylight_frp', color=(0.98, 0.98, 0.96), rough=0.35))
     light_area('sky_portal', (15.6 * FT, 17.1 * FT, z2 + CEIL + 0.1), size=(8.8 * FT, 4.9 * FT), portal=True)
     # ---------------- OFFICE + guest/gathering
@@ -612,25 +606,61 @@ def build(day=True, evening=False):
     F.ceiling_fan(group('fan', 6.6, 5.0, z2, '-u'), CEIL - 0.18)
     place('wardrobe', 17.55, 19.55, 5.4, 10.4, 2, '-u', 'Walk-in: hanging + shelves', build=lambda p, w, d: F.wardrobe(p, w, d))
     place('wardrobe', 12.75, 17.55, 8.4, 10.4, 2, '-v', 'Walk-in: seasonal storage', build=lambda p, w, d: F.wardrobe(p, w, d))
-    bathroom_fixtures(12.75, 19.55, 0, 5.0, 2, wc=(17.75, 19.55, '-u_at_n'), basin=(13.0, 14.6, '+v'), shower=None, bath_wall=bath_wall)
+    bathroom_fixtures(12.75, 19.55, 0, 5.0, 2, wc=(17.75, 19.55, '-u_at_n'), basin=(13.0, 14.6, '+v'), shower=None, bath_wall=bath_wall, heater=(None if BUDGET else (17.0, 4.9, '-v')))
     # ---------------- TERRACE
     set_coll('terrace')
-    # POOJA ROOM (2F, north-east): unit on the east wall, you face east while praying
-    pr = place('pooja', 0.45, 5.15, 31.2, 32.5, 2, '-v', 'Pooja unit (pooja room, NE)', build=lambda p, w, d: F.pooja_unit(p, w, d, on=max(on, 0.5)))
-    import_model('brass_diya_lantern', W(1.4, 31.6, z2 + 0.95), 0, target_h=0.22)
-    import_model('brass_diya_lantern', W(4.2, 31.6, z2 + 0.95), 0, target_h=0.22)
-    import_model('brass_pot_01', W(2.8, 31.7, z2 + 0.95), 0, target_h=0.16)
-    place('rug', 1.0, 4.6, 27.2, 30.6, 2, '-v', 'Prayer mat', build=lambda p, w, d: F.rug(p, w, d, border=M['camel']))
-    # warm sandalwood walls + teak cladding behind the unit (room was reading too white)
-    sandal = mat('pooja_paint', (0.74, 0.56, 0.38), 0.85)
-    box_uv('pj_paint', 0.0, 0.02, 26.5, 32.5, z2, z2 + CEIL, sandal)
-    box_uv('pj_paint', 0.02, 5.58, 26.5, 26.52, z2, z2 + CEIL, sandal)
-    box_uv('pj_paint', 5.58, 5.6, 26.5, 27.9, z2, z2 + CEIL, sandal)
-    box_uv('pj_paint', 5.58, 5.6, 30.4, 32.5, z2, z2 + CEIL, sandal)
-    box_uv('pj_paint', 5.58, 5.6, 27.9, 30.4, z2 + 2.1, z2 + CEIL, sandal)
-    box_uv('pj_clad', 0.02, 5.58, 32.46, 32.5, z2, z2 + CEIL, M['teak'])
-    F.downlight(W(2.8, 29.5, z2 + CEIL), energy=40)
-    light_area('pj_fill', W(2.8, 29.0, z2 + CEIL - 0.01), size=(0.5, 0.5), energy=45 + 90 * on, color=(1.0, 0.85, 0.65))
+    # POOJA CABIN (2F, north-east): nothing may be built on the terrace, so the pooja room is a REMOVABLE
+    # prefab cabin: light steel frame + insulated panels clad in WPC (teak outside, light oak inside), sitting on a
+    # raised modular deck on adjustable pedestals (no drilling into the slab, water runs underneath), own roof panel.
+    # Unbolts and lifts out in a day. Mandir on the east wall, so you face east while praying.
+    DK = 0.12; HZ = 2.45
+    cu0, cu1, cv0, cv1 = 0.15, 5.6, 26.65, 32.5; T = 0.22
+    zb, zt = z2 + DK, z2 + DK + HZ
+    wpc_o = M['teak']
+    wpc_i = M['oak']
+    box_uv('pj_deck', cu0 - 0.15, cu1 + 0.35, cv0 - 0.1, cv1 + 0.1, z2, zb, M['teak'])
+    for k in range(int((cv1 - cv0 + 0.2) / 0.5)):
+        vv = cv0 - 0.1 + k * 0.5 + 0.48
+        box_uv('pj_deckgap', cu1, cu1 + 0.35, vv, vv + 0.02, zb - 0.002, zb + 0.001, M['black'])
+    cab_walls = [('pj_s', cu0, cu0 + T, cv0, cv1, None), ('pj_w', cu0, cu1, cv0, cv0 + T, None),
+                 ('pj_e', cu0, cu1, cv1 - T, cv1, None),
+                 ('pj_n', cu1 - T, cu1, cv0, 27.9, None), ('pj_n', cu1 - T, cu1, 30.4, cv1, None),
+                 ('pj_lin', cu1 - T, cu1, 27.9, 30.4, 'lintel')]
+    for (nm, a, b, c, d, kind) in cab_walls:
+        box_uv(nm, a, b, c, d, (zb + 2.13) if kind else zb, zt, wpc_o)
+        PLAN['walls'].append(dict(name=nm, u0=a, u1=b, v0=c, v1=d, fl=2, ops=[], h=None, prefab=True)) if not kind else None
+    li = 0.03   # light-oak inner lining
+    box_uv('pj_lin_s', cu0 + T, cu0 + T + li, cv0 + T, cv1 - T, zb, zt, wpc_i)
+    box_uv('pj_lin_w', cu0 + T, cu1 - T, cv0 + T, cv0 + T + li, zb, zt, wpc_i)
+    box_uv('pj_lin_n', cu1 - T - li, cu1 - T, cv0 + T, 27.9, zb, zt, wpc_i)
+    box_uv('pj_lin_n', cu1 - T - li, cu1 - T, 30.4, cv1 - T, zb, zt, wpc_i)
+    box_uv('pj_lin_n', cu1 - T - li, cu1 - T, 27.9, 30.4, zb + 2.13, zt, wpc_i)
+    box_uv('pj_clad', cu0 + T, cu1 - T, cv1 - T - li, cv1 - T, zb, zt, M['walnut'])
+    box_uv('pj_ceil', cu0 + T, cu1 - T, cv0 + T, cv1 - T, zt - 0.03, zt, wpc_i)
+    # vertical flutes on the outside faces you see from the terrace (north + east)
+    for k in range(int((cv1 - cv0) / 0.45)):
+        vv = cv0 + 0.1 + k * 0.45
+        if 27.75 < vv < 30.45: continue
+        box_uv('pj_flute', cu1, cu1 + 0.05, vv, vv + 0.16, zb, zt, wpc_o)
+    for k in range(int((cu1 - cu0) / 0.45)):
+        uu = cu0 + 0.1 + k * 0.45
+        box_uv('pj_flute', uu, uu + 0.16, cv1, cv1 + 0.05, zb, zt, wpc_o)
+    # roof: insulated sandwich panel with overhang + teak fascia, slight fall to the north
+    rf = box_uv('pj_roof', cu0 - 0.1, cu1 + 0.6, cv0 - 0.05, cv1 + 0.45, zt, zt + 0.09, mat('roof_panel', (0.86, 0.85, 0.82), 0.6))
+    box_uv('pj_fascia', cu1 + 0.55, cu1 + 0.65, cv0 - 0.05, cv1 + 0.45, zt - 0.06, zt + 0.1, M['teak'])
+    # high louvred vent on the south (parapet) side for diya / agarbatti smoke
+    for k in range(4):
+        box_uv('pj_louvre', cu0 + T + li, cu0 + T + li + 0.06, 28.6, 30.8, zt - 0.42 + k * 0.08, zt - 0.40 + k * 0.08, M['steel'])
+    # glazed door: teak frame, reeded-glass panel, brass bells
+    dpiv = door('d_pooja', cu1 - T, cu1, 27.9, 30.4, 2, 'v', open_deg=75, m=wpc_o)
+    dpiv.location.z += DK
+    pr = place('pooja', 0.55, 5.05, 30.95, 32.25, 2, '-v', 'Pooja unit (east wall)', z=DK, build=lambda p, w, d: F.pooja_unit(p, w, d, on=max(on, 0.5)))
+    import_model('brass_diya_lantern', W(1.4, 31.4, zb + 0.95), 0, target_h=0.22)
+    import_model('brass_diya_lantern', W(4.2, 31.4, zb + 0.95), 0, target_h=0.22)
+    import_model('brass_pot_01', W(2.8, 31.5, zb + 0.95), 0, target_h=0.16)
+    place('rug', 1.0, 4.6, 27.3, 30.6, 2, '-v', 'Prayer mat', z=DK, build=lambda p, w, d: F.rug(p, w, d, border=M['camel']))
+    F.downlight(W(2.8, 29.5, zt - 0.03), energy=40)
+    light_area('pj_fill', W(2.8, 29.0, zt - 0.04), size=(0.5, 0.5), energy=45 + 90 * on, color=(1.0, 0.85, 0.65))
     # covered half of the terrace: REMOVABLE shade, no permanent structure (society rule).
     # Free-standing aluminium frame on weighted planter bases (no drilling into slab or parapet),
     # waterproof PVC-coated canvas roof, roll-down outdoor blinds on the open sides to close it in.
@@ -639,7 +669,7 @@ def build(day=True, evening=False):
     blind_m = mat('roll_blind', (0.72, 0.60, 0.44), 0.8)
     pl_m = mat('planter_stone', (0.72, 0.68, 0.62), 0.8)
     zc = z2 + 2.6
-    for r in [(9.15, 14.25, 14.8, 31.5), (14.25, 19.55, 20.4, 31.5), (5.95, 9.15, 26.5, 31.5)]:
+    for r in [(9.15, 14.25, 14.8, 31.5), (14.25, 19.55, 20.4, 31.5), (5.85, 9.15, 26.5, 31.5)]:
         box_uv('shade', *r, zc, zc + 0.008, canvas)
     posts = [(6.3, 31.2), (12.6, 31.2), (19.2, 31.2), (19.2, 20.8), (14.0, 15.1), (9.5, 15.1)]
     for (u, v) in posts:
@@ -682,7 +712,7 @@ def build(day=True, evening=False):
     json.dump(FOOT, open('/tmp/claude-0/s/502535891025/scratchpad/viz/footprints'+SUF+'.json', 'w'))
     json.dump(PLAN, open('/tmp/claude-0/s/502535891025/scratchpad/viz/plan'+SUF+'.json', 'w'))
 
-def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=False):
+def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=False, heater=None):
     """Walls tiled to 7ft, wall-hung WC, basin/vanity with mirror, glass shower partition."""
     M = F.P(); z = FLOOR_Z[fl]; tile_h = 7.0 * FT
     # tile cladding on 4 walls (thin boxes inside)
@@ -704,6 +734,10 @@ def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=F
     F.B(p, 'wc_tank', -0.25, 0.25, -0.05, 0.03, 0.0, 1.1, bath_wall)
     o = F.C(p, 'wc_bowl', 0.19, 0.36, 0, -0.30, 0.22, M['porcelain'], r2=0.17, verts=40); o.scale = (0.95, 1.4, 1)
     F.B(p, 'wc_flush', -0.12, 0.12, -0.06, -0.05, 0.95, 1.05, M['brass'])
+    F.geyser(p, length=(0.42 if BUDGET else 0.52), r=(0.15 if BUDGET else 0.17))   # storage geyser above the WC
+    if heater:
+        hu, hv, hf = heater
+        F.bath_heater(group('heater', hu, hv, z + 1.55, hf))
     # basin / vanity
     ba, bb, bf = basin
     if bf == '+v':

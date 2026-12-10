@@ -31,7 +31,7 @@ ROOMS = {
         (9.15, 14.55, 11.2, 20.0, 'LANDING'), (9.15, 19.55, 20.4, 39.7, 'MASTER BEDROOM 1'), (0, 8.75, 26.6, 32.4, 'MASTER 1 TOILET'),
         (0, 8.75, 32.9, 39.7, 'BALCONY'), (0, 8.75, 19.4, 26.1, 'PASSAGE'), (14.55, 19.55, 11.2, 20.0, 'VOID\n(open to dining)')],
     2: [(0, 12.35, 0, 10.4, 'OFFICE + GYM'), (12.75, 19.55, 0, 5.0, 'TOILET'), (12.75, 19.55, 5.4, 10.4, 'WALK-IN STORE'),
-        (14.65, 19.55, 10.8, 20.0, 'VOID + SKYLIGHT'), (0, 19.55, 26.5, 40.0, 'TERRACE'), (0, 5.6, 26.5, 32.5, 'POOJA ROOM'), (9.15, 14.25, 10.8, 26.0, 'LOBBY'), (14.25, 19.55, 20.4, 26.5, ''), (0, 8.95, 10.8, 26.1, 'STAIR')],
+        (14.65, 19.55, 10.8, 20.0, 'VOID + SKYLIGHT'), (0, 19.55, 26.5, 40.0, 'TERRACE'), (0.15, 5.6, 26.65, 32.5, 'POOJA CABIN'), (9.15, 14.25, 10.8, 26.0, 'LOBBY'), (14.25, 19.55, 20.4, 26.5, ''), (0, 8.95, 10.8, 26.1, 'STAIR')],
 }
 # door swing side: +1 = opens toward +v (or +u for along v), -1 toward -v
 DOOR_SIDE = {'d_gbed': -1, 'd_gtoil': 1, 'd_kback': -1, 'd_main': -1, 'd_par': -1, 'd_mas': 1, 'd_mtoil': -1, 'd_off': -1}
@@ -126,8 +126,9 @@ def draw(fl, out):
         segs.append((cur, a1))
         for (a, b) in segs:
             if b - a <= 1e-3: continue
-            if along_u: R(ax, a, b, v0, v1, fc='#b8afa5' if low else WALL, ec='none', zorder=4)
-            else: R(ax, u0, u1, a, b, fc='#b8afa5' if low else WALL, ec='none', zorder=4)
+            wc = '#9a7150' if w.get('prefab') else ('#b8afa5' if low else WALL)
+            if along_u: R(ax, a, b, v0, v1, fc=wc, ec='none', zorder=4)
+            else: R(ax, u0, u1, a, b, fc=wc, ec='none', zorder=4)
         # high windows / openings with sill >= 3ft: thin lines
         for o in w['ops']:
             if o[2] >= 3.0:
@@ -211,7 +212,7 @@ def draw(fl, out):
         R(ax, 12.7, 19.55, 10.05, 10.35, fc='#cfe0ea', ec='#6c8fb3', lw=0.6, zorder=6)
         ax.text(10.75, 13.6, 'fluted-glass slider', fontsize=5, color='#4f6f8f', ha='center', va='center', rotation=90, zorder=9)
     if fl == 2:
-        for r in [(9.15, 14.25, 14.8, 31.5), (14.25, 19.55, 20.4, 31.5), (5.95, 9.15, 26.5, 31.5)]:
+        for r in [(9.15, 14.25, 14.8, 31.5), (14.25, 19.55, 20.4, 31.5), (5.85, 9.15, 26.5, 31.5)]:
             R(ax, *r, fc='none', ec=ACC, lw=0.8, ls='--', zorder=2)
         ax.text(23.0, 17.2, 'covered half: removable canvas shade\n+ roll-down blinds (no fixed roof)', fontsize=6, color=ACC, ha='center', zorder=9)
         ax.text(34.5, 8.0, 'open half: plants only\n(no seating, rain)', fontsize=6, color=ACC, ha='center', zorder=9)

@@ -397,8 +397,14 @@ def ceiling_fan(p, z_ceiling, drop=0.35, blade=0.62, finish=None, blades_m=None)
     C(p, 'fan_motor', 0.11, 0.10, 0, 0, zc - 0.10, finish, verts=40)
     for k in range(3):
         a = k * 2 * math.pi / 3
-        o = B(p, 'fan_blade', 0.08, 0.08 + blade, -0.065, 0.065, zc - 0.07, zc - 0.06, blades_m, 0.01, 2)
-        o.rotation_euler = (0, math.radians(4), a)
+        # box centred on its own origin, then placed radially so every blade hangs off the motor hub
+        o = B(p, 'fan_blade', -blade / 2, blade / 2, -0.065, 0.065, -0.005, 0.005, blades_m, 0.01, 2)
+        r = 0.08 + blade / 2
+        o.location = (r * math.cos(a), r * math.sin(a), zc - 0.065)
+        o.rotation_euler = (math.radians(4), 0, a)
+        # blade root bracket into the motor
+        k_ = B(p, 'fan_arm', -0.06, 0.06, -0.02, 0.02, -0.006, 0.006, finish)
+        k_.location = (0.09 * math.cos(a), 0.09 * math.sin(a), zc - 0.065); k_.rotation_euler = (0, 0, a)
     return p
 
 def curtain(p, w, h, sheer=True, folds=None, open_frac=0.0, z0=0.03, rod=True):
@@ -532,4 +538,51 @@ def plant(p, aid='potted_plant_02', h=1.0):
 
 def books(p, w=0.4):
     import_model('book_encyclopedia_set_01', (0, 0, 0), 0, parent=p, target_w=w)
+    return p
+
+# ---------------------------------------------------------------- round 4: dressing + bathroom heating
+def dressing_table(p, w, d, body=None, top=None, mirror_w=None, mirror_h=1.05, stool=True, lit=True):
+    """Wall-hung dressing table: floating drawer band (top at 0.76 m), backlit mirror above, stool tucked under.
+    Back against the wall at +Y, front -Y."""
+    M = P(); body = body or M['oak']; top = top or M['quartz']
+    y0, y1 = -d / 2, d / 2
+    B(p, 'dt_body', -w / 2, w / 2, y0 + 0.01, y1, 0.58, 0.74, body, 0.004, 2)
+    B(p, 'dt_top', -w / 2 - 0.005, w / 2 + 0.005, y0, y1, 0.74, 0.765, top, 0.003, 2)
+    n = max(2, round(w / 0.45)); dw = w / n
+    for i in range(n):
+        a = -w / 2 + i * dw
+        B(p, 'dt_drawer', a + 0.004, a + dw - 0.004, y0, y0 + 0.012, 0.595, 0.725, body, 0.003, 2)
+        B(p, 'dt_pull', a + dw / 2 - 0.06, a + dw / 2 + 0.06, y0 - 0.012, y0, 0.70, 0.71, M['brass'])
+    mw_ = mirror_w or min(w * 0.75, 0.95)
+    mir = mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0)
+    z0 = 0.92
+    if lit:
+        B(p, 'dt_glow', -mw_ / 2 - 0.02, mw_ / 2 + 0.02, y1 - 0.02, y1 - 0.01, z0 - 0.02, z0 + mirror_h + 0.02, emit_mat('led_warm', (1.0, 0.78, 0.5), 25))
+    B(p, 'dt_mirror_back', -mw_ / 2, mw_ / 2, y1 - 0.045, y1 - 0.02, z0, z0 + mirror_h, body, 0.006, 2)
+    B(p, 'dt_mirror', -mw_ / 2 + 0.01, mw_ / 2 - 0.01, y1 - 0.05, y1 - 0.044, z0 + 0.01, z0 + mirror_h - 0.01, mir)
+    if stool:
+        sp = bpy.data.objects.new('dt_stool', None); link(sp); sp.parent = p
+        sp.location = (0, y0 + 0.12, 0)
+        pouf(sp, r=0.2, h=0.44, fab=M['camel'])
+    return p
+
+def geyser(p, length=0.52, r=0.17, z=2.28, y=-0.17, horizontal=True):
+    """Storage water heater (white, horizontal) on the wall above the WC."""
+    M = P(); wht = M['white']
+    o = C(p, 'geyser', r, length, 0, 0, 0, wht, verts=40, rot=(0, math.radians(90), 0)); o.location = (0, y, z)
+    for s in (-1, 1):
+        e = C(p, 'geyser_cap', r * 0.98, 0.02, 0, 0, 0, mat('geyser_cap', (0.55, 0.55, 0.56), 0.4), verts=40, rot=(0, math.radians(90), 0))
+        e.location = (s * (length / 2 + 0.01), y, z)
+    B(p, 'geyser_bracket', -0.18, 0.18, y + r * 0.6, 0.0, z - 0.06, z + 0.06, M['brass_brushed'])
+    B(p, 'geyser_led', -0.03, 0.03, y - r - 0.004, y - r + 0.004, z - 0.02, z + 0.02, emit_mat('geyser_led', (0.3, 0.6, 1.0), 6))
+    return p
+
+def bath_heater(p, w=0.30, h=0.44, d=0.10):
+    """Wall-mounted splash-proof (IPX4) ceramic fan heater, upright; front -Y."""
+    M = P(); grey = mat('heater_grey', (0.30, 0.30, 0.31), 0.5)
+    B(p, 'heater', -w / 2, w / 2, -d, 0, 0, h, M['white'], 0.025, 3)
+    for k in range(6):
+        zz = 0.08 + k * 0.035
+        B(p, 'heater_slot', -w / 2 + 0.05, w / 2 - 0.05, -d - 0.004, -d + 0.002, zz, zz + 0.014, grey)
+    B(p, 'heater_dial', -0.03, 0.03, -d - 0.006, -d, h - 0.09, h - 0.05, grey, 0.01, 2)
     return p

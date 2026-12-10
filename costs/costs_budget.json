@@ -13,6 +13,17 @@
   },
   {
    "room": "Whole house",
+   "item": "Anti-skid toilet floor tiles",
+   "spec": "600x600 matt anti-skid (R11) greige in all 4 toilets; the builder spec says anti-skid, insist on R11 matt, not glossy. Small upgrade over the builder rate, incl. 8% wastage",
+   "qty": 170,
+   "unit": "sq ft",
+   "rate": 20,
+   "amount": 3400,
+   "basis": "est",
+   "src": "https://m.indiamart.com/impcat/glazed-vitrified-tiles.html"
+  },
+  {
+   "room": "Whole house",
    "item": "Sage accent tile (toilets)",
    "spec": "Glazed subway tile on the basin wall of each toilet, extra over the builder tile",
    "qty": 180,
@@ -410,7 +421,7 @@
   {
    "room": "Backyard wet kitchen",
    "item": "Plants",
-   "spec": "Pots + a few shrubs (bench later)",
+   "spec": "Pots + a few shrubs (no seating)",
    "qty": 1,
    "unit": "lot",
    "rate": 5000,
@@ -518,6 +529,17 @@
    "src": null
   },
   {
+   "room": "Guest toilet (GF)",
+   "item": "Storage geyser 15 L",
+   "spec": "Crompton 5-star 15 L (Amica / Versa class), above the WC; own 16 A point, not on the inverter",
+   "qty": 1,
+   "unit": "no",
+   "rate": 6700,
+   "amount": 6700,
+   "basis": "seen",
+   "src": "https://www.smartprix.com/geysers/crompton-brand/price-5000_to_7000"
+  },
+  {
    "room": "Master Bedroom 2 (1F)",
    "item": "King box-storage bed",
    "spec": "Engineered wood, head east",
@@ -574,6 +596,28 @@
   },
   {
    "room": "Master Bedroom 2 (1F)",
+   "item": "Dressing table 5 ft + mirror + stool",
+   "spec": "Wall-hung, laminate, drawers, plain mirror with LED strip, stool",
+   "qty": 1,
+   "unit": "no",
+   "rate": 15000,
+   "amount": 15000,
+   "basis": "est",
+   "src": null
+  },
+  {
+   "room": "Master Bedroom 2 (1F)",
+   "item": "Full-length mirror shutter",
+   "spec": "One wardrobe shutter in the dressing area faced with mirror",
+   "qty": 1,
+   "unit": "no",
+   "rate": 3500,
+   "amount": 3500,
+   "basis": "est",
+   "src": null
+  },
+  {
+   "room": "Master Bedroom 2 (1F)",
    "item": "Curtains",
    "spec": "Sheer + blackout, ready-made",
    "qty": 1,
@@ -604,6 +648,28 @@
    "amount": 6000,
    "basis": "est",
    "src": null
+  },
+  {
+   "room": "Master Bedroom 2 toilet (1F)",
+   "item": "Storage geyser 15 L",
+   "spec": "Crompton 5-star 15 L (Amica / Versa class), above the WC; own 16 A point, not on the inverter",
+   "qty": 1,
+   "unit": "no",
+   "rate": 6700,
+   "amount": 6700,
+   "basis": "seen",
+   "src": "https://www.smartprix.com/geysers/crompton-brand/price-5000_to_7000"
+  },
+  {
+   "room": "Master Bedroom 2 toilet (1F)",
+   "item": "Wall heater",
+   "spec": "Splash-proof (IPX4) wall-mounted fan heater, for winter mornings (other toilets can add one later)",
+   "qty": 1,
+   "unit": "no",
+   "rate": 3000,
+   "amount": 3000,
+   "basis": "est",
+   "src": "https://www.bajajfinserv.in/wall-mounted-room-heaters"
   },
   {
    "room": "Master Bedroom 1 (1F)",
@@ -641,13 +707,24 @@
   {
    "room": "Master Bedroom 1 (1F)",
    "item": "Wardrobe 6'8\" (hinged)",
-   "spec": "HDHMR/BWR ply + laminate (sliding saves no money here)",
+   "spec": "HDHMR/BWR ply + laminate (sliding saves no money here), one full-length mirror shutter",
    "qty": 47,
    "unit": "sq ft",
    "rate": 1100,
    "amount": 51700,
    "basis": "rate",
    "src": "https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/"
+  },
+  {
+   "room": "Master Bedroom 1 (1F)",
+   "item": "Dressing table 3.6 ft + mirror + stool",
+   "spec": "Wall-hung, laminate, drawers, plain mirror with LED strip, stool; between the balcony door and the window",
+   "qty": 1,
+   "unit": "no",
+   "rate": 12000,
+   "amount": 12000,
+   "basis": "est",
+   "src": null
   },
   {
    "room": "Master Bedroom 1 (1F)",
@@ -714,6 +791,17 @@
    "amount": 5000,
    "basis": "est",
    "src": null
+  },
+  {
+   "room": "Master Bedroom 1 toilet (1F)",
+   "item": "Storage geyser 15 L",
+   "spec": "Crompton 5-star 15 L (Amica / Versa class), above the WC; own 16 A point, not on the inverter",
+   "qty": 1,
+   "unit": "no",
+   "rate": 6700,
+   "amount": 6700,
+   "basis": "seen",
+   "src": "https://www.smartprix.com/geysers/crompton-brand/price-5000_to_7000"
   },
   {
    "room": "Balcony (1F)",
@@ -826,6 +914,17 @@
    "src": null
   },
   {
+   "room": "Toilet (2F)",
+   "item": "Storage geyser 15 L",
+   "spec": "Crompton 5-star 15 L (Amica / Versa class), above the WC; own 16 A point, not on the inverter",
+   "qty": 1,
+   "unit": "no",
+   "rate": 6700,
+   "amount": 6700,
+   "basis": "seen",
+   "src": "https://www.smartprix.com/geysers/crompton-brand/price-5000_to_7000"
+  },
+  {
    "room": "Walk-in store (2F)",
    "item": "Shelving + hanging rod",
    "spec": "Powder-coated steel racks + one hanging rail",
@@ -903,29 +1002,40 @@
    "src": null
   },
   {
-   "room": "Pooja room (2F, north-east)",
-   "item": "Pooja room walls + roof",
-   "spec": "Brick walls on 2 sides + roof slab, ~6'4\" x 5'7\" (builder)",
+   "room": "Pooja cabin (terrace, north-east)",
+   "item": "Prefab pooja cabin (removable)",
+   "spec": "Steel frame + PUF panels with wood-look laminate/WPC sheet finish, roof panel with overhang, louvred vent; ~6'1\" x 5'5\". Bolted, nothing fixed to the building",
    "qty": 1,
    "unit": "lot",
-   "rate": 55000,
-   "amount": 55000,
+   "rate": 48000,
+   "amount": 48000,
    "basis": "est",
-   "src": null
+   "src": "https://m.indiamart.com/impcat/portable-log-cabins.html"
   },
   {
-   "room": "Pooja room (2F, north-east)",
-   "item": "Pooja room door",
-   "spec": "Flush door with laminate + brass bells",
+   "room": "Pooja cabin (terrace, north-east)",
+   "item": "Raised modular deck",
+   "spec": "Adjustable pedestals + WPC boards, ~40 sq ft; no drilling into the slab",
+   "qty": 40,
+   "unit": "sq ft",
+   "rate": 300,
+   "amount": 12000,
+   "basis": "rate",
+   "src": "https://m.indiamart.com/impcat/portable-log-cabins.html"
+  },
+  {
+   "room": "Pooja cabin (terrace, north-east)",
+   "item": "Cabin door",
+   "spec": "WPC door + brass bells (supplied with the cabin)",
    "qty": 1,
    "unit": "no",
-   "rate": 12000,
-   "amount": 12000,
+   "rate": 9000,
+   "amount": 9000,
    "basis": "est",
    "src": null
   },
   {
-   "room": "Pooja room (2F, north-east)",
+   "room": "Pooja cabin (terrace, north-east)",
    "item": "Pooja unit",
    "spec": "Ply + laminate with CNC MDF jaali, 1 drawer, platform; 4'7\" wide",
    "qty": 1,
@@ -936,7 +1046,7 @@
    "src": null
   },
   {
-   "room": "Pooja room (2F, north-east)",
+   "room": "Pooja cabin (terrace, north-east)",
    "item": "Floor, light, paint",
    "spec": "Same floor tile, one light, paint",
    "qty": 1,
@@ -947,7 +1057,7 @@
    "src": null
   },
   {
-   "room": "Pooja room (2F, north-east)",
+   "room": "Pooja cabin (terrace, north-east)",
    "item": "Prayer mat + diyas",
    "spec": "",
    "qty": 1,
@@ -970,28 +1080,28 @@
   }
  ],
  "subtotals": {
-  "Whole house": 407035,
+  "Whole house": 410435,
   "Living": 75747,
   "Dining": 69000,
   "Kitchen": 196479,
   "Backyard wet kitchen": 60600,
   "Under-stair + laundry": 30000,
   "Guest bedroom (GF)": 92300,
-  "Guest toilet (GF)": 13750,
-  "Master Bedroom 2 (1F)": 122100,
-  "Master Bedroom 2 toilet (1F)": 15750,
-  "Master Bedroom 1 (1F)": 168600,
-  "Master Bedroom 1 toilet (1F)": 28700,
+  "Guest toilet (GF)": 20450,
+  "Master Bedroom 2 (1F)": 140600,
+  "Master Bedroom 2 toilet (1F)": 25450,
+  "Master Bedroom 1 (1F)": 180600,
+  "Master Bedroom 1 toilet (1F)": 35400,
   "Balcony (1F)": 8000,
   "Office + gym (2F)": 47400,
-  "Toilet (2F)": 13250,
+  "Toilet (2F)": 19950,
   "Walk-in store (2F)": 15000,
   "Terrace": 74625,
-  "Pooja room (2F, north-east)": 106000,
+  "Pooja cabin (terrace, north-east)": 108000,
   "Parking": 4000
  },
- "total": 1548336,
- "contingency": 154834,
- "grand": 1703170,
+ "total": 1614036,
+ "contingency": 161404,
+ "grand": 1775440,
  "ac": 86980
 }

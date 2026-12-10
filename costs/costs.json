@@ -35,6 +35,17 @@
   },
   {
    "room": "Whole house",
+   "item": "Anti-skid toilet floor tiles",
+   "spec": "600x600 matt anti-skid (R11) greige in all 4 toilets; the builder spec says anti-skid, insist on R11 matt, not glossy. Upgrade over builder rate, incl. 8% wastage",
+   "qty": 170,
+   "unit": "sq ft",
+   "rate": 25,
+   "amount": 4250,
+   "basis": "est",
+   "src": "https://m.indiamart.com/impcat/glazed-vitrified-tiles.html"
+  },
+  {
+   "room": "Whole house",
    "item": "Sage accent tile (toilets)",
    "spec": "Glazed subway tile on the basin wall of each toilet, extra over the builder tile",
    "qty": 180,
@@ -223,7 +234,7 @@
   {
    "room": "Living",
    "item": "Console + tall plant",
-   "spec": "In the window corner (the pooja moves to the top floor)",
+   "spec": "In the window corner (the pooja is in the terrace cabin)",
    "qty": 1,
    "unit": "lot",
    "rate": 20000,
@@ -486,12 +497,12 @@
   },
   {
    "room": "Backyard wet kitchen",
-   "item": "Garden bench + plants",
-   "spec": "",
+   "item": "Plants + shrubs",
+   "spec": "No seating in the backyard",
    "qty": 1,
    "unit": "lot",
-   "rate": 32000,
-   "amount": 32000,
+   "rate": 15000,
+   "amount": 15000,
    "basis": "est",
    "src": null
   },
@@ -650,6 +661,28 @@
    "src": null
   },
   {
+   "room": "Guest toilet (GF)",
+   "item": "Storage geyser 25 L",
+   "spec": "Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",
+   "qty": 1,
+   "unit": "no",
+   "rate": 12000,
+   "amount": 12000,
+   "basis": "seen",
+   "src": "https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white"
+  },
+  {
+   "room": "Guest toilet (GF)",
+   "item": "Wall heater",
+   "spec": "Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower",
+   "qty": 1,
+   "unit": "no",
+   "rate": 3500,
+   "amount": 3500,
+   "basis": "est",
+   "src": "https://www.bajajfinserv.in/wall-mounted-room-heaters"
+  },
+  {
    "room": "Master Bedroom 2 (1F)",
    "item": "King bed, hydraulic storage",
    "spec": "Solid sheesham (Wakefit Andromeda class), head east",
@@ -706,12 +739,23 @@
   },
   {
    "room": "Master Bedroom 2 (1F)",
-   "item": "Low dresser with drawers 5 ft",
-   "spec": "TV can go above it later",
+   "item": "Dressing table 5 ft + lit mirror + stool",
+   "spec": "Wall-hung, oak veneer + quartz top, 4 drawers, 3 ft backlit mirror, velvet stool tucked under; on the wall next to the dressing area",
    "qty": 1,
    "unit": "no",
-   "rate": 28000,
-   "amount": 28000,
+   "rate": 38000,
+   "amount": 38000,
+   "basis": "est",
+   "src": null
+  },
+  {
+   "room": "Master Bedroom 2 (1F)",
+   "item": "Full-length mirror shutter",
+   "spec": "One wardrobe shutter in the dressing area faced with mirror",
+   "qty": 1,
+   "unit": "no",
+   "rate": 6000,
+   "amount": 6000,
    "basis": "est",
    "src": null
   },
@@ -782,6 +826,28 @@
    "src": null
   },
   {
+   "room": "Master Bedroom 2 toilet (1F)",
+   "item": "Storage geyser 25 L",
+   "spec": "Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",
+   "qty": 1,
+   "unit": "no",
+   "rate": 12000,
+   "amount": 12000,
+   "basis": "seen",
+   "src": "https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white"
+  },
+  {
+   "room": "Master Bedroom 2 toilet (1F)",
+   "item": "Wall heater",
+   "spec": "Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower",
+   "qty": 1,
+   "unit": "no",
+   "rate": 3500,
+   "amount": 3500,
+   "basis": "est",
+   "src": "https://www.bajajfinserv.in/wall-mounted-room-heaters"
+  },
+  {
    "room": "Master Bedroom 1 (1F)",
    "item": "Queen bed, hydraulic storage",
    "spec": "Solid sheesham (Wakefit Andromeda queen class), head south",
@@ -817,13 +883,24 @@
   {
    "room": "Master Bedroom 1 (1F)",
    "item": "Sliding wardrobe 6'8\"",
-   "spec": "21\" deep, sliding hardware",
+   "spec": "21\" deep, sliding hardware, one full-length mirror shutter",
    "qty": 47,
    "unit": "sq ft",
    "rate": 1800,
    "amount": 84600,
    "basis": "rate",
    "src": "https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/"
+  },
+  {
+   "room": "Master Bedroom 1 (1F)",
+   "item": "Dressing table 3.6 ft + lit mirror + stool",
+   "spec": "Wall-hung, oak veneer + quartz top, 3 drawers, backlit mirror, velvet stool; between the balcony door and the window (daylight from the side)",
+   "qty": 1,
+   "unit": "no",
+   "rate": 32000,
+   "amount": 32000,
+   "basis": "est",
+   "src": null
   },
   {
    "room": "Master Bedroom 1 (1F)",
@@ -934,6 +1011,28 @@
    "amount": 12000,
    "basis": "est",
    "src": null
+  },
+  {
+   "room": "Master Bedroom 1 toilet (1F)",
+   "item": "Storage geyser 25 L",
+   "spec": "Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",
+   "qty": 1,
+   "unit": "no",
+   "rate": 12000,
+   "amount": 12000,
+   "basis": "seen",
+   "src": "https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white"
+  },
+  {
+   "room": "Master Bedroom 1 toilet (1F)",
+   "item": "Wall heater",
+   "spec": "Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower",
+   "qty": 1,
+   "unit": "no",
+   "rate": 3500,
+   "amount": 3500,
+   "basis": "est",
+   "src": "https://www.bajajfinserv.in/wall-mounted-room-heaters"
   },
   {
    "room": "Balcony (1F)",
@@ -1068,6 +1167,28 @@
    "src": null
   },
   {
+   "room": "Toilet (2F)",
+   "item": "Storage geyser 25 L",
+   "spec": "Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",
+   "qty": 1,
+   "unit": "no",
+   "rate": 12000,
+   "amount": 12000,
+   "basis": "seen",
+   "src": "https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white"
+  },
+  {
+   "room": "Toilet (2F)",
+   "item": "Wall heater",
+   "spec": "Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower",
+   "qty": 1,
+   "unit": "no",
+   "rate": 3500,
+   "amount": 3500,
+   "basis": "est",
+   "src": "https://www.bajajfinserv.in/wall-mounted-room-heaters"
+  },
+  {
    "room": "Walk-in store (2F)",
    "item": "Open shelving + hanging",
    "spec": "5 ft + 4'10\", 7 ft high, no shutters",
@@ -1145,29 +1266,40 @@
    "src": null
   },
   {
-   "room": "Pooja room (2F, north-east)",
-   "item": "Pooja room walls + roof",
-   "spec": "Brick walls on 2 sides + roof slab, ~6'4\" x 5'7\" (builder)",
+   "room": "Pooja cabin (terrace, north-east)",
+   "item": "Prefab pooja cabin (removable)",
+   "spec": "Light steel frame + insulated panels, WPC cladding (teak outside, light oak inside), insulated roof panel with overhang, louvred vent; ~6'1\" x 5'5\" outside. Bolted together, nothing fixed to the building; lifts out in a day",
    "qty": 1,
    "unit": "lot",
-   "rate": 55000,
-   "amount": 55000,
+   "rate": 85000,
+   "amount": 85000,
    "basis": "est",
-   "src": null
+   "src": "https://m.indiamart.com/impcat/portable-log-cabins.html"
   },
   {
-   "room": "Pooja room (2F, north-east)",
-   "item": "Pooja room door",
-   "spec": "Solid wood door with brass bells",
+   "room": "Pooja cabin (terrace, north-east)",
+   "item": "Raised modular deck",
+   "spec": "Adjustable pedestals + WPC deck boards under the cabin, ~40 sq ft; rainwater runs underneath, no drilling into the slab",
+   "qty": 40,
+   "unit": "sq ft",
+   "rate": 450,
+   "amount": 18000,
+   "basis": "rate",
+   "src": "https://m.indiamart.com/impcat/portable-log-cabins.html"
+  },
+  {
+   "room": "Pooja cabin (terrace, north-east)",
+   "item": "Cabin door",
+   "spec": "WPC-framed door with reeded glass + brass bells (supplied with the cabin)",
    "qty": 1,
    "unit": "no",
-   "rate": 25000,
-   "amount": 25000,
+   "rate": 18000,
+   "amount": 18000,
    "basis": "est",
    "src": null
   },
   {
-   "room": "Pooja room (2F, north-east)",
+   "room": "Pooja cabin (terrace, north-east)",
    "item": "Pooja unit",
    "spec": "Custom: backlit CNC jaali, drawers, brass bells, platform; 4'7\" wide",
    "qty": 1,
@@ -1178,7 +1310,7 @@
    "src": null
   },
   {
-   "room": "Pooja room (2F, north-east)",
+   "room": "Pooja cabin (terrace, north-east)",
    "item": "Floor, light, paint",
    "spec": "Marble-look tile, downlight + backlight, paint",
    "qty": 1,
@@ -1189,7 +1321,7 @@
    "src": null
   },
   {
-   "room": "Pooja room (2F, north-east)",
+   "room": "Pooja cabin (terrace, north-east)",
    "item": "Prayer mat + brass diyas",
    "spec": "",
    "qty": 1,
@@ -1212,28 +1344,28 @@
   }
  ],
  "subtotals": {
-  "Whole house": 797469,
+  "Whole house": 801719,
   "Living": 261179,
   "Dining": 246989,
   "Kitchen": 348398,
-  "Backyard wet kitchen": 245000,
+  "Backyard wet kitchen": 228000,
   "Under-stair + laundry": 97000,
   "Guest bedroom (GF)": 187028,
-  "Guest toilet (GF)": 49550,
-  "Master Bedroom 2 (1F)": 280909,
-  "Master Bedroom 2 toilet (1F)": 48700,
-  "Master Bedroom 1 (1F)": 366300,
-  "Master Bedroom 1 toilet (1F)": 98100,
+  "Guest toilet (GF)": 65050,
+  "Master Bedroom 2 (1F)": 296909,
+  "Master Bedroom 2 toilet (1F)": 64200,
+  "Master Bedroom 1 (1F)": 398300,
+  "Master Bedroom 1 toilet (1F)": 113600,
   "Balcony (1F)": 18000,
   "Office + gym (2F)": 117860,
-  "Toilet (2F)": 33650,
+  "Toilet (2F)": 49150,
   "Walk-in store (2F)": 62100,
   "Terrace": 124350,
-  "Pooja room (2F, north-east)": 176000,
+  "Pooja cabin (terrace, north-east)": 217000,
   "Parking": 4000
  },
- "total": 3562582,
- "contingency": 285007,
- "grand": 3847589,
+ "total": 3700832,
+ "contingency": 296067,
+ "grand": 3996899,
  "ac": 272450
 }

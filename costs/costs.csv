@@ -2,6 +2,7 @@ Room,Item,Product / spec,Qty,Unit,Rate (Rs),Amount (Rs),Price basis,Source
 Whole house,Floor tile upgrade,Kajaria/Somany 600x1200 satin marble-look GVT; you pay the difference over the builder's basic 2x2 (assumed ~Rs 45/sq ft credit),1375,sq ft,45,61875,rate,https://m.indiamart.com/impcat/glazed-vitrified-tiles.html
 Whole house,Terrace + balcony wood-look tiles,"200x1200 matt anti-skid, incl. 8% wastage",350,sq ft,65,22750,rate,https://m.indiamart.com/impcat/glazed-vitrified-tiles.html
 Whole house,Granite stair treads upgrade,Light granite treads + risers instead of vitrified (difference),1,lot,35000,35000,est,
+Whole house,Anti-skid toilet floor tiles,"600x600 matt anti-skid (R11) greige in all 4 toilets; the builder spec says anti-skid, insist on R11 matt, not glossy. Upgrade over builder rate, incl. 8% wastage",170,sq ft,25,4250,est,https://m.indiamart.com/impcat/glazed-vitrified-tiles.html
 Whole house,Sage accent tile (toilets),"Glazed subway tile on the basin wall of each toilet, extra over the builder tile",180,sq ft,120,21600,est,
 Whole house,Premium paint,"Asian Paints Royale-class emulsion over builder putty, walls + ceilings",7000,sq ft,22,154000,rate,https://www.asianpaints.com/blogs/painting-cost-per-sq-ft-india.html
 Whole house,Inverter,Luminous Optimus 3500 (3 kVA pure sine),1,no,20899,20899,seen,https://www.luminousindia.com/home-inverters/optimus-3500
@@ -19,7 +20,7 @@ Living,Coffee table,Travertine-look oval,1,no,22000,22000,est,
 Living,Side table + floor lamp,,1,lot,14000,14000,est,
 Living,Rug 8x7.5 ft,"Hand-tufted wool, ivory/sage",1,no,18000,18000,est,
 Living,"Floating TV console 6'10""","Fluted oak laminate, drawers, BWP ply (for your existing TV)",1,no,45000,45000,est,
-Living,Console + tall plant,In the window corner (the pooja moves to the top floor),1,lot,20000,20000,est,
+Living,Console + tall plant,In the window corner (the pooja is in the terrace cabin),1,lot,20000,20000,est,
 Living,"Shoe console 9""",Tilt-out shoe cabinet by the door,1,no,18000,18000,est,
 Living,False ceiling with cove,Gypsum peripheral + LED cove,137,sq ft,140,19180,rate,https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026
 Living,Curtains,"Floor-to-ceiling sheer + lined side panels, ceiling track",1,window,16000,16000,rate,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
@@ -43,7 +44,7 @@ Backyard wet kitchen,Dishwasher,"Bosch SMS66GW01I 13-place, kadhai programme",1,
 Backyard wet kitchen,Outdoor base cabinets,"Aluminium/WPC carcass (no ply outdoors), ~6'10""",7,rft,8000,56000,est,
 Backyard wet kitchen,Utensil sink + tap + granite top,"Deep SS sink, pull-out tap",1,lot,17000,17000,est,
 Backyard wet kitchen,Pergola over wet kitchen,"Aluminium frame, polycarbonate roof, ~8x12 ft",96,sq ft,1000,96000,rate,https://alukraft.pages.dev/products/pergolas/
-Backyard wet kitchen,Garden bench + plants,,1,lot,32000,32000,est,
+Backyard wet kitchen,Plants + shrubs,No seating in the backyard,1,lot,15000,15000,est,
 Under-stair + laundry,Deep + low pull-outs,2 full-depth pull-out cabinets on heavy runners,2,no,27000,54000,est,
 Under-stair + laundry,Louvered inverter cabinet,"Ventilated, lockable",1,no,18000,18000,est,
 Under-stair + laundry,Laundry cabinet,"Over/beside the washer, detergent shelves",1,no,25000,25000,est,
@@ -58,22 +59,28 @@ Guest bedroom (GF),Curtains,"Sheer + blackout, 6'10"" window",1,window,12000,120
 Guest toilet (GF),Glass shower enclosure,"10 mm toughened, frameless, ~29 sq ft with hardware",29,sq ft,950,27550,rate,https://www.studiomatrx.org/guides/shower-cost-india
 Guest toilet (GF),CP fitting upgrade,Jaquar shower mixer + basin mixer + overhead shower,1,set,12000,12000,seen,https://m.indiamart.com/impcat/jaquar-wall-mixer.html
 Guest toilet (GF),Mirror + accessories,"LED mirror, towel rails, niches",1,lot,10000,10000,est,
+Guest toilet (GF),Storage geyser 25 L,"Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",1,no,12000,12000,seen,https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white
+Guest toilet (GF),Wall heater,"Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower",1,no,3500,3500,est,https://www.bajajfinserv.in/wall-mounted-room-heaters
 Master Bedroom 2 (1F),"King bed, hydraulic storage","Solid sheesham (Wakefit Andromeda class), head east",1,no,42000,42000,est,https://www.flipkart.com/wakefit-andromeda-solid-wood-king-hydraulic-bed/p/itm1a5a61271fb15
 Master Bedroom 2 (1F),"Mattress king 8""",Wakefit ShapeSense Orthopedic Classic,1,no,16349,16349,seen,https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm
 Master Bedroom 2 (1F),Nightstands,Pair,2,no,7500,15000,est,
 Master Bedroom 2 (1F),L-shaped dressing wardrobes,"4'10"" + 4'1"" x 7', BWR ply + laminate",62,sq ft,1500,93000,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
 Master Bedroom 2 (1F),Lofts,,18,sq ft,1100,19800,rate,https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost
-Master Bedroom 2 (1F),Low dresser with drawers 5 ft,TV can go above it later,1,no,28000,28000,est,
+Master Bedroom 2 (1F),Dressing table 5 ft + lit mirror + stool,"Wall-hung, oak veneer + quartz top, 4 drawers, 3 ft backlit mirror, velvet stool tucked under; on the wall next to the dressing area",1,no,38000,38000,est,
+Master Bedroom 2 (1F),Full-length mirror shutter,One wardrobe shutter in the dressing area faced with mirror,1,no,6000,6000,est,
 Master Bedroom 2 (1F),Armchair + tea table + rug,,1,lot,36000,36000,est,
 Master Bedroom 2 (1F),False ceiling with cove,,134,sq ft,140,18760,rate,https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026
 Master Bedroom 2 (1F),Curtains,Sheer + blackout,1,window,12000,12000,rate,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
 Master Bedroom 2 toilet (1F),Glass shower partition,"10 mm, corner, ~26 sq ft",26,sq ft,950,24700,rate,https://www.studiomatrx.org/guides/shower-cost-india
 Master Bedroom 2 toilet (1F),CP fitting upgrade,Jaquar set,1,set,12000,12000,seen,https://m.indiamart.com/impcat/jaquar-wall-mixer.html
 Master Bedroom 2 toilet (1F),Grab bar + mirror + accessories,Grab bar near WC and shower for parents,1,lot,12000,12000,est,
+Master Bedroom 2 toilet (1F),Storage geyser 25 L,"Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",1,no,12000,12000,seen,https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white
+Master Bedroom 2 toilet (1F),Wall heater,"Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower",1,no,3500,3500,est,https://www.bajajfinserv.in/wall-mounted-room-heaters
 Master Bedroom 1 (1F),"Queen bed, hydraulic storage","Solid sheesham (Wakefit Andromeda queen class), head south",1,no,38000,38000,est,https://www.flipkart.com/wakefit-andromeda-solid-wood-queen-hydraulic-bed/p/itm6570afffffec7
 Master Bedroom 1 (1F),"Mattress queen 8""",Wakefit ShapeSense Orthopedic Classic 78x60,1,no,14000,14000,est,https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm
 Master Bedroom 1 (1F),Nightstands + wall sconces,,1,lot,22000,22000,est,
-Master Bedroom 1 (1F),"Sliding wardrobe 6'8""","21"" deep, sliding hardware",47,sq ft,1800,84600,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
+Master Bedroom 1 (1F),"Sliding wardrobe 6'8""","21"" deep, sliding hardware, one full-length mirror shutter",47,sq ft,1800,84600,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
+Master Bedroom 1 (1F),Dressing table 3.6 ft + lit mirror + stool,"Wall-hung, oak veneer + quartz top, 3 drawers, backlit mirror, velvet stool; between the balcony door and the window (daylight from the side)",1,no,32000,32000,est,
 Master Bedroom 1 (1F),"Wardrobe 7'9"" x 7'","Hinged, BWR ply + laminate",54,sq ft,1500,81000,rate,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
 Master Bedroom 1 (1F),Lofts,,17,sq ft,1100,18700,rate,https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost
 Master Bedroom 1 (1F),Fold-down wall desk + folding chair,"Wall-mounted, folds flat when not in use",1,lot,18000,18000,est,
@@ -84,6 +91,8 @@ Master Bedroom 1 toilet (1F),Glass shower enclosure,"10 mm frameless, ~38 sq ft"
 Master Bedroom 1 toilet (1F),Vanity with quartz top,"2'8"" wide, drawers",1,no,38000,38000,est,
 Master Bedroom 1 toilet (1F),CP fitting upgrade,Jaquar set,1,set,12000,12000,seen,https://m.indiamart.com/impcat/jaquar-wall-mixer.html
 Master Bedroom 1 toilet (1F),LED mirror + accessories,,1,lot,12000,12000,est,
+Master Bedroom 1 toilet (1F),Storage geyser 25 L,"Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",1,no,12000,12000,seen,https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white
+Master Bedroom 1 toilet (1F),Wall heater,"Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower",1,no,3500,3500,est,https://www.bajajfinserv.in/wall-mounted-room-heaters
 Balcony (1F),Two chairs + tea table,"Teak frame, cane or fabric seat (no sofa)",1,set,14000,14000,est,
 Balcony (1F),Planters,,1,lot,4000,4000,est,
 Office + gym (2F),Wall-mounted desk 4.5 ft,"Floating oak-veneer top with one drawer, fixed to the north wall, no legs (the only desk in the room)",1,no,18000,18000,est,https://www.pepperfry.com/category/wall-mounted-tables.html
@@ -96,6 +105,8 @@ Office + gym (2F),False ceiling with cove,,128,sq ft,140,17920,rate,https://aeco
 Office + gym (2F),Curtains,Sheer + blackout (video calls),1,window,12000,12000,rate,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
 Toilet (2F),Glass shower partition,"10 mm, ~27 sq ft",27,sq ft,950,25650,rate,https://www.studiomatrx.org/guides/shower-cost-india
 Toilet (2F),Mirror + accessories,,1,lot,8000,8000,est,
+Toilet (2F),Storage geyser 25 L,"Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",1,no,12000,12000,seen,https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white
+Toilet (2F),Wall heater,"Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower",1,no,3500,3500,est,https://www.bajajfinserv.in/wall-mounted-room-heaters
 Walk-in store (2F),Open shelving + hanging,"5 ft + 4'10"", 7 ft high, no shutters",69,sq ft,900,62100,rate,https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost
 Terrace,Removable shade over half the terrace,"Free-standing aluminium frame, waterproof PVC-coated canvas, ~160 sq ft; nothing drilled into the slab or parapet",160,sq ft,400,64000,rate,https://m.indiamart.com/impcat/waterproof-canopies.html
 Terrace,Weighted planter bases,Six heavy planters that hold the frame down (no civil work),6,no,3500,21000,est,
@@ -103,13 +114,14 @@ Terrace,Roll-down side blinds,"Outdoor PVC, bamboo-look, on the open side: 2 bay
 Terrace,Clothes-drying stand,"Steel, under the covered half",1,no,6000,6000,est,
 Terrace,Planters + herb boxes,Open half: plants only,1,lot,15000,15000,est,
 Terrace,Outdoor lights,Wall lights under the cover,1,lot,6000,6000,est,
-"Pooja room (2F, north-east)",Pooja room walls + roof,"Brick walls on 2 sides + roof slab, ~6'4"" x 5'7"" (builder)",1,lot,55000,55000,est,
-"Pooja room (2F, north-east)",Pooja room door,Solid wood door with brass bells,1,no,25000,25000,est,
-"Pooja room (2F, north-east)",Pooja unit,"Custom: backlit CNC jaali, drawers, brass bells, platform; 4'7"" wide",1,no,75000,75000,est,
-"Pooja room (2F, north-east)","Floor, light, paint","Marble-look tile, downlight + backlight, paint",1,lot,15000,15000,est,
-"Pooja room (2F, north-east)",Prayer mat + brass diyas,,1,lot,6000,6000,est,
+"Pooja cabin (terrace, north-east)",Prefab pooja cabin (removable),"Light steel frame + insulated panels, WPC cladding (teak outside, light oak inside), insulated roof panel with overhang, louvred vent; ~6'1"" x 5'5"" outside. Bolted together, nothing fixed to the building; lifts out in a day",1,lot,85000,85000,est,https://m.indiamart.com/impcat/portable-log-cabins.html
+"Pooja cabin (terrace, north-east)",Raised modular deck,"Adjustable pedestals + WPC deck boards under the cabin, ~40 sq ft; rainwater runs underneath, no drilling into the slab",40,sq ft,450,18000,rate,https://m.indiamart.com/impcat/portable-log-cabins.html
+"Pooja cabin (terrace, north-east)",Cabin door,WPC-framed door with reeded glass + brass bells (supplied with the cabin),1,no,18000,18000,est,
+"Pooja cabin (terrace, north-east)",Pooja unit,"Custom: backlit CNC jaali, drawers, brass bells, platform; 4'7"" wide",1,no,75000,75000,est,
+"Pooja cabin (terrace, north-east)","Floor, light, paint","Marble-look tile, downlight + backlight, paint",1,lot,15000,15000,est,
+"Pooja cabin (terrace, north-east)",Prayer mat + brass diyas,,1,lot,6000,6000,est,
 Parking,Wall guards + wheel stop,"Rubber, for the Grand Vitara bay",1,lot,4000,4000,est,
 
-,Subtotal,,,,,3562582
-,Contingency 8%,,,,,285007
-,TOTAL,,,,,3847589
+,Subtotal,,,,,3700832
+,Contingency 8%,,,,,296067
+,TOTAL,,,,,3996899

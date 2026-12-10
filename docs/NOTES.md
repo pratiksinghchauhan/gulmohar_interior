@@ -72,3 +72,21 @@
 - User owns fridge, washing machine, TV: removed from costs. No bedroom TVs (master later).
 - Costs v2: subtotal 36.18 L, +8% contingency = 39.07 L total; ACs extra 2.72 L. Pooja room 1.76 L.
 - Open questions: fridge/washer widths, hob to north wall?, society approval for pooja room + terrace roof.
+
+## Round 4 (Dec 9): user list
+- Dressing: MB1 wall-hung dressing table (old frame u 9.15-10.45, v 35.3-38.9) between balcony door and window; MB2 low dresser -> 5 ft dressing table;
+  mirror shutters: MB1 sliding wardrobe (existing), MB2 dressing wardrobe (mirror_idx=(1,)). F.dressing_table in furn.py.
+- New panos: mdress, pdress, gbath, pbath, bath2, terrace2 (covered area outside pooja). Links in gen_tour.py; ORDER in build_page.py.
+- Bath floor: matt anti-skid greige (granite_tile tex, rough .92). Geyser above every WC (F.geyser), wall heater F.bath_heater (full: 4 toilets; budget: MB2 toilet only, 15 L geysers).
+- Fan blades bug fixed (blades rotated about own centre); export_glb keeps fan_/geyser in floor group f*.
+- Backyard bench removed (both). Costs: full 39,52,619; budget 17,73,240. GLB asset urls in site/glb_url*.txt.
+- run_r4.sh renders changed stills/panos/cuts (old ones in chk/r4/old*).
+
+## Pooja cabin (Dec 9, user: nothing can be constructed on the terrace; temporary OK)
+- Masonry pooja room removed (pj_side now 1.05 m parapet, no roof slab). Prefab removable cabin in house.py terrace section:
+  old frame u 0.15-5.6, v 26.65-32.5, raised deck DK=0.12 m, walls teak WPC outside (flutes), oak lining inside, walnut back,
+  roof panel + fascia, louvred vent, door d_pooja raised by DK. PLAN walls flagged prefab (brown in plans). Shade rect 3 now u 5.85.
+- New still 'pooja_out' (render.py). run_pj.sh (log tour/pjlog.txt) re-renders pooja, pooja_out, panos pooja/terrace/terrace2, cut_2
+  for both versions after R4DONE; ends PJDONE.
+- Costs: cabin 85k + deck 40 sq ft @450 + door 18k (full) -> 39,96,899; budget cabin 48k + deck @300 + door 9k -> 17,75,440.
+- GLBs re-exported + uploaded: full /_blob/c5c35bdabb5f346f21f6889d4c703d59, budget /_blob/bb185320db41a0ba0ab10e4b6079bb00.

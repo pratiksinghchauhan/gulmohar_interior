@@ -162,9 +162,10 @@ def bucket(o):
     zs = [(mw @ Vector(c)).z for c in o.bound_box]
     z0 = min(zs)
     if z0 < -0.05: return 'site'
+    keep = o.name.startswith(('fan_', 'geyser'))   # ceiling fans + geysers stay with their room, not the ceiling layer
     for fl in (2, 1, 0):
         if z0 >= FLOOR_Z[fl] - 0.25:
-            return f'c{fl}' if z0 >= FLOOR_Z[fl] + 2.05 else f'f{fl}'
+            return f'c{fl}' if (z0 >= FLOOR_Z[fl] + 2.05 and not keep) else f'f{fl}'
     return 'f0'
 from mathutils import Vector
 groups = {}

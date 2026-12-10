@@ -99,6 +99,12 @@
 "yaw": -160.0,
 "pitch": 37.6,
 "text": "Up to first-floor landing"
+},
+{
+"to": "gbath",
+"yaw": -11.3,
+"pitch": -28.2,
+"text": "Go to Ground-floor toilet"
 }
 ]
 },
@@ -177,6 +183,12 @@
 "yaw": 19.6,
 "pitch": -14.3,
 "text": "Go to First-floor landing"
+},
+{
+"to": "pdress",
+"yaw": 66.4,
+"pitch": -13.2,
+"text": "Go to Master Bedroom 2: dressing area"
 }
 ]
 },
@@ -204,6 +216,12 @@
 "yaw": -85.8,
 "pitch": -22.0,
 "text": "Go to Balcony"
+},
+{
+"to": "mdress",
+"yaw": 169.0,
+"pitch": -8.9,
+"text": "Go to Master Bedroom 1: wardrobes"
 }
 ]
 },
@@ -255,6 +273,12 @@
 "yaw": 48.7,
 "pitch": -7.3,
 "text": "Go to Terrace"
+},
+{
+"to": "bath2",
+"yaw": 104.2,
+"pitch": -13.4,
+"text": "Go to Second-floor toilet"
 }
 ]
 },
@@ -275,22 +299,142 @@
 "to": "pooja",
 "yaw": -123.7,
 "pitch": -16.0,
-"text": "Go to Pooja room"
+"text": "Go to Pooja cabin (terrace)"
+},
+{
+"to": "terrace2",
+"yaw": -165.3,
+"pitch": -17.3,
+"text": "Go to Terrace: covered area outside the pooja cabin"
 }
 ]
 },
 "pooja": {
-"title": "Pooja room",
+"title": "Pooja cabin (terrace)",
 "fl": 2,
 "u": 16.55,
 "v": 28.0,
 "yaw": -2.5,
 "hs": [
 {
-"to": "terrace",
+"to": "terrace2",
 "yaw": 66.8,
 "pitch": -28.3,
+"text": "Go to Terrace: covered area outside the pooja cabin"
+}
+]
+},
+"mdress": {
+"title": "Master Bedroom 1: wardrobes",
+"fl": 1,
+"u": 4.55,
+"v": 23.3,
+"yaw": 161.0,
+"hs": [
+{
+"to": "master",
+"yaw": -11.0,
+"pitch": -8.9,
+"text": "Go to Master Bedroom 1"
+},
+{
+"to": "lounge",
+"yaw": -127.1,
+"pitch": -17.7,
+"text": "Go to First-floor landing"
+}
+]
+},
+"pdress": {
+"title": "Master Bedroom 2: dressing area",
+"fl": 1,
+"u": 4.15,
+"v": 7.3,
+"yaw": 1.6,
+"hs": [
+{
+"to": "parents",
+"yaw": -113.6,
+"pitch": -13.2,
+"text": "Go to Master Bedroom 2"
+},
+{
+"to": "pbath",
+"yaw": -156.6,
+"pitch": -45.1,
+"text": "Go to Master Bedroom 2 toilet"
+}
+]
+},
+"gbath": {
+"title": "Ground-floor toilet",
+"fl": 0,
+"u": 14.35,
+"v": 22.0,
+"yaw": -24.4,
+"hs": [
+{
+"to": "understair",
+"yaw": 143.1,
+"pitch": -28.7,
+"text": "Go to Under-stair storage"
+}
+]
+},
+"pbath": {
+"title": "Master Bedroom 2 toilet",
+"fl": 1,
+"u": 3.55,
+"v": 3.2,
+"yaw": 96.4,
+"hs": [
+{
+"to": "pdress",
+"yaw": -25.7,
+"pitch": -29.6,
+"text": "Go to Master Bedroom 2: dressing area"
+}
+]
+},
+"bath2": {
+"title": "Second-floor toilet",
+"fl": 2,
+"u": 3.95,
+"v": 2.6,
+"yaw": 91.5,
+"hs": [
+{
+"to": "office",
+"yaw": -68.8,
+"pitch": -26.3,
+"text": "Go to Office and gym"
+}
+]
+},
+"terrace2": {
+"title": "Terrace: covered area outside the pooja cabin",
+"fl": 2,
+"u": 9.65,
+"v": 26.9,
+"yaw": -60.7,
+"hs": [
+{
+"to": "pooja",
+"yaw": -60.7,
+"pitch": -22.7,
+"text": "Go to Pooja cabin (terrace)"
+},
+{
+"to": "terrace",
+"yaw": 14.7,
+"pitch": -17.3,
 "text": "Go to Terrace"
+},
+{
+"to": "office",
+"yaw": 159.8,
+"pitch": -20.7,
+"text": "Go to Office and gym"
 }
 ]
 }
@@ -450,10 +594,10 @@
 ],
 [
 13.95,
-19.55,
-26.5,
+19.4,
+26.65,
 32.5,
-"Pooja room"
+"Pooja cabin"
 ],
 [
 5.3,
