@@ -50,23 +50,23 @@ const T = __TOUR__;
 const ORDER = ['living','dining','kitchen','backyard','understair','gbath','guest','lounge','parents','pdress','pbath','master','mdress','mbath','balcony','office','bath2','terrace','terrace2','pooja'];
 const NOTE = {
   living: 'Sofa on the south wall, your TV on the travertine wall opposite, a console and tall plant in the window corner.',
-  dining: 'Table for six under the double-height void. The whole south wall is crockery: two lit glass units and a 6 ft sideboard.',
-  kitchen: 'Hob and chimney on the south wall (where the booklet puts the gas point), your fridge at the end of that run, sink on the opposite counter with a clear 3 ft aisle to stand in, 18-inch pantry beside it.',
-  backyard: 'Covered wet kitchen for utensil washing and the dishwasher, the rest kept as garden. No seating out here.',
-  gbath: 'Ground-floor toilet: matt anti-skid floor tiles, a 25 L geyser above the WC, a splash-proof wall heater and a glass shower.',
-  pdress: 'The dressing area of Master Bedroom 2: L-shaped wardrobes with lofts, one shutter faced with a full-length mirror, and the toilet door. The dressing table with a lit mirror is just outside, on the bedroom side of this wall.',
-  pbath: 'Master Bedroom 2 toilet: matt anti-skid floor, a 25 L geyser above the WC and a wall heater for winter mornings.',
-  mdress: 'The wardrobe wall by the door of Master Bedroom 1: a 6\'8" sliding wardrobe with one full-length mirror shutter. The dressing table is across the room, between the balcony door and the window.',
-  bath2: 'Second-floor toilet: matt anti-skid floor, a 25 L geyser above the WC and a wall heater.',
+  dining: 'Table for six under the double-height void, a 6 ft sideboard and a lit glass unit on the south wall. Behind you, in the corner by the kitchen, the hand-wash basin where you face east.',
+  kitchen: 'Hob and chimney on the south wall (where the booklet puts the gas point), your fridge at the end of that run. On the opposite counter the sink is in the corner under the window, leaving the rest free to work on; the microwave is in the tall pantry.',
+  backyard: 'The whole yard is under one clear polycarbonate roof and paved: wet kitchen with sink and dishwasher, potted plants in the raised planter. No seating out here.',
+  gbath: 'Ground-floor toilet: the house kit (travertine-look walls, matt floor, oak vanity, round gold mirror) with a terracotta accent wall in the shower, 25 L geyser and a wall heater.',
+  pdress: 'The dressing area of Master Bedroom 2: L-shaped wardrobes with lofts and a dressing bay built into the wardrobe (drawers, quartz top, lit mirror, stool), and the toilet door.',
+  pbath: 'Master Bedroom 2 toilet: the house kit with a soft blue accent wall in the shower, grab bars, a rain shower behind glass, a 25 L geyser and a wall heater.',
+  mdress: 'The wardrobe wall by the door of Master Bedroom 1: a 6\'8" sliding wardrobe with one full-length mirror shutter. The dressing bay is built into the tall wardrobe beside the bed.',
+  bath2: 'Second-floor toilet: the house kit with a charcoal accent wall in the shower, oak vanity, round gold mirror, rain shower, 25 L geyser and a wall heater.',
   terrace2: 'Under the removable canvas shade, just outside the pooja cabin door: roll-down blind lowered on the open side, clothes-drying stand. Nothing here is fixed to the building.',
-  understair: 'Pull-outs under the first flight, louvered inverter cabinet under the landing, laundry tower by the toilet.',
-  guest: 'King storage bed with the head to the east, 7 ft wardrobe with loft on the south wall, bench by the window.',
-  lounge: 'The landing at the glass railing, kept clear: there is no room for seating here.',
-  parents: 'King storage bed with the head to the east (not against the toilet wall), a 5 ft dressing table with a lit mirror and a stool, and the dressing area through the side opening.',
-  master: 'Queen storage bed with the head to the south, away from the toilet and balcony. A dressing table with a lit mirror between the balcony door and the window, two wardrobes, a fold-down desk by the east window, no TV for now.',
-  mbath: 'Warm sand stone-look wall tiles with a sage wall behind the basin, matt anti-skid floor, wall-hung WC with a 25 L geyser above it, a wall heater, oak vanity, glass shower.',
+  understair: 'Pull-outs under the first flight, louvered inverter cabinet under the landing, laundry tower by the toilet. The stair rail is one continuous teak handrail on brass-finish balusters.',
+  guest: 'King storage bed with the head to the east, 7 ft wardrobe with loft and a full-length mirror door, and a cushioned seat built into the window reveal itself (nothing on the floor).',
+  lounge: 'The landing at the glass railing, kept clear. The upper flight now opens straight onto it, with a guard rail along the open edge of the stair well.',
+  parents: 'King storage bed with the head to the east (not against the toilet wall), a cushioned seat built into the window reveal, and the dressing area (with the dressing bay in the wardrobe) through the side opening.',
+  master: 'Queen storage bed with the head to the south, away from the toilet and balcony. Two wardrobes, the tall one with a dressing bay built in, and a fold-down desk by the east window. No separate sitting area, no TV for now.',
+  mbath: 'The house kit with a sage fluted accent wall in the shower and a lit niche, oak vanity with quartz top and a round gold mirror, 25 L geyser and a wall heater.',
   balcony: 'Wood-look tiles, two simple chairs and a tea table (no sofa), facing east.',
-  office: 'One desk, fixed to the north wall: you face north with the window on your left. Sofa-cum-bed, and the middle of the room free for the yoga mat in front of the gym mirror.',
+  office: 'One desk, fixed to the north wall: you face north with the window on your left. Sofa-cum-bed, the middle free for the yoga mat. Four downlights and a brighter cove make it as bright as the other rooms.',
   terrace: 'Half the terrace under a removable canvas shade on a free-standing frame (no permanent structure), with roll-down blinds to close it in and a clothes-drying stand. The open half has only plants.',
   pooja: 'Inside the removable pooja cabin in the north-east corner of the terrace. Light-oak lining, the mandir on the east wall, so you face east while praying; a louvred vent up high lets diya smoke out.'
 };
@@ -149,24 +149,24 @@ if BUD:
     NB = {
       'living': 'Sofa on the south wall, a wall-hung laminate TV unit for your TV on the wall opposite, plain painted ceiling with LED panels, one plant in the window corner.',
       'dining': 'Table for six under the double-height void, one 6 ft laminate crockery sideboard on the south wall and three simple pendants instead of the chandelier.',
-      'kitchen': 'Same layout: hob and chimney on the south wall, your fridge at the end of the run, sink on the opposite counter with 3 ft to stand, pantry beside it. Laminate shutters, builder granite top.',
-      'guest': 'King box-storage bed with the head to the east, 7 ft laminate wardrobe, ready-made curtains.',
-      'parents': 'King box-storage bed with the head to the east, L-shaped wardrobes with lofts, a laminate dressing table with a mirror and a stool. An AC is included here.',
-      'pdress': 'The dressing area: L-shaped laminate wardrobes with lofts, one shutter faced with a full-length mirror.',
-      'mdress': 'The wardrobe wall by the door: a 6\'8" hinged laminate wardrobe with one full-length mirror shutter. The dressing table is by the window.',
-      'gbath': 'Builder fittings, matt anti-skid floor tiles, a 15 L geyser above the WC, one fixed glass shower panel.',
-      'pbath': 'Matt anti-skid floor, a 15 L geyser above the WC and a wall heater (the parents\' toilet gets the only heater in this version).',
-      'bath2': 'Matt anti-skid floor, a 15 L geyser above the WC, one fixed glass shower panel.',
-      'backyard': 'A utensil sink under a simple polycarbonate cover; the dishwasher can come later. The rest is garden, no seating.',
-      'master': 'Queen hydraulic bed with the head to the south, two hinged laminate wardrobes, a laminate dressing table with a mirror by the window, the fold-down desk. An AC is included here.',
-      'mbath': 'Builder fittings and tiles (matt anti-skid floor), a ready-made vanity, one fixed glass shower panel, a 15 L geyser above the WC.',
-      'office': 'One wall-mounted laminate desk facing north, sofa-cum-bed, gym mirror and yoga corner; no false ceiling.',
+      'kitchen': 'Same layout: hob and chimney on the south wall, your fridge at the end of the run, the sink in the corner under the window, microwave on a shelf in the pantry. Laminate shutters, builder granite top.',
+      'guest': 'King box-storage bed with the head to the east, 7 ft laminate wardrobe with a mirror door, a cushioned seat in the window reveal, ready-made curtains.',
+      'parents': 'King box-storage bed with the head to the east, a seat in the window reveal, L-shaped wardrobes with lofts and a laminate dressing bay built in. An AC is included here.',
+      'pdress': 'The dressing area: L-shaped laminate wardrobes with lofts and a dressing bay with a mirror and LED strip.',
+      'mdress': 'The wardrobe wall by the door: a 6\'8" hinged laminate wardrobe with one full-length mirror shutter. The dressing bay is in the tall wardrobe beside the bed.',
+      'gbath': 'The house kit in simpler tiles: beige stone-look walls with a terracotta accent wall in the shower, builder fittings, a ready-made oak-finish vanity, a 15 L geyser, one fixed glass panel.',
+      'pbath': 'Beige walls with a soft blue accent wall in the shower, a ready-made vanity, grab bars, a 15 L geyser and a wall heater (Master Bedroom 2\'s toilet gets the only heater in this version).',
+      'bath2': 'Beige walls with a charcoal accent wall in the shower, a ready-made vanity, a round mirror, a 15 L geyser, one fixed glass shower panel.',
+      'backyard': 'The whole yard under an MS-frame polycarbonate roof, paved; utensil sink now, the dishwasher can come later. No seating.',
+      'master': 'Queen hydraulic bed with the head to the south, two hinged laminate wardrobes (the tall one with a dressing bay), the fold-down desk. No separate sitting area. An AC is included here.',
+      'mbath': 'Beige walls with a sage accent wall in the shower, builder fittings, a ready-made vanity, one fixed glass shower panel, a 15 L geyser above the WC.',
+      'office': 'One wall-mounted laminate desk facing north, sofa-cum-bed, gym mirror and yoga corner; no false ceiling, but extra LED panels so it is as bright as the other rooms.',
     }
 JS = JS.replace('__NB__', json.dumps(NB))
 
 def budget(s):
     s = s.replace('<title>Villament Interior Design</title>', '<title>Villament Interiors, Budget</title>')
-    s = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="The budget version of a villament interior design folio: a 360-degree room-by-room walkthrough, a rotatable 3D model of each floor, photoreal renders, furnished plans and a complete room-by-room cost sheet for about 17.8 lakh rupees. Laminate joinery, plain ceilings, ready-made furniture. Also called a budget fit-out plan or virtual tour.">', s, 1)
+    s = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="The budget version of a villament interior design folio: a 360-degree room-by-room walkthrough, a rotatable 3D model of each floor, photoreal renders, furnished plans and a complete room-by-room cost sheet for about 19.5 lakh rupees. Laminate joinery, plain ceilings, ready-made furniture. Also called a budget fit-out plan or virtual tour.">', s, 1)
     a = s.index('<section class="band">'); b = s.index('</section>', a) + len('</section>')
     s = s[:a] + BUD_INTRO + s[b:]
     s = s.replace('<a href="#tiles">Tiles for the builder</a>', '<a href="#diff">What changes</a><a href="#tiles">Tiles for the builder</a>', 1)
@@ -181,36 +181,43 @@ BUD_PLATES = r"""const plates = [
   ['dining', 'Dining under the double-height void', 'Table for six, one 6 ft laminate crockery sideboard, three simple pendants instead of the cascade chandelier.', 0],
   ['dining_eve', 'Dining with the lights on', 'The pendants and downlights in the evening.', 0],
   ['kitchen', 'Kitchen, looking towards the backyard', 'Same layout, laminate shutters, builder granite top, 3-burner glass hob and 60 cm chimney on the south wall, your fridge at the end of the run.', 0],
-  ['backyard', 'Backyard', 'Utensil sink under a polycarbonate cover; the dishwasher can come later.', 0],
-  ['guest', 'Guest bedroom (ground floor)', 'King box-storage bed with the head to the east, 7 ft laminate wardrobe, no false ceiling.', 0],
-  ['parents', "Master Bedroom 2 (first floor)", 'King box-storage bed with the head to the east, laminate dressing table with a mirror and stool, L-shaped wardrobes with lofts, AC included.', 0],
-  ['master', 'Master Bedroom 1', 'Queen hydraulic bed with the head to the south, two hinged laminate wardrobes (one mirror shutter), the fold-down desk by the window, AC included.', 0],
-  ['bath', 'Master Bedroom 1 toilet', 'Warm sand tiles with a sage wall behind the basin, matt anti-skid floor, builder fittings, a ready-made vanity, one fixed glass shower panel and a 15 L geyser.', 0],
+  ['backyard', 'Backyard', 'The whole yard under one MS-frame polycarbonate roof, paved; utensil sink now, the dishwasher can come later.', 0],
+  ['handwash', 'Hand-wash corner by the dining', 'A short stub wall by the kitchen with a ready-made wall-hung basin, so you face east while washing.', 0],
+  ['guest', 'Guest bedroom (ground floor)', 'King box-storage bed with the head to the east, 7 ft laminate wardrobe with a mirror door, no false ceiling.', 0],
+  ['gseat', 'Guest bedroom: the seat in the window', 'The window frame moves to the outer face and the deep reveal becomes a cushioned seat; nothing on the floor.', 0],
+  ['parents', "Master Bedroom 2 (first floor)", 'King box-storage bed with the head to the east, the dressing bay built into the wardrobe, AC included.', 0],
+  ['pseat', 'Master Bedroom 2: the seat in the window', 'The same seat in the window reveal, for morning tea.', 0],
+  ['master', 'Master Bedroom 1', 'Queen hydraulic bed with the head to the south, two hinged laminate wardrobes (one mirror shutter, one with a dressing bay), the fold-down desk by the window, AC included.', 0],
+  ['bath', 'Master Bedroom 1 toilet', 'Beige stone-look walls with a sage accent wall in the shower, builder fittings, a ready-made vanity, one fixed glass shower panel and a 15 L geyser.', 0],
+  ['gbath', 'Ground-floor toilet', 'Beige stone-look walls with a terracotta accent wall in the shower and a ready-made oak-finish vanity: the same kit as the other toilets.', 0],
+  ['pbath', 'Master Bedroom 2 toilet', 'Soft blue accent wall in the shower, grab bars, the wall heater.', 0],
+  ['bath2', 'Second-floor toilet', 'Charcoal accent wall in the shower, a ready-made vanity and a round mirror.', 0],
   ['office', 'Second-floor office and gym', 'One wall-mounted desk facing north, sofa-cum-bed, gym mirror and yoga corner.', 0],
   ['pooja', 'Pooja cabin (terrace, north-east)', 'A removable steel-and-PUF-panel cabin with a wood-look finish; a simpler laminate mandir with a CNC jaali on the east wall, so you face east while praying.', 0],
   ['pooja_out', 'Pooja cabin from the covered terrace', 'The cabin is bolted together on a raised deck and fixed to nothing, so it can be lifted out in a day.', 0],
   ['terrace', 'Terrace', 'Half under a removable canvas shade with roll-down blinds and a drying stand; the open half for plants.', 0],
+  ['stair1', 'The stair from the first-floor landing', 'Open to the landing, a wooden handrail on the builder balusters and a guard rail round the stair well.', 0],
   ['understair', 'Under-stair storage', 'One deep pull-out, the inverter bay and a laundry shelf.', 0],
 ];"""
 
 BUD_INTRO = '''<section class="band" id="diff">
   <div class="wrap">
-    <h2>The same house for about Rs 17.8 lakh</h2>
+    <h2>The same house for about Rs 19.5 lakh</h2>
     <p class="lede">The layout, room sizes, storage beds, wardrobes, removable pooja cabin, half-covered terrace and Vastu choices stay exactly as in the full version. The savings come from finishes: laminate instead of veneer, plain painted ceilings instead of false ceilings with coves, ready-made furniture, two ACs instead of five, and no decorative extras. Everything you need to move in is in the cost sheet below, with a 10% contingency.</p>
-    <table class="stack"><thead><tr><th>Item</th><th>Full version (Rs 40.0 lakh)</th><th>Budget version (Rs 17.8 lakh)</th></tr></thead><tbody>
+    <table class="stack"><thead><tr><th>Item</th><th>Full version (Rs 42.2 lakh)</th><th>Budget version (Rs 19.5 lakh)</th></tr></thead><tbody>
       <tr><td>Ceilings</td><td>Gypsum false ceilings with warm LED coves in 5 rooms</td><td>Plain painted ceilings with LED panel lights</td></tr>
       <tr><td>Joinery</td><td>BWP ply, oak veneer and acrylic, Hettich-class hardware</td><td>HDHMR or BWR ply with laminate, basic soft-close hinges</td></tr>
       <tr><td>Kitchen</td><td>Quartz top, subway backsplash, 4-burner built-in hob, 90 cm chimney, air fryer</td><td>Builder granite and dado, 3-burner glass hob, 60 cm filterless chimney</td></tr>
       <tr><td>Living</td><td>Travertine TV wall, fluted floating console, side table and lamp, console in the window corner</td><td>Painted TV wall, wall-hung laminate TV unit, one plant in the corner</td></tr>
-      <tr><td>Dining</td><td>Two lit glass crockery units + 6 ft sideboard, travertine void wall, cascade chandelier</td><td>One 6 ft laminate sideboard, three simple pendants</td></tr>
-      <tr><td>Bedrooms</td><td>Solid sheesham storage beds, wall mouldings, sconces, reading chairs, sliding wardrobe</td><td>Engineered-wood storage beds, plain walls, bedside lamps, hinged wardrobes</td></tr>
-      <tr><td>Toilets</td><td>Frameless 10 mm glass enclosures, Jaquar fitting upgrade, quartz vanity</td><td>One fixed 8 mm glass panel each, builder fittings, ready-made vanity</td></tr>
+      <tr><td>Dining</td><td>Lit glass crockery unit + 6 ft sideboard, travertine void wall, cascade chandelier, hand-wash corner</td><td>One 6 ft laminate sideboard, three simple pendants, hand-wash corner</td></tr>
+      <tr><td>Bedrooms</td><td>Solid sheesham storage beds, wall mouldings, sconces, solid-wood seats in the window reveals, sliding wardrobe</td><td>Engineered-wood storage beds, plain walls, bedside lamps, laminated seat boards in the window reveals, hinged wardrobes</td></tr>
+      <tr><td>Toilets</td><td>Frameless 10 mm glass enclosures, Jaquar fitting upgrade, wall-mounted gold mixers, oak/quartz vanity</td><td>One fixed 8 mm glass panel each, builder fittings, ready-made wall-hung vanities</td></tr>
       <tr><td>Toilet heating</td><td>25 L geyser and a splash-proof wall heater in all 4 toilets</td><td>15 L geyser in all 4 toilets, wall heater in the Master Bedroom 2 toilet only (add the others later on the same sockets)</td></tr>
-      <tr><td>Dressing</td><td>Oak-veneer dressing tables with quartz tops and backlit mirrors in both master bedrooms</td><td>Laminate dressing tables with plain mirrors and an LED strip</td></tr>
+      <tr><td>Dressing</td><td>Dressing bays built into the wardrobes of both master bedrooms: oak veneer, quartz top, lit full-width mirror</td><td>Laminate dressing bays in the wardrobes, plain mirror with an LED strip</td></tr>
       <tr><td>ACs</td><td>5 Daikin 5-star</td><td>2 Lloyd 3-star (Master Bedrooms 1 and 2); add the rest later on the same points</td></tr>
       <tr><td>Inverter</td><td>3 kVA with 3 batteries</td><td>1.5 kVA with 2 batteries (lights, fans, router, fridge)</td></tr>
-      <tr><td>Backyard and terrace</td><td>Teak pergola, dishwasher, plants (no seating); removable canvas terrace shade with blinds</td><td>MS-frame cover in the backyard, utensil sink only (dishwasher later); lighter removable terrace shade</td></tr>
-      <tr><td>Kept the same</td><td colspan="2">Marble-look 600×1200 floor tile, matt anti-skid toilet floors, full-length mirror shutters, pooja cabin on the terrace, fold-down desk, under-stair storage, BLDC fans, curtains in every room</td></tr>
+      <tr><td>Backyard and terrace</td><td>Whole backyard under a steel + multiwall polycarbonate roof, paved, dishwasher, plants (no seating); removable canvas terrace shade with blinds</td><td>Whole backyard under an MS-frame polycarbonate roof, paved, utensil sink only (dishwasher later); lighter removable terrace shade</td></tr>
+      <tr><td>Kept the same</td><td colspan="2">Marble-look 600×1200 floor tile, one toilet kit with a different accent wall in each toilet, seats built into the window reveals of the guest room and Master Bedroom 2, the hand-wash corner, corner sink in the kitchen, matt anti-skid toilet floors, full-length mirror shutters, pooja cabin on the terrace, fold-down desk, under-stair storage, BLDC fans, curtains in every room</td></tr>
     </tbody></table>
   </div>
 </section>'''
@@ -235,7 +242,8 @@ s = re.sub(r'<meta name="claude:search" content="[^"]*">',
 cfrag = open(OUT + 'costs_fragment.html').read(); ccss = open(OUT + 'costs.css').read()
 s = s.replace('@media(max-width:820px)', ccss.strip() + '\n@media(max-width:820px)', 1)
 s = s.replace('<section class="band" id="builder">', cfrag + '\n\n<section class="band" id="builder">', 1)
-s = s.replace('<a href="#builder">', '<a href="#costs">Costs</a><a href="#builder">', 1)
+s = s.replace('<section class="band" id="builder">', open(OUT + 'shop_fragment.html').read() + '\n\n<section class="band" id="builder">', 1)
+s = s.replace('<a href="#builder">', '<a href="#costs">Costs</a><a href="#shop">Where to buy</a><a href="#builder">', 1)
 
 # 8. interactive 3D model + picture zoom
 mfrag = open(D + 'model3d.html').read()
@@ -264,7 +272,7 @@ s = s.replace('@media(max-width:820px)', CSS3 + '@media(max-width:820px)', 1)
 i = s.rindex('</body>'); s = s[:i] + open(D + 'zoom.html').read() + s[i:]
 # 9. version switch line under the walkthrough title
 other = URL_FULL if BUD else URL_BUD
-lab = ('Budget version (about Rs 17.8 lakh)', 'See the full version (about Rs 40.0 lakh)') if BUD else ('Full version (about Rs 40.0 lakh)', 'See the budget version (about Rs 17.8 lakh)')
+lab = ('Budget version (about Rs 19.5 lakh)', 'See the full version (about Rs 42.2 lakh)') if BUD else ('Full version (about Rs 42.2 lakh)', 'See the budget version (about Rs 19.5 lakh)')
 sw = f'<p class="ver"><b>{lab[0]}</b>' + (f'<a href="{other}">{lab[1]}</a>' if other else '') + '</p>'
 s = s.replace('<h1>Walk through your house</h1>', '<div><h1>Walk through your house</h1>' + sw + '</div>', 1)
 

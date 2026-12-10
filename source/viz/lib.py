@@ -410,3 +410,71 @@ def model_size(aid):
         import_model(aid)  # creates one instance; caller should avoid
     _, _, mins, maxs = _model_cache[aid]
     return maxs - mins
+
+def glazed_tile_mat(name, color, tile=(0.25, 1.0), jitter=0.12, rough=0.15, grout=(0.86, 0.84, 0.80), joint_mm=2.0,
+                    axes='XZ', brick=False, flute=0, wavy=0.0, hue_jit=0.0):
+    """Procedural glazed ceramic tile (subway / kit-kat / zellige-look).
+    tile = (along first axis, along second axis) in feet. jitter = per-tile brightness spread (zellige ~0.2),
+    brick = half-tile offset on alternate rows, flute = number of vertical ribs per tile (fluted tile, 0 = flat),
+    wavy = glaze undulation (handmade look)."""
+    if name in _mats: return _mats[name]
+    m = bpy.data.materials.new(name)
+    nt = m.node_tree; nodes, links = nt.nodes, nt.links
+    bsdf = nodes['Principled BSDF']
+    tc = nodes.new('ShaderNodeTexCoord')
+    sep = nodes.new('ShaderNodeSeparateXYZ'); links.new(tc.outputs['Object'], sep.inputs[0])
+    a, b = axes[0], axes[1]
+    tx, ty = tile[0] * FT, tile[1] * FT
+    def M_(op, x, y=None):
+        n = nodes.new('ShaderNodeMath'); n.operation = op
+        for i, val in enumerate([x, y]):
+            if val is None: continue
+            if isinstance(val, (int, float)): n.inputs[i].default_value = val
+            else: links.new(val, n.inputs[i])
+        return n.outputs[0]
+    yb = M_('DIVIDE', sep.outputs[b], ty); ib = M_('FLOOR', yb)
+    xa = M_('DIVIDE', sep.outputs[a], tx)
+    if brick:
+        xa = M_('ADD', xa, M_('MULTIPLY', M_('MODULO', ib, 2.0), 0.5))
+    ia = M_('FLOOR', xa)
+    fa = M_('SUBTRACT', xa, ia); fb = M_('SUBTRACT', yb, ib)
+    comb = nodes.new('ShaderNodeCombineXYZ'); links.new(ia, comb.inputs[0]); links.new(ib, comb.inputs[1])
+    wn = nodes.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '3D'; links.new(comb.outputs[0], wn.inputs['Vector'])
+    # per-tile colour: base * (1 - jitter/2 + jitter*rand)
+    fac = M_('ADD', 1.0 - jitter / 2, M_('MULTIPLY', wn.outputs['Value'], jitter))
+    rgb = nodes.new('ShaderNodeRGB'); rgb.outputs[0].default_value = (*color, 1)
+    mul = nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1
+    links.new(rgb.outputs[0], mul.inputs[6])
+    cfac = nodes.new('ShaderNodeCombineXYZ')
+    for i in range(3): links.new(fac, cfac.inputs[i])
+    links.new(cfac.outputs[0], mul.inputs[7])
+    col = mul.outputs[2]
+    if hue_jit:
+        hs = nodes.new('ShaderNodeHueSaturation'); links.new(col, hs.inputs['Color'])
+        links.new(M_('ADD', 0.5 - hue_jit / 2, M_('MULTIPLY', wn.outputs['Color'], hue_jit)), hs.inputs['Hue']); col = hs.outputs['Color']
+    # glaze cloudiness inside each tile
+    nz = nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 3
+    links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    cl = nodes.new('ShaderNodeMix'); cl.data_type = 'RGBA'; cl.blend_type = 'MULTIPLY'
+    links.new(M_('MULTIPLY', nz.outputs['Fac'], 0.10 + wavy), cl.inputs['Factor']); links.new(col, cl.inputs[6]); cl.inputs[7].default_value = (0.82, 0.80, 0.78, 1)
+    col = cl.outputs[2]
+    ja = joint_mm / 1000 / tx; jb = joint_mm / 1000 / ty
+    g = M_('MAXIMUM', M_('LESS_THAN', fa, ja), M_('LESS_THAN', fb, jb))
+    mix = nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'
+    links.new(g, mix.inputs['Factor']); links.new(col, mix.inputs[6]); mix.inputs[7].default_value = (*grout, 1)
+    links.new(mix.outputs[2], bsdf.inputs['Base Color'])
+    links.new(M_('ADD', M_('MULTIPLY', g, 0.6), rough), bsdf.inputs['Roughness'])
+    # relief: grout recess, optional flutes, optional handmade waviness
+    h = M_('SUBTRACT', 1.0, g)
+    if flute:
+        rib = M_('ABSOLUTE', M_('SINE', M_('MULTIPLY', fa, 3.14159 * flute)))
+        h = M_('MULTIPLY', h, M_('ADD', 0.35, M_('MULTIPLY', rib, 0.65)))
+    if wavy:
+        wz = nodes.new('ShaderNodeTexNoise'); wz.inputs['Scale'].default_value = 14.0
+        links.new(tc.outputs['Object'], wz.inputs['Vector'])
+        h = M_('ADD', h, M_('MULTIPLY', wz.outputs['Fac'], wavy))
+    bp = nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.6 if flute else 0.35
+    bp.inputs['Distance'].default_value = 0.004 if flute else 0.0015
+    links.new(h, bp.inputs['Height']); links.new(bp.outputs['Normal'], bsdf.inputs['Normal'])
+    _mats[name] = m
+    return m

@@ -586,3 +586,66 @@ def bath_heater(p, w=0.30, h=0.44, d=0.10):
         B(p, 'heater_slot', -w / 2 + 0.05, w / 2 - 0.05, -d - 0.004, -d + 0.002, zz, zz + 0.014, grey)
     B(p, 'heater_dial', -0.03, 0.03, -d - 0.006, -d, h - 0.09, h - 0.05, grey, 0.01, 2)
     return p
+
+def window_seat(p, w, d, body=None, cushion=None, h=0.42, pillows=None, drawers=2):
+    """Built-in window seat under a low-sill window: ply box with deep drawers, a thick seat cushion,
+    back cushions leaning on the window reveal. Local -Y = front (room side), +Y = window wall."""
+    M = P(); body = body or M['oak']; cushion = cushion or M['linen']
+    x0, x1, y0, y1 = -w / 2, w / 2, -d / 2, d / 2
+    B(p, 'ws_plinth', x0 + 0.02, x1 - 0.02, y0 + 0.06, y1, 0.0, 0.08, mat('plinth_dark', (0.25, 0.22, 0.19), 0.6), 0.003, 1)
+    B(p, 'ws_box', x0, x1, y0, y1, 0.08, h, body, 0.004, 2)
+    for k in range(drawers):
+        a = x0 + k * w / drawers + 0.006; b = x0 + (k + 1) * w / drawers - 0.006
+        B(p, 'ws_drawer', a, b, y0 - 0.012, y0, 0.10, h - 0.02, body, 0.004, 2)
+        B(p, 'ws_pull', (a + b) / 2 - 0.09, (a + b) / 2 + 0.09, y0 - 0.03, y0 - 0.012, h - 0.09, h - 0.075, M['brass'], 0.002, 1)
+    B(p, 'ws_cushion', x0 + 0.01, x1 - 0.01, y0 + 0.01, y1 - 0.01, h, h + 0.09, cushion, 0.035, 5)
+    pillows = pillows or [M['sage'], M['camel'], M['sage']]
+    n = len(pillows)
+    for i, pm in enumerate(pillows):
+        cx = x0 + w * (i + 0.5) / n
+        o = B(p, 'ws_pillow', cx - 0.21, cx + 0.21, y1 - 0.16, y1 - 0.02, h + 0.09, h + 0.50, pm, 0.06, 6)
+        o.rotation_euler = (math.radians(-10), 0, 0)
+    return p
+
+def wardrobe_dresser(p, w, d=0.60, h=2.85, body=None, door_w=0.50, loft=0.55, niche_w=0.85, niche_at='center'):
+    """Wardrobe run with a built-in dressing bay: floating drawer band + stone top at 0.76 m, full-width mirror with
+    LED surround, a closed cabinet above the bay, and a stool that tucks under. Front at -Y."""
+    M = P(); body = body or M['cab_ivory']
+    y0, y1 = -d / 2, d / 2
+    if niche_at == 'center':
+        nx0 = -niche_w / 2
+        sides = [(-w / 2, nx0), (niche_w / 2, w / 2)]
+    elif niche_at == 'left':
+        nx0 = -w / 2
+        sides = [(-w / 2 + niche_w, w / 2)]
+    else:
+        nx0 = w / 2 - niche_w
+        sides = [(-w / 2, w / 2 - niche_w)]
+    nx1 = nx0 + niche_w
+    for (a, b) in sides:                       # ordinary wardrobe sections either side
+        sp = bpy.data.objects.new('wd_part', None); link(sp); sp.parent = p; sp.location = ((a + b) / 2, 0, 0)
+        wardrobe(sp, b - a, d, h, body=body, door_w=door_w, loft=loft)
+    split = h - loft if loft > 0.05 else h
+    ztop = 1.98                                # underside of the cabinet above the bay
+    B(p, 'dz_back', nx0, nx1, y1 - 0.02, y1, 0.0, h, body)
+    for x in (nx0, nx1 - 0.018):
+        B(p, 'dz_side', x, x + 0.018, y0 + 0.02, y1, 0.0, h, body)
+    B(p, 'dz_ceiling', nx0, nx1, y0 + 0.02, y1, ztop, ztop + 0.02, body)
+    shaker_door(p, nx0 + 0.02, nx1 - 0.02, ztop + 0.03, split - 0.004, y0, body, handle=False)
+    if loft > 0.05: shaker_door(p, nx0 + 0.02, nx1 - 0.02, split + 0.004, h - 0.01, y0, body, handle=False)
+    # drawer band + top (shallower than the wardrobe so it reads as a dressing counter)
+    dy = y0 + 0.12
+    B(p, 'dz_body', nx0 + 0.018, nx1 - 0.018, dy, y1 - 0.02, 0.58, 0.74, body, 0.004, 2)
+    B(p, 'dz_top', nx0 + 0.018, nx1 - 0.018, dy - 0.01, y1 - 0.02, 0.74, 0.765, M['quartz'], 0.003, 2)
+    for k in range(2):
+        a = nx0 + 0.02 + k * (niche_w - 0.04) / 2; b = a + (niche_w - 0.04) / 2
+        B(p, 'dz_drawer', a + 0.004, b - 0.004, dy - 0.012, dy, 0.595, 0.725, body, 0.003, 2)
+        B(p, 'dz_pull', (a + b) / 2 - 0.06, (a + b) / 2 + 0.06, dy - 0.024, dy - 0.012, 0.70, 0.71, M['brass'])
+    mir = mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0)
+    B(p, 'dz_mirror', nx0 + 0.05, nx1 - 0.05, y1 - 0.03, y1 - 0.02, 0.80, ztop - 0.08, mir)
+    B(p, 'dz_glow', nx0 + 0.03, nx1 - 0.03, y1 - 0.019, y1 - 0.015, 0.79, ztop - 0.07, emit_mat('led_warm', (1.0, 0.78, 0.5), 18))
+    B(p, 'dz_strip', nx0 + 0.03, nx1 - 0.03, y0 + 0.06, y0 + 0.08, ztop - 0.012, ztop - 0.004, emit_mat('led_warm', (1.0, 0.78, 0.5), 25))
+    sp = bpy.data.objects.new('dz_stool', None); link(sp); sp.parent = p
+    sp.location = ((nx0 + nx1) / 2, y0 + 0.05, 0)
+    pouf(sp, r=0.18, h=0.44, fab=M['camel'])
+    return p

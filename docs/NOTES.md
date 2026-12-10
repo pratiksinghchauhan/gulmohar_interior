@@ -90,3 +90,23 @@
   for both versions after R4DONE; ends PJDONE.
 - Costs: cabin 85k + deck 40 sq ft @450 + door 18k (full) -> 39,96,899; budget cabin 48k + deck @300 + door 9k -> 17,75,440.
 - GLBs re-exported + uploaded: full /_blob/c5c35bdabb5f346f21f6889d4c703d59, budget /_blob/bb185320db41a0ba0ab10e4b6079bb00.
+
+## Round 5 (Dec 10): user list
+1. Toilets monotonous (white) -> a scheme per toilet (bath_mats/BATH_SCHEMES in house.py, glazed_tile_mat in lib.py): GF terracotta+travertine/cotto floor; MB2 blue+travertine; MB1 sage fluted+statuario/terrazzo floor; 2F charcoal+woodlook+concrete/dark floor. Wall-hung vanities everywhere, round/arch/LED mirrors, towel bars, lit niches, brass trim at 7 ft, rain heads, glass panels.
+2. Weird plant growths -> all shrub/fern/pachira removed; potted_plant models only; island trees moved far out; GLB gets simple pot+sphere stand-ins (export_glb step 0).
+3. Dimensions audit -> window seats (furn.window_seat) in guest, MB2, MB1 instead of bench/armchair/reading chair; dining table + coffee table + office sofabed moved for clearances.
+4. "Parents" -> Master Bedroom 2 in all visible text (internal keys unchanged).
+5. Product links -> shop.py writes site*/shop_fragment.html ("Where to buy" section). Costs updated: full ~Rs 41.0 L, budget ~Rs 18.4 L.
+
+## Round 6 (user feedback + kitchen follow-up)
+1. Guest mirror: wardrobe mirror_idx=(2,). Seats: window(seat=dict) puts the frame at the outer face and makes the reveal the seat (board + 4" nosing, cushion, bolsters); guest + MB2; loose window_seat boxes removed; side_curtains() stacks curtains clear.
+2. Stairs: railing rewritten (nosing-line handrail via rail_seg quaternion, balusters per tread, newels); lounge_stair wall removed; guard() rails on the 1F pocket edge and the 2F stair well; 2F deck over the hole removed; 2F opening moved to v 14.3-17.3 (d_terr glass door).
+3. Backyard fully covered: steel ledger at 2.90 m, 3 posts on the rear wall, rafters, polycarb roof slope (rot -sl), paved; drying rack dropped.
+4. Doors: mas_lintel above d_mas (was a gap); doors d_t1, d_t3 added; casing/jamb on every door (casing=False for glass/pooja).
+5. MB1: no window seat, no dressing table; dressing moved into wardrobe_dresser (furn.py) in MB1 7'9" (centre) and MB2 4'1" (left) wardrobes.
+6. Toilets: one kit (travertine base walls, bath_floor, oak vanity, round mirror) + one accent wall (shower) each: terracotta/blue/sage/charcoal.
+7. Office: 4 downlights + fill area + cove max(on,0.8); exposure still 1.4, pano 1.5.
+8. Kitchen: sink_at=w/2-0.37 (corner under the window), microwave in the pantry. Dining: wash_stub wall u17.3-19.55 v13.3-13.65, handwash basin facing east; crockery unit 10.6-13.1 removed, sideboard 13.75-19.1.
+- New stills: gseat, pseat, stair1, handwash. run_r6.sh / x/r6log.txt / x/r6.stamp.
+- NB export_glb.py needs the OUT path as last arg (running it without one overwrites the script).
+- Costs: full 42,15,447; budget 19,49,405.

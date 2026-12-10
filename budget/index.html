@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Villament Interiors, Budget</title>
-<meta name="claude:search" content="The budget version of a villament interior design folio: a 360-degree room-by-room walkthrough, a rotatable 3D model of each floor, photoreal renders, furnished plans and a complete room-by-room cost sheet for about 17.8 lakh rupees. Laminate joinery, plain ceilings, ready-made furniture. Also called a budget fit-out plan or virtual tour.">
+<meta name="claude:search" content="The budget version of a villament interior design folio: a 360-degree room-by-room walkthrough, a rotatable 3D model of each floor, photoreal renders, furnished plans and a complete room-by-room cost sheet for about 19.5 lakh rupees. Laminate joinery, plain ceilings, ready-made furniture. Also called a budget fit-out plan or virtual tour.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500;600&display=swap">
@@ -146,7 +146,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <section class="tour" id="walk" aria-label="3D walkthrough">
   <div class="tourbar">
-    <div><h1>Walk through your house</h1><p class="ver"><b>Budget version (about Rs 17.8 lakh)</b><a href="https://claude.ai/artifact/MoBReHDPN3A8jUqP8zn8aP">See the full version (about Rs 40.0 lakh)</a></p></div>
+    <div><h1>Walk through your house</h1><p class="ver"><b>Budget version (about Rs 19.5 lakh)</b><a href="https://claude.ai/artifact/MoBReHDPN3A8jUqP8zn8aP">See the full version (about Rs 42.2 lakh)</a></p></div>
     <div class="tabs" role="tablist" aria-label="Floor">
       <button type="button" class="tab" data-fl="0" id="tab0">Ground</button>
       <button type="button" class="tab" data-fl="1" id="tab1">First</button>
@@ -176,7 +176,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <p class="lede">The roof and upper floors lifted off and the walls cut at about 5'9", so you can see every room, how the furniture sits and how the rooms connect.</p>
     <div class="cuts">
       <figure class="plate wide"><img loading="lazy" src="tour/cut_0.jpg" alt="3D cutaway of the ground floor"><figcaption><b>Ground floor</b><span>Backyard and wet kitchen (left), kitchen, guest room, stairs with under-stair storage, dining under the void, living room with the TV wall, toilet and car parking (right).</span></figcaption></figure>
-      <figure class="plate wide"><img loading="lazy" src="tour/cut_1.jpg" alt="3D cutaway of the first floor"><figcaption><b>First floor</b><span>Parents' bedroom with toilet and dressing (left), landing at the void, master bedroom with its toilet and balcony (right).</span></figcaption></figure>
+      <figure class="plate wide"><img loading="lazy" src="tour/cut_1.jpg" alt="3D cutaway of the first floor"><figcaption><b>First floor</b><span>Master Bedroom 2 with its toilet and dressing (left), landing at the void, Master Bedroom 1 with its toilet and balcony (right).</span></figcaption></figure>
       <figure class="plate wide"><img loading="lazy" src="tour/cut_2.jpg" alt="3D cutaway of the second floor and terrace"><figcaption><b>Second floor and terrace</b><span>Office and gym with toilet and walk-in store (left), skylight over the void, pooja room and the half-covered terrace (right).</span></figcaption></figure>
     </div>
   </div>
@@ -195,7 +195,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </div>
       <div class="m3stage" id="m3stage"><button type="button" class="fsbtn" data-fs="m3fs" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
         <div class="m3load" id="m3load">
-          <button type="button" class="btn pri" id="m3go">Load the 3D model (12 MB)</button>
+          <button type="button" class="btn pri" id="m3go">Load the 3D model (8 MB)</button>
           <div class="m3prog" hidden><div id="m3bar"></div></div>
           <p class="sm" id="m3msg">Best on Wi-Fi. It loads once and then works smoothly.</p>
         </div>
@@ -216,7 +216,7 @@ let renderer, scene, camera, controls, groups = {}, level = 0, need = true;
 async function fetchProgress(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  const total = +r.headers.get('Content-Length') || 12562672;
+  const total = +r.headers.get('Content-Length') || 8520068;
   const rd = r.body.getReader(); const parts = []; let got = 0;
   for (;;) {
     const { done, value } = await rd.read(); if (done) break;
@@ -254,7 +254,7 @@ function size() {
 async function start() {
   $('m3go').hidden = true; document.querySelector('.m3prog').hidden = false;
   try {
-    const buf = await fetchProgress('/_blob/bb185320db41a0ba0ab10e4b6079bb00');
+    const buf = await fetchProgress('/_blob/81d479b066b4fb9294801890dd48552a');
     $('m3msg').textContent = 'Building the model…';
     const gltf = await new Promise((ok, no) => new GLTFLoader().parse(buf, '', ok, no));
     renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -292,28 +292,28 @@ $('m3reset').addEventListener('click', () => renderer && frame(level));
 
 <section class="band" id="diff">
   <div class="wrap">
-    <h2>The same house for about Rs 17.8 lakh</h2>
+    <h2>The same house for about Rs 19.5 lakh</h2>
     <p class="lede">The layout, room sizes, storage beds, wardrobes, removable pooja cabin, half-covered terrace and Vastu choices stay exactly as in the full version. The savings come from finishes: laminate instead of veneer, plain painted ceilings instead of false ceilings with coves, ready-made furniture, two ACs instead of five, and no decorative extras. Everything you need to move in is in the cost sheet below, with a 10% contingency.</p>
-    <table class="stack"><thead><tr><th>Item</th><th>Full version (Rs 40.0 lakh)</th><th>Budget version (Rs 17.8 lakh)</th></tr></thead><tbody>
+    <table class="stack"><thead><tr><th>Item</th><th>Full version (Rs 42.2 lakh)</th><th>Budget version (Rs 19.5 lakh)</th></tr></thead><tbody>
       <tr><td>Ceilings</td><td>Gypsum false ceilings with warm LED coves in 5 rooms</td><td>Plain painted ceilings with LED panel lights</td></tr>
       <tr><td>Joinery</td><td>BWP ply, oak veneer and acrylic, Hettich-class hardware</td><td>HDHMR or BWR ply with laminate, basic soft-close hinges</td></tr>
       <tr><td>Kitchen</td><td>Quartz top, subway backsplash, 4-burner built-in hob, 90 cm chimney, air fryer</td><td>Builder granite and dado, 3-burner glass hob, 60 cm filterless chimney</td></tr>
       <tr><td>Living</td><td>Travertine TV wall, fluted floating console, side table and lamp, console in the window corner</td><td>Painted TV wall, wall-hung laminate TV unit, one plant in the corner</td></tr>
-      <tr><td>Dining</td><td>Two lit glass crockery units + 6 ft sideboard, travertine void wall, cascade chandelier</td><td>One 6 ft laminate sideboard, three simple pendants</td></tr>
-      <tr><td>Bedrooms</td><td>Solid sheesham storage beds, wall mouldings, sconces, reading chairs, sliding wardrobe</td><td>Engineered-wood storage beds, plain walls, bedside lamps, hinged wardrobes</td></tr>
-      <tr><td>Toilets</td><td>Frameless 10 mm glass enclosures, Jaquar fitting upgrade, quartz vanity</td><td>One fixed 8 mm glass panel each, builder fittings, ready-made vanity</td></tr>
+      <tr><td>Dining</td><td>Lit glass crockery unit + 6 ft sideboard, travertine void wall, cascade chandelier, hand-wash corner</td><td>One 6 ft laminate sideboard, three simple pendants, hand-wash corner</td></tr>
+      <tr><td>Bedrooms</td><td>Solid sheesham storage beds, wall mouldings, sconces, solid-wood seats in the window reveals, sliding wardrobe</td><td>Engineered-wood storage beds, plain walls, bedside lamps, laminated seat boards in the window reveals, hinged wardrobes</td></tr>
+      <tr><td>Toilets</td><td>Frameless 10 mm glass enclosures, Jaquar fitting upgrade, wall-mounted gold mixers, oak/quartz vanity</td><td>One fixed 8 mm glass panel each, builder fittings, ready-made wall-hung vanities</td></tr>
       <tr><td>Toilet heating</td><td>25 L geyser and a splash-proof wall heater in all 4 toilets</td><td>15 L geyser in all 4 toilets, wall heater in the Master Bedroom 2 toilet only (add the others later on the same sockets)</td></tr>
-      <tr><td>Dressing</td><td>Oak-veneer dressing tables with quartz tops and backlit mirrors in both master bedrooms</td><td>Laminate dressing tables with plain mirrors and an LED strip</td></tr>
+      <tr><td>Dressing</td><td>Dressing bays built into the wardrobes of both master bedrooms: oak veneer, quartz top, lit full-width mirror</td><td>Laminate dressing bays in the wardrobes, plain mirror with an LED strip</td></tr>
       <tr><td>ACs</td><td>5 Daikin 5-star</td><td>2 Lloyd 3-star (Master Bedrooms 1 and 2); add the rest later on the same points</td></tr>
       <tr><td>Inverter</td><td>3 kVA with 3 batteries</td><td>1.5 kVA with 2 batteries (lights, fans, router, fridge)</td></tr>
-      <tr><td>Backyard and terrace</td><td>Teak pergola, dishwasher, plants (no seating); removable canvas terrace shade with blinds</td><td>MS-frame cover in the backyard, utensil sink only (dishwasher later); lighter removable terrace shade</td></tr>
-      <tr><td>Kept the same</td><td colspan="2">Marble-look 600×1200 floor tile, matt anti-skid toilet floors, full-length mirror shutters, pooja cabin on the terrace, fold-down desk, under-stair storage, BLDC fans, curtains in every room</td></tr>
+      <tr><td>Backyard and terrace</td><td>Whole backyard under a steel + multiwall polycarbonate roof, paved, dishwasher, plants (no seating); removable canvas terrace shade with blinds</td><td>Whole backyard under an MS-frame polycarbonate roof, paved, utensil sink only (dishwasher later); lighter removable terrace shade</td></tr>
+      <tr><td>Kept the same</td><td colspan="2">Marble-look 600×1200 floor tile, one toilet kit with a different accent wall in each toilet, seats built into the window reveals of the guest room and Master Bedroom 2, the hand-wash corner, corner sink in the kitchen, matt anti-skid toilet floors, full-length mirror shutters, pooja cabin on the terrace, fold-down desk, under-stair storage, BLDC fans, curtains in every room</td></tr>
     </tbody></table>
   </div>
 </section>
 
 <nav aria-label="Sections"><div class="scroll">
-  <a href="#walk">Walkthrough</a><a href="#cutaways">Floors in 3D</a><a href="#model3d">3D model</a><a href="#diff">What changes</a><a href="#tiles">Tiles for the builder</a><a href="#renders">Renders</a><a href="#plans">Plans</a><a href="#rooms">Room by room</a><a href="#storage">Storage</a><a href="#power">Inverter and under-stair</a><a href="#vastu">Vastu</a><a href="#costs">Costs</a><a href="#builder">Builder checklist</a><a href="#questions">Open questions</a>
+  <a href="#walk">Walkthrough</a><a href="#cutaways">Floors in 3D</a><a href="#model3d">3D model</a><a href="#diff">What changes</a><a href="#tiles">Tiles for the builder</a><a href="#renders">Renders</a><a href="#plans">Plans</a><a href="#rooms">Room by room</a><a href="#storage">Storage</a><a href="#power">Inverter and under-stair</a><a href="#vastu">Vastu</a><a href="#costs">Costs</a><a href="#shop">Where to buy</a><a href="#builder">Builder checklist</a><a href="#questions">Open questions</a>
 </div></nav>
 
 <section class="band" id="tiles">
@@ -327,13 +327,13 @@ $('m3reset').addEventListener('click', () => renderer && frame(level));
         <tr><td><b>Living, dining, kitchen, guest, under-stair floor, all bedrooms, dressing, landing, passages, office, walk-in</b></td><td>Glazed vitrified (GVT), warm ivory marble-look, soft grey-beige veining, no strong pink or green</td><td>600×1200 mm, satin or matte (not high gloss)</td><td>Long side east–west, straight stack, 2 mm joints, epoxy grout matched to tile, levelling clips, no thresholds between rooms</td><td class="n">≈1,250</td><td class="n">≈1,375 (≈178 tiles) +20 tiles for skirting</td></tr>
         <tr><td><b>Skirting</b></td><td>Cut from the floor tile</td><td>100 mm high</td><td>Flush, polished edge up</td><td class="n">≈450 rft</td><td class="n">included above</td></tr>
         <tr><td><b>4 toilets, floor</b></td><td>Anti-skid matt greige stone-look porcelain (no gloss, so a wet floor stays grippy)</td><td>600×600 mm, matte, R11 or better</td><td>Slope to drain, 10–15 mm step-down with stone threshold at door</td><td class="n">≈156</td><td class="n">≈172 (≈45 tiles)</td></tr>
-        <tr><td><b>4 toilets, walls to 7 ft</b></td><td>Large-format warm sand stone-look (not white), plus sage-green glazed subway tile on the wall behind the basin</td><td>600×1200 mm, matte or satin, laid vertical</td><td>Joints aligned with floor joints; shower niche in each</td><td class="n">≈650</td><td class="n">≈715 (≈93 tiles)</td></tr>
+        <tr><td><b>4 toilets, walls to 7 ft</b></td><td>One kit for all four toilets (never plain white): warm travertine-look matt on every wall, plus ONE accent wall, the shower wall, in a colour from the house palette: <b>GF</b> terracotta gloss subway; <b>Master Bedroom 2</b> soft blue subway; <b>Master Bedroom 1</b> sage fluted; <b>2F</b> charcoal matt. Same floor, vanity, mirror and brass in all four</td><td>Base 600×1200 matt; accent tiles 75×300 subway or fluted, 600×1200 charcoal (see Where to buy)</td><td>Brass tile trim at 7 ft; a lit niche in each shower; joints aligned with floor joints</td><td class="n">≈650</td><td class="n">≈715 (≈93 tiles)</td></tr>
         <tr><td><b>Kitchen backsplash + backyard wet kitchen</b></td><td>Warm-white gloss subway</td><td>75×300 mm, glossy</td><td>Horizontal stack, full height counter to wall cabinets</td><td class="n">≈45</td><td class="n">≈52 (≈215 tiles)</td></tr>
         <tr><td><b>Balcony + terrace</b></td><td>Wood-look outdoor porcelain, light honey oak</td><td>200×1200 mm, anti-skid R11</td><td>Planks east–west, slope to outlets</td><td class="n">≈355</td><td class="n">≈390 (≈152 planks)</td></tr>
         <tr><td><b>Car parking</b></td><td>Heavy-duty anti-skid parking tile, mid grey, or flamed grey granite</td><td>600×600 mm, 12 mm+ (or 20 mm outdoor)</td><td>Fall to the road, no gap at the gate</td><td class="n">≈135</td><td class="n">≈150</td></tr>
         <tr><td><b>Stairs (2 flights per floor, GF to 2F)</b></td><td>Light ivory or beige granite, leathered or honed (not mirror polish)</td><td>18 mm single-piece treads ≈3'8"×1'1" with rounded nosing</td><td>28 treads, 28 risers, 2 landings; two anti-slip grooves per tread</td><td class="n">28 + 28</td><td class="n">+2 spare treads</td></tr>
         <tr><td><b>Feature walls (optional)</b></td><td>Travertine-look matte porcelain</td><td>600×1200 mm, matte</td><td>TV wall full height; dining void wall to the skylight</td><td class="n">≈440</td><td class="n">≈480</td></tr>
-        <tr><td><b>Backyard covered area + garden path</b></td><td>Outdoor anti-skid stone-look, or Kota stone</td><td>600×600 mm</td><td>Stepping stones through grass</td><td class="n">≈60</td><td class="n">≈70</td></tr>
+        <tr><td><b>Backyard (now fully covered and paved)</b></td><td>Outdoor anti-skid stone-look, or Kota stone</td><td>600×600 mm</td><td>Whole yard, fall of 1:100 to a drain along the rear wall</td><td class="n">≈150</td><td class="n">≈165</td></tr>
       </tbody>
     </table>
     </div>
@@ -372,7 +372,7 @@ $('m3reset').addEventListener('click', () => renderer && frame(level));
 
 <section class="band sagebar" id="storage">
   <div class="wrap">
-    <h2>Storage: about 40 ft of wardrobes, three storage beds, two crockery walls</h2>
+    <h2>Storage: about 40 ft of wardrobes, three storage beds, a crockery wall</h2>
     <div class="scroll">
     <table class="stack">
       <thead><tr><th>Where</th><th>What</th><th class="n">Run</th><th>Holds</th></tr></thead>
@@ -424,46 +424,49 @@ $('m3reset').addEventListener('click', () => renderer && frame(level));
 <h2>What the budget version costs, room by room</h2>
 <p class="lede">All prices in rupees including GST, from Indian retailer listings and 2026 rate guides (checked December 2026). Carpentry is priced at basic Siliguri/Kolkata rates for HDHMR or BWR plywood with laminate. Everything you need to move in is included: kitchen appliances, inverter, two ACs, curtains, lights, transport and a 10% contingency. Prices move every week, so use this as a budget, not a quote.</p>
 <div class="costsum">
-<div><span>Interiors total</span><b>Rs 17.75 lakh</b><small>includes 10% contingency (Rs 1,61,404)</small></div>
-<div><span>Without the 2 ACs</span><b>Rs 16.80 lakh</b><small>if you add ACs later</small></div>
-<div><span>Biggest spends</span><b style="font-size:20px">Whole house, Kitchen, Master Bedroom 1 (1F)</b><small>Rs 4.10 lakh · Rs 1.96 lakh · Rs 1.81 lakh</small></div>
+<div><span>Interiors total</span><b>Rs 19.49 lakh</b><small>includes 10% contingency (Rs 1,77,219)</small></div>
+<div><span>Without the 2 ACs</span><b>Rs 18.54 lakh</b><small>if you add ACs later</small></div>
+<div><span>Biggest spends</span><b style="font-size:20px">Whole house, Kitchen, Master Bedroom 1 (1F)</b><small>Rs 4.72 lakh · Rs 1.99 lakh · Rs 1.78 lakh</small></div>
 </div>
 <table class="stack costtab"><thead><tr><th>Room</th><th class="r">Items</th><th class="r">Cost</th><th class="r">Share</th></tr></thead><tbody>
-<tr><td><a href="#c-whole-house">Whole house</a></td><td class="r">15</td><td class="r">Rs 4,10,435</td><td class="r">25.4%</td></tr>
-<tr><td><a href="#c-living">Living</a></td><td class="r">8</td><td class="r">Rs 75,747</td><td class="r">4.7%</td></tr>
-<tr><td><a href="#c-dining">Dining</a></td><td class="r">4</td><td class="r">Rs 69,000</td><td class="r">4.3%</td></tr>
-<tr><td><a href="#c-kitchen">Kitchen</a></td><td class="r">9</td><td class="r">Rs 1,96,479</td><td class="r">12.2%</td></tr>
-<tr><td><a href="#c-backyard-wet-kitchen">Backyard wet kitchen</a></td><td class="r">3</td><td class="r">Rs 60,600</td><td class="r">3.8%</td></tr>
-<tr><td><a href="#c-under-stair--laundry">Under-stair + laundry</a></td><td class="r">2</td><td class="r">Rs 30,000</td><td class="r">1.9%</td></tr>
-<tr><td><a href="#c-guest-bedroom-gf">Guest bedroom (GF)</a></td><td class="r">5</td><td class="r">Rs 92,300</td><td class="r">5.7%</td></tr>
-<tr><td><a href="#c-guest-toilet-gf">Guest toilet (GF)</a></td><td class="r">3</td><td class="r">Rs 20,450</td><td class="r">1.3%</td></tr>
-<tr><td><a href="#c-master-bedroom-2-1f">Master Bedroom 2 (1F)</a></td><td class="r">8</td><td class="r">Rs 1,40,600</td><td class="r">8.7%</td></tr>
-<tr><td><a href="#c-master-bedroom-2-toilet-1f">Master Bedroom 2 toilet (1F)</a></td><td class="r">4</td><td class="r">Rs 25,450</td><td class="r">1.6%</td></tr>
-<tr><td><a href="#c-master-bedroom-1-1f">Master Bedroom 1 (1F)</a></td><td class="r">8</td><td class="r">Rs 1,80,600</td><td class="r">11.2%</td></tr>
-<tr><td><a href="#c-master-bedroom-1-toilet-1f">Master Bedroom 1 toilet (1F)</a></td><td class="r">4</td><td class="r">Rs 35,400</td><td class="r">2.2%</td></tr>
+<tr><td><a href="#c-whole-house">Whole house</a></td><td class="r">18</td><td class="r">Rs 4,72,435</td><td class="r">26.7%</td></tr>
+<tr><td><a href="#c-living">Living</a></td><td class="r">8</td><td class="r">Rs 75,747</td><td class="r">4.3%</td></tr>
+<tr><td><a href="#c-dining">Dining</a></td><td class="r">5</td><td class="r">Rs 91,000</td><td class="r">5.1%</td></tr>
+<tr><td><a href="#c-kitchen">Kitchen</a></td><td class="r">10</td><td class="r">Rs 1,99,479</td><td class="r">11.3%</td></tr>
+<tr><td><a href="#c-backyard-wet-kitchen">Backyard wet kitchen</a></td><td class="r">4</td><td class="r">Rs 97,750</td><td class="r">5.5%</td></tr>
+<tr><td><a href="#c-under-stair--laundry">Under-stair + laundry</a></td><td class="r">2</td><td class="r">Rs 30,000</td><td class="r">1.7%</td></tr>
+<tr><td><a href="#c-guest-bedroom-gf">Guest bedroom (GF)</a></td><td class="r">7</td><td class="r">Rs 1,03,300</td><td class="r">5.8%</td></tr>
+<tr><td><a href="#c-guest-toilet-gf">Guest toilet (GF)</a></td><td class="r">4</td><td class="r">Rs 29,450</td><td class="r">1.7%</td></tr>
+<tr><td><a href="#c-master-bedroom-2-1f">Master Bedroom 2 (1F)</a></td><td class="r">8</td><td class="r">Rs 1,39,100</td><td class="r">7.8%</td></tr>
+<tr><td><a href="#c-master-bedroom-2-toilet-1f">Master Bedroom 2 toilet (1F)</a></td><td class="r">5</td><td class="r">Rs 34,450</td><td class="r">1.9%</td></tr>
+<tr><td><a href="#c-master-bedroom-1-1f">Master Bedroom 1 (1F)</a></td><td class="r">8</td><td class="r">Rs 1,77,600</td><td class="r">10.0%</td></tr>
+<tr><td><a href="#c-master-bedroom-1-toilet-1f">Master Bedroom 1 toilet (1F)</a></td><td class="r">4</td><td class="r">Rs 35,400</td><td class="r">2.0%</td></tr>
 <tr><td><a href="#c-balcony-1f">Balcony (1F)</a></td><td class="r">2</td><td class="r">Rs 8,000</td><td class="r">0.5%</td></tr>
-<tr><td><a href="#c-office--gym-2f">Office + gym (2F)</a></td><td class="r">6</td><td class="r">Rs 47,400</td><td class="r">2.9%</td></tr>
-<tr><td><a href="#c-toilet-2f">Toilet (2F)</a></td><td class="r">3</td><td class="r">Rs 19,950</td><td class="r">1.2%</td></tr>
-<tr><td><a href="#c-walk-in-store-2f">Walk-in store (2F)</a></td><td class="r">1</td><td class="r">Rs 15,000</td><td class="r">0.9%</td></tr>
-<tr><td><a href="#c-terrace">Terrace</a></td><td class="r">6</td><td class="r">Rs 74,625</td><td class="r">4.6%</td></tr>
-<tr><td><a href="#c-pooja-cabin-terrace,-north-east">Pooja cabin (terrace, north-east)</a></td><td class="r">6</td><td class="r">Rs 1,08,000</td><td class="r">6.7%</td></tr>
+<tr><td><a href="#c-office--gym-2f">Office + gym (2F)</a></td><td class="r">6</td><td class="r">Rs 47,400</td><td class="r">2.7%</td></tr>
+<tr><td><a href="#c-toilet-2f">Toilet (2F)</a></td><td class="r">4</td><td class="r">Rs 29,450</td><td class="r">1.7%</td></tr>
+<tr><td><a href="#c-walk-in-store-2f">Walk-in store (2F)</a></td><td class="r">1</td><td class="r">Rs 15,000</td><td class="r">0.8%</td></tr>
+<tr><td><a href="#c-terrace">Terrace</a></td><td class="r">6</td><td class="r">Rs 74,625</td><td class="r">4.2%</td></tr>
+<tr><td><a href="#c-pooja-cabin-terrace,-north-east">Pooja cabin (terrace, north-east)</a></td><td class="r">6</td><td class="r">Rs 1,08,000</td><td class="r">6.1%</td></tr>
 <tr><td><a href="#c-parking">Parking</a></td><td class="r">1</td><td class="r">Rs 4,000</td><td class="r">0.2%</td></tr>
-<tr class="tot"><td>Subtotal</td><td></td><td class="r">Rs 16,14,036</td><td></td></tr>
-<tr><td>Contingency 10% (transport, breakage, price changes)</td><td></td><td class="r">Rs 1,61,404</td><td></td></tr>
-<tr class="tot"><td>Total</td><td></td><td class="r">Rs 17,75,440</td><td></td></tr></tbody></table>
+<tr class="tot"><td>Subtotal</td><td></td><td class="r">Rs 17,72,186</td><td></td></tr>
+<tr><td>Contingency 10% (transport, breakage, price changes)</td><td></td><td class="r">Rs 1,77,219</td><td></td></tr>
+<tr class="tot"><td>Total</td><td></td><td class="r">Rs 19,49,405</td><td></td></tr></tbody></table>
 <div class="note act" style="margin-top:22px"><b>Measure what you already own:</b> the fridge slot at the end of the hob run is 2'4" (70 cm) wide and the laundry slot under the stairs is 2'2" wide. A side-by-side or French-door fridge (about 91 cm) will not fit; tell me the width of your fridge and washing machine and I will adjust the joinery around them.</div>
 <h3 style="margin-top:34px">Line items</h3><p>Tap a room to open it. <span class="tag">listed price</span> is a live retailer price, <span class="tag">market rate</span> is a 2026 per-sq-ft rate times your measured quantity, and <span class="tag">estimate</span> is my figure for a comparable product.</p>
-<details class="croom" id="c-whole-house"><summary><span>Whole house</span><b>Rs 4,10,435</b></summary>
+<details class="croom" id="c-whole-house"><summary><span>Whole house</span><b>Rs 4,72,435</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>Floor tile upgrade</td><td>Kajaria/Somany 600x1200 satin marble-look GVT; you pay the difference over the builder&#x27;s basic 2x2 (kept: it is the cheapest way to make the house look premium)</td><td class="r">1375 sq ft</td><td class="r">Rs 45</td><td class="r">Rs 61,875</td><td><a href="https://m.indiamart.com/impcat/glazed-vitrified-tiles.html" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Anti-skid toilet floor tiles</td><td>600x600 matt anti-skid (R11) greige in all 4 toilets; the builder spec says anti-skid, insist on R11 matt, not glossy. Small upgrade over the builder rate, incl. 8% wastage</td><td class="r">170 sq ft</td><td class="r">Rs 20</td><td class="r">Rs 3,400</td><td><a href="https://m.indiamart.com/impcat/glazed-vitrified-tiles.html" target="_blank" rel="noopener">estimate</a></td></tr>
-<tr><td>Sage accent tile (toilets)</td><td>Glazed subway tile on the basin wall of each toilet, extra over the builder tile</td><td class="r">180 sq ft</td><td class="r">Rs 90</td><td class="r">Rs 16,200</td><td>estimate</td></tr>
+<tr><td>Accent wall tiles (toilets)</td><td>One accent wall per toilet, the shower wall: terracotta-look (GF), soft blue (MB2), sage (MB1), charcoal (2F); extra over the builder tile</td><td class="r">200 sq ft</td><td class="r">Rs 100</td><td class="r">Rs 20,000</td><td><a href="https://m.indiamart.com/impcat/glazed-vitrified-tiles.html" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Stone-look base wall tiles (toilets)</td><td>Same warm matt beige 300x600 on the other walls of all four toilets instead of plain white; small extra over the builder tile</td><td class="r">600 sq ft</td><td class="r">Rs 30</td><td class="r">Rs 18,000</td><td><a href="https://m.indiamart.com/impcat/glazed-vitrified-tiles.html" target="_blank" rel="noopener">estimate</a></td></tr>
 <tr><td>Paint</td><td>Asian Paints Apcolite/Tractor Shyne-class emulsion over builder putty, walls + ceilings</td><td class="r">7000 sq ft</td><td class="r">Rs 14</td><td class="r">Rs 98,000</td><td><a href="https://www.asianpaints.com/blogs/painting-cost-per-sq-ft-india.html" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Inverter</td><td>Luminous Zelio+ 1700 (1.5 kVA, 24 V pure sine)</td><td class="r">1 no</td><td class="r">Rs 8,735</td><td class="r">Rs 8,735</td><td><a href="https://www.luminousindia.com/product/zelio-1700" target="_blank" rel="noopener">listed price</a></td></tr>
 <tr><td>Inverter batteries</td><td>150 Ah tall tubular, 2 nos for 24 V</td><td class="r">2 no</td><td class="r">Rs 15,000</td><td class="r">Rs 30,000</td><td><a href="https://www.bajajfinserv.in/luminous-zelio-1700-inverter" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Inverter wiring + trolley</td><td>Separate inverter circuit at the DB (lights, fans, router, fridge)</td><td class="r">1 lot</td><td class="r">Rs 6,000</td><td class="r">Rs 6,000</td><td>estimate</td></tr>
 <tr><td>BLDC ceiling fans</td><td>Atomberg Renesa 1200 mm (living, guest, both master bedrooms, office)</td><td class="r">5 no</td><td class="r">Rs 3,899</td><td class="r">Rs 19,495</td><td><a href="https://zoutons.com/news/vijay-sales-fan-price-october-2026" target="_blank" rel="noopener">listed price</a></td></tr>
 <tr><td>LED lights</td><td>Surface/recessed 12-15 W round panels + a few COB spots, 2700-3000 K (no false ceilings)</td><td class="r">35 no</td><td class="r">Rs 450</td><td class="r">Rs 15,750</td><td><a href="https://m.indiamart.com/impcat/wipro-led-light.html" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Stair railing + stair-well guards</td><td>Wooden handrail on the builder MS balusters (re-spaced to 4&quot; gaps), newel posts, 1 m guards round the stair well on 1F and 2F (difference over builder)</td><td class="r">60 rft</td><td class="r">Rs 400</td><td class="r">Rs 24,000</td><td>estimate</td></tr>
+<tr><td>Door architraves</td><td>Simple moulded casing, 9 internal doors</td><td class="r">9 door</td><td class="r">Rs 1,800</td><td class="r">Rs 16,200</td><td>estimate</td></tr>
 <tr><td>Electrician labour</td><td>Fixing lights/fans, light-point shifting</td><td class="r">1 lot</td><td class="r">Rs 15,000</td><td class="r">Rs 15,000</td><td>estimate</td></tr>
 <tr><td>Split ACs (Master Bedrooms 1 + 2)</td><td>Lloyd 1.5 T 3-star inverter; others later</td><td class="r">2 no</td><td class="r">Rs 38,490</td><td class="r">Rs 76,980</td><td><a href="https://www.reliancedigital.in/collection/lloyd-1-5-ton-3-star-ac" target="_blank" rel="noopener">listed price</a></td></tr>
 <tr><td>AC installation + copper</td><td>Standard install + extra copper/stand</td><td class="r">2 no</td><td class="r">Rs 5,000</td><td class="r">Rs 10,000</td><td>estimate</td></tr>
@@ -482,75 +485,82 @@ $('m3reset').addEventListener('click', () => renderer && frame(level));
 <tr><td>Plant + pot</td><td>Window corner</td><td class="r">1 lot</td><td class="r">Rs 3,000</td><td class="r">Rs 3,000</td><td>estimate</td></tr>
 <tr><td>Curtains</td><td>Ready-made sheer + lined, 1 window</td><td class="r">1 window</td><td class="r">Rs 5,000</td><td class="r">Rs 5,000</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">estimate</a></td></tr>
 </tbody></table></details>
-<details class="croom" id="c-dining"><summary><span>Dining</span><b>Rs 69,000</b></summary>
+<details class="croom" id="c-dining"><summary><span>Dining</span><b>Rs 91,000</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>6-seater dining set</td><td>Sheesham/engineered wood, cushioned chairs</td><td class="r">1 set</td><td class="r">Rs 30,000</td><td class="r">Rs 30,000</td><td><a href="https://www.woodenstreet.com/product/janet-cushioned-6-seater-dining-set-honey-finish" target="_blank" rel="noopener">estimate</a></td></tr>
 <tr><td>Crockery sideboard 6 ft</td><td>BWR ply + laminate, drawers + shutters (one unit, no glass cabinets)</td><td class="r">1 no</td><td class="r">Rs 28,000</td><td class="r">Rs 28,000</td><td>estimate</td></tr>
+<tr><td>Hand-wash corner</td><td>Short stub wall so you face east, ready-made 2 ft wall-hung vanity + basin + tap, round mirror, plumbing</td><td class="r">1 lot</td><td class="r">Rs 22,000</td><td class="r">Rs 22,000</td><td><a href="https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025" target="_blank" rel="noopener">estimate</a></td></tr>
 <tr><td>Pendant light</td><td>Rattan/brass-look over the table</td><td class="r">1 no</td><td class="r">Rs 7,000</td><td class="r">Rs 7,000</td><td>estimate</td></tr>
 <tr><td>Art print</td><td>Large framed print for the void wall</td><td class="r">1 no</td><td class="r">Rs 4,000</td><td class="r">Rs 4,000</td><td>estimate</td></tr>
 </tbody></table></details>
-<details class="croom" id="c-kitchen"><summary><span>Kitchen</span><b>Rs 1,96,479</b></summary>
+<details class="croom" id="c-kitchen"><summary><span>Kitchen</span><b>Rs 1,99,479</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>Modular kitchen: base + wall units</td><td>HDHMR/BWR ply carcass, laminate shutters, soft-close hinges, 2 tandem drawers; ~13 rft</td><td class="r">13 rft</td><td class="r">Rs 8,500</td><td class="r">Rs 1,10,500</td><td><a href="https://www.houseyog.com/blog/modular-kitchen-cost-in-india/" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Tall pantry 4&#x27;10&quot; x 7&#x27;</td><td>Laminate, shelves + 2 pull-out baskets</td><td class="r">34 sq ft</td><td class="r">Rs 1,100</td><td class="r">Rs 37,400</td><td><a href="https://www.houseyog.com/blog/modular-kitchen-cost-in-india/" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Counter + backsplash</td><td>Builder granite + dado (no upgrade)</td><td class="r">1 lot</td><td class="r">Rs 0</td><td class="r">Rs 0</td><td>estimate</td></tr>
 <tr><td>Hob 3-burner glass top</td><td>Elica/Faber 3B, auto-ignition</td><td class="r">1 no</td><td class="r">Rs 9,000</td><td class="r">Rs 9,000</td><td><a href="https://www.vijaysales.com/p/227643/faber-bella-ht754-br-ai-glass-hobtop-with-4-full-brass-burners-premium-metal-knobs-cast-iron-pan-support-black" target="_blank" rel="noopener">estimate</a></td></tr>
 <tr><td>Chimney 60 cm</td><td>Elica filterless auto-clean (WDFL 606 HAC class)</td><td class="r">1 no</td><td class="r">Rs 12,299</td><td class="r">Rs 12,299</td><td><a href="https://www.smartprix.com/chimneys/elica-brand" target="_blank" rel="noopener">listed price</a></td></tr>
+<tr><td>Microwave shelf in the tall pantry</td><td>Frees the counter (sink moved to the corner under the window)</td><td class="r">1 no</td><td class="r">Rs 3,000</td><td class="r">Rs 3,000</td><td>estimate</td></tr>
 <tr><td>Microwave 25-28 L convection</td><td>IFB/LG basic convection</td><td class="r">1 no</td><td class="r">Rs 11,000</td><td class="r">Rs 11,000</td><td><a href="https://www.reliancedigital.in/lg-32-l-convection-microwave-oven-with-motorized-rotisserie-mc3286blu/p/494227028" target="_blank" rel="noopener">estimate</a></td></tr>
 <tr><td>Induction cooktop</td><td>Prestige PIC 6.1 V3</td><td class="r">1 no</td><td class="r">Rs 4,780</td><td class="r">Rs 4,780</td><td><a href="https://www.pricebefore.com/prestige-pic-6-1-v3-2000-watt-induction-cooktop-black-p373824.html" target="_blank" rel="noopener">listed price</a></td></tr>
 <tr><td>RO purifier</td><td>Kent/Aquaguard basic RO+UV</td><td class="r">1 no</td><td class="r">Rs 10,000</td><td class="r">Rs 10,000</td><td><a href="https://www.smartprix.com/water_purifiers/?asc=1" target="_blank" rel="noopener">estimate</a></td></tr>
 <tr><td>Roller blind</td><td>Small window</td><td class="r">1 no</td><td class="r">Rs 1,500</td><td class="r">Rs 1,500</td><td>estimate</td></tr>
 </tbody></table></details>
-<details class="croom" id="c-backyard-wet-kitchen"><summary><span>Backyard wet kitchen</span><b>Rs 60,600</b></summary>
+<details class="croom" id="c-backyard-wet-kitchen"><summary><span>Backyard wet kitchen</span><b>Rs 97,750</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>Utensil sink + tap + granite ledge</td><td>Deep SS sink on brick/granite counter, open below</td><td class="r">1 lot</td><td class="r">Rs 14,000</td><td class="r">Rs 14,000</td><td>estimate</td></tr>
-<tr><td>Rain cover over wet kitchen</td><td>MS frame + polycarbonate, ~8x8 ft</td><td class="r">64 sq ft</td><td class="r">Rs 650</td><td class="r">Rs 41,600</td><td><a href="https://alukraft.pages.dev/products/pergolas/" target="_blank" rel="noopener">market rate</a></td></tr>
-<tr><td>Plants</td><td>Pots + a few shrubs (no seating)</td><td class="r">1 lot</td><td class="r">Rs 5,000</td><td class="r">Rs 5,000</td><td>estimate</td></tr>
+<tr><td>Roof over the whole backyard</td><td>MS frame (ledger on the house wall, 3 posts on the rear wall) + clear polycarbonate sheet with gutter, ~19&#x27;6&quot; x 7&#x27;10&quot;</td><td class="r">155 sq ft</td><td class="r">Rs 450</td><td class="r">Rs 69,750</td><td><a href="https://alukraft.pages.dev/products/pergolas/" target="_blank" rel="noopener">market rate</a></td></tr>
+<tr><td>Paving the yard</td><td>Basic outdoor pavers in place of grass</td><td class="r">150 sq ft</td><td class="r">Rs 60</td><td class="r">Rs 9,000</td><td>estimate</td></tr>
+<tr><td>Plants</td><td>Pots in the planter (no seating)</td><td class="r">1 lot</td><td class="r">Rs 5,000</td><td class="r">Rs 5,000</td><td>estimate</td></tr>
 </tbody></table></details>
 <details class="croom" id="c-under-stair--laundry"><summary><span>Under-stair + laundry</span><b>Rs 30,000</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>Pull-out + inverter shelf</td><td>One deep pull-out + ventilated inverter bay, laminate</td><td class="r">1 lot</td><td class="r">Rs 26,000</td><td class="r">Rs 26,000</td><td>estimate</td></tr>
 <tr><td>Laundry shelf</td><td>Open shelf over/beside the washer</td><td class="r">1 no</td><td class="r">Rs 4,000</td><td class="r">Rs 4,000</td><td>estimate</td></tr>
 </tbody></table></details>
-<details class="croom" id="c-guest-bedroom-gf"><summary><span>Guest bedroom (GF)</span><b>Rs 92,300</b></summary>
+<details class="croom" id="c-guest-bedroom-gf"><summary><span>Guest bedroom (GF)</span><b>Rs 1,03,300</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>King box-storage bed</td><td>Wakefit Leo engineered wood king box bed</td><td class="r">1 no</td><td class="r">Rs 18,000</td><td class="r">Rs 18,000</td><td><a href="https://flipkart.com/wakefit-leo-engineered-wood-king-box-bed/p/itm015c885647b40" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Mattress king 6&quot;</td><td>Wakefit orthopaedic memory foam</td><td class="r">1 no</td><td class="r">Rs 11,000</td><td class="r">Rs 11,000</td><td><a href="https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm" target="_blank" rel="noopener">estimate</a></td></tr>
 <tr><td>Bedside tables</td><td>Pair, ready-made</td><td class="r">2 no</td><td class="r">Rs 3,000</td><td class="r">Rs 6,000</td><td>estimate</td></tr>
 <tr><td>Wardrobe 6&#x27;10&quot; x 7&#x27;</td><td>HDHMR/BWR ply + laminate, hinged, no loft</td><td class="r">48 sq ft</td><td class="r">Rs 1,100</td><td class="r">Rs 52,800</td><td><a href="https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Curtains</td><td>Sheer + blackout, ready-made</td><td class="r">1 window</td><td class="r">Rs 4,500</td><td class="r">Rs 4,500</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Seat in the window reveal</td><td>6&#x27;10&quot; wide: frame re-fixed at the outer face, laminated ply seat board with a 4&quot; nosing, 3&quot; cushion; nothing on the floor</td><td class="r">1 no</td><td class="r">Rs 7,500</td><td class="r">Rs 7,500</td><td>estimate</td></tr>
+<tr><td>Mirror shutter on the wardrobe</td><td>One full-length mirror door</td><td class="r">1 no</td><td class="r">Rs 3,500</td><td class="r">Rs 3,500</td><td>estimate</td></tr>
 </tbody></table></details>
-<details class="croom" id="c-guest-toilet-gf"><summary><span>Guest toilet (GF)</span><b>Rs 20,450</b></summary>
+<details class="croom" id="c-guest-toilet-gf"><summary><span>Guest toilet (GF)</span><b>Rs 29,450</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>Fixed glass shower panel</td><td>8 mm toughened, one fixed panel (walk-in), ~15 sq ft</td><td class="r">15 sq ft</td><td class="r">Rs 650</td><td class="r">Rs 9,750</td><td><a href="https://www.studiomatrx.org/guides/shower-cost-india" target="_blank" rel="noopener">market rate</a></td></tr>
-<tr><td>Mirror + accessories</td><td>Mirror, towel rail, soap shelf (builder CP fittings)</td><td class="r">1 lot</td><td class="r">Rs 4,000</td><td class="r">Rs 4,000</td><td>estimate</td></tr>
+<tr><td>Wall-hung vanity 2 ft + basin</td><td>Ready-made HDHMR (Montage class), oak finish, 2 drawers</td><td class="r">1 no</td><td class="r">Rs 9,000</td><td class="r">Rs 9,000</td><td><a href="https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Mirror + accessories</td><td>Round gold mirror, towel rail, paper holder (builder CP fittings)</td><td class="r">1 lot</td><td class="r">Rs 4,000</td><td class="r">Rs 4,000</td><td>estimate</td></tr>
 <tr><td>Storage geyser 15 L</td><td>Crompton 5-star 15 L (Amica / Versa class), above the WC; own 16 A point, not on the inverter</td><td class="r">1 no</td><td class="r">Rs 6,700</td><td class="r">Rs 6,700</td><td><a href="https://www.smartprix.com/geysers/crompton-brand/price-5000_to_7000" target="_blank" rel="noopener">listed price</a></td></tr>
 </tbody></table></details>
-<details class="croom" id="c-master-bedroom-2-1f"><summary><span>Master Bedroom 2 (1F)</span><b>Rs 1,40,600</b></summary>
+<details class="croom" id="c-master-bedroom-2-1f"><summary><span>Master Bedroom 2 (1F)</span><b>Rs 1,39,100</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>King box-storage bed</td><td>Engineered wood, head east</td><td class="r">1 no</td><td class="r">Rs 18,000</td><td class="r">Rs 18,000</td><td><a href="https://flipkart.com/wakefit-leo-engineered-wood-king-box-bed/p/itm015c885647b40" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Mattress king 6&quot;</td><td>Wakefit orthopaedic memory foam</td><td class="r">1 no</td><td class="r">Rs 11,000</td><td class="r">Rs 11,000</td><td><a href="https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm" target="_blank" rel="noopener">estimate</a></td></tr>
 <tr><td>Bedside tables</td><td>Pair</td><td class="r">2 no</td><td class="r">Rs 3,000</td><td class="r">Rs 6,000</td><td>estimate</td></tr>
 <tr><td>L-shaped dressing wardrobes</td><td>4&#x27;10&quot; + 4&#x27;1&quot; x 7&#x27;, HDHMR/BWR ply + laminate</td><td class="r">62 sq ft</td><td class="r">Rs 1,100</td><td class="r">Rs 68,200</td><td><a href="https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Lofts</td><td>Over the wardrobes (extra storage)</td><td class="r">18 sq ft</td><td class="r">Rs 800</td><td class="r">Rs 14,400</td><td><a href="https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost" target="_blank" rel="noopener">market rate</a></td></tr>
-<tr><td>Dressing table 5 ft + mirror + stool</td><td>Wall-hung, laminate, drawers, plain mirror with LED strip, stool</td><td class="r">1 no</td><td class="r">Rs 15,000</td><td class="r">Rs 15,000</td><td>estimate</td></tr>
-<tr><td>Full-length mirror shutter</td><td>One wardrobe shutter in the dressing area faced with mirror</td><td class="r">1 no</td><td class="r">Rs 3,500</td><td class="r">Rs 3,500</td><td>estimate</td></tr>
+<tr><td>Dressing bay in the wardrobe</td><td>Open bay in the 4&#x27;1&quot; wardrobe: drawers + laminate top, mirror with LED strip, stool</td><td class="r">1 no</td><td class="r">Rs 10,000</td><td class="r">Rs 10,000</td><td>estimate</td></tr>
 <tr><td>Curtains</td><td>Sheer + blackout, ready-made</td><td class="r">1 window</td><td class="r">Rs 4,500</td><td class="r">Rs 4,500</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Seat in the window reveal</td><td>5&#x27;8&quot; wide: frame re-fixed at the outer face, seat board with a 4&quot; nosing, cushion; nothing on the floor</td><td class="r">1 no</td><td class="r">Rs 7,000</td><td class="r">Rs 7,000</td><td>estimate</td></tr>
 </tbody></table></details>
-<details class="croom" id="c-master-bedroom-2-toilet-1f"><summary><span>Master Bedroom 2 toilet (1F)</span><b>Rs 25,450</b></summary>
+<details class="croom" id="c-master-bedroom-2-toilet-1f"><summary><span>Master Bedroom 2 toilet (1F)</span><b>Rs 34,450</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>Fixed glass shower panel</td><td>8 mm, ~15 sq ft</td><td class="r">15 sq ft</td><td class="r">Rs 650</td><td class="r">Rs 9,750</td><td><a href="https://www.studiomatrx.org/guides/shower-cost-india" target="_blank" rel="noopener">market rate</a></td></tr>
-<tr><td>Grab bars + mirror + accessories</td><td>Grab bar near WC and shower for parents</td><td class="r">1 lot</td><td class="r">Rs 6,000</td><td class="r">Rs 6,000</td><td>estimate</td></tr>
+<tr><td>Wall-hung vanity 2 ft + basin</td><td>Ready-made HDHMR (Montage class), oak finish, 2 drawers</td><td class="r">1 no</td><td class="r">Rs 9,000</td><td class="r">Rs 9,000</td><td><a href="https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Grab bars + mirror + accessories</td><td>Grab bar near the WC and in the shower (Master Bedroom 2), round gold mirror, towel rail</td><td class="r">1 lot</td><td class="r">Rs 6,000</td><td class="r">Rs 6,000</td><td>estimate</td></tr>
 <tr><td>Storage geyser 15 L</td><td>Crompton 5-star 15 L (Amica / Versa class), above the WC; own 16 A point, not on the inverter</td><td class="r">1 no</td><td class="r">Rs 6,700</td><td class="r">Rs 6,700</td><td><a href="https://www.smartprix.com/geysers/crompton-brand/price-5000_to_7000" target="_blank" rel="noopener">listed price</a></td></tr>
 <tr><td>Wall heater</td><td>Splash-proof (IPX4) wall-mounted fan heater, for winter mornings (other toilets can add one later)</td><td class="r">1 no</td><td class="r">Rs 3,000</td><td class="r">Rs 3,000</td><td><a href="https://www.bajajfinserv.in/wall-mounted-room-heaters" target="_blank" rel="noopener">estimate</a></td></tr>
 </tbody></table></details>
-<details class="croom" id="c-master-bedroom-1-1f"><summary><span>Master Bedroom 1 (1F)</span><b>Rs 1,80,600</b></summary>
+<details class="croom" id="c-master-bedroom-1-1f"><summary><span>Master Bedroom 1 (1F)</span><b>Rs 1,77,600</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>Queen hydraulic storage bed</td><td>Wakefit Orion engineered wood queen hydraulic, head south</td><td class="r">1 no</td><td class="r">Rs 22,000</td><td class="r">Rs 22,000</td><td><a href="https://www.flipkart.com/wakefit-orion-engineered-wood-queen-hydraulic-bed/p/itm53135c2f0bc5f" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Mattress queen 6&quot;</td><td>Wakefit orthopaedic memory foam</td><td class="r">1 no</td><td class="r">Rs 9,500</td><td class="r">Rs 9,500</td><td><a href="https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm" target="_blank" rel="noopener">estimate</a></td></tr>
 <tr><td>Bedside tables + 2 lamps</td><td></td><td class="r">1 lot</td><td class="r">Rs 8,000</td><td class="r">Rs 8,000</td><td>estimate</td></tr>
 <tr><td>Wardrobe 6&#x27;8&quot; (hinged)</td><td>HDHMR/BWR ply + laminate (sliding saves no money here), one full-length mirror shutter</td><td class="r">47 sq ft</td><td class="r">Rs 1,100</td><td class="r">Rs 51,700</td><td><a href="https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/" target="_blank" rel="noopener">market rate</a></td></tr>
-<tr><td>Dressing table 3.6 ft + mirror + stool</td><td>Wall-hung, laminate, drawers, plain mirror with LED strip, stool; between the balcony door and the window</td><td class="r">1 no</td><td class="r">Rs 12,000</td><td class="r">Rs 12,000</td><td>estimate</td></tr>
+<tr><td>Dressing bay in the 7&#x27;9&quot; wardrobe</td><td>Open bay: drawers + laminate top, mirror with LED strip, stool</td><td class="r">1 no</td><td class="r">Rs 9,000</td><td class="r">Rs 9,000</td><td>estimate</td></tr>
 <tr><td>Wardrobe 7&#x27;9&quot; x 7&#x27;</td><td>Hinged, HDHMR/BWR ply + laminate</td><td class="r">54 sq ft</td><td class="r">Rs 1,100</td><td class="r">Rs 59,400</td><td><a href="https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/" target="_blank" rel="noopener">market rate</a></td></tr>
 <tr><td>Fold-down wall desk + folding chair</td><td>Wall-mounted, folds flat when not in use</td><td class="r">1 lot</td><td class="r">Rs 9,000</td><td class="r">Rs 9,000</td><td>estimate</td></tr>
 <tr><td>Curtains</td><td>Window + balcony door, ready-made</td><td class="r">2 window</td><td class="r">Rs 4,500</td><td class="r">Rs 9,000</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">estimate</a></td></tr>
@@ -576,10 +586,11 @@ $('m3reset').addEventListener('click', () => renderer && frame(level));
 <tr><td>Yoga mat</td><td></td><td class="r">1 no</td><td class="r">Rs 1,500</td><td class="r">Rs 1,500</td><td>estimate</td></tr>
 <tr><td>Curtains</td><td>Sheer + blackout, ready-made</td><td class="r">1 window</td><td class="r">Rs 4,500</td><td class="r">Rs 4,500</td><td><a href="https://www.studiomatrx.org/guides/curtain-cost-per-window-india" target="_blank" rel="noopener">estimate</a></td></tr>
 </tbody></table></details>
-<details class="croom" id="c-toilet-2f"><summary><span>Toilet (2F)</span><b>Rs 19,950</b></summary>
+<details class="croom" id="c-toilet-2f"><summary><span>Toilet (2F)</span><b>Rs 29,450</b></summary>
 <table class="stack"><thead><tr><th>Item</th><th>Product / spec</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Basis</th></tr></thead><tbody>
 <tr><td>Fixed glass shower panel</td><td>8 mm, ~15 sq ft</td><td class="r">15 sq ft</td><td class="r">Rs 650</td><td class="r">Rs 9,750</td><td><a href="https://www.studiomatrx.org/guides/shower-cost-india" target="_blank" rel="noopener">market rate</a></td></tr>
-<tr><td>Mirror + accessories</td><td></td><td class="r">1 lot</td><td class="r">Rs 3,500</td><td class="r">Rs 3,500</td><td>estimate</td></tr>
+<tr><td>Wall-hung vanity 2 ft + basin</td><td>Ready-made HDHMR (Montage class), oak finish, 2 drawers</td><td class="r">1 no</td><td class="r">Rs 9,000</td><td class="r">Rs 9,000</td><td><a href="https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025" target="_blank" rel="noopener">estimate</a></td></tr>
+<tr><td>Mirror + accessories</td><td>Round gold mirror, towel rail, paper holder</td><td class="r">1 lot</td><td class="r">Rs 4,000</td><td class="r">Rs 4,000</td><td>estimate</td></tr>
 <tr><td>Storage geyser 15 L</td><td>Crompton 5-star 15 L (Amica / Versa class), above the WC; own 16 A point, not on the inverter</td><td class="r">1 no</td><td class="r">Rs 6,700</td><td class="r">Rs 6,700</td><td><a href="https://www.smartprix.com/geysers/crompton-brand/price-5000_to_7000" target="_blank" rel="noopener">listed price</a></td></tr>
 </tbody></table></details>
 <details class="croom" id="c-walk-in-store-2f"><summary><span>Walk-in store (2F)</span><b>Rs 15,000</b></summary>
@@ -609,6 +620,88 @@ $('m3reset').addEventListener('click', () => renderer && frame(level));
 <tr><td>Wall guards + wheel stop</td><td>Rubber, for the Grand Vitara bay</td><td class="r">1 lot</td><td class="r">Rs 4,000</td><td class="r">Rs 4,000</td><td>estimate</td></tr>
 </tbody></table></details>
 <p style="margin-top:20px;color:var(--soft);font-size:14.5px">Not included: things you already own (fridge, washing machine, TV), civil work (except the pooja room), tiling labour and toilet tiles (builder scope), electrical rewiring beyond the inverter circuit, kitchen utensils and crockery, a car charger and anything you already own. Spreadsheet version: <code>costs/costs_budget.csv</code> in the GitHub repo.</p>
+</div></section>
+
+<section class="band" id="shop"><div class="wrap">
+<h2>Where to buy it</h2>
+<p class="lede">The closest product I could find online for each thing in the renders, with the colour and size to ask for. Tiles are Orientbell because its catalogue is online; Kajaria or Somany equivalents are fine if your dealer stocks them. Take a sample home before ordering any tile, and check prices on the day, since they change weekly.</p>
+<details class="croom" open><summary><span>Tiles (give this list to the builder)</span><b>9 items</b></summary>
+<table class="stack"><thead><tr><th>For</th><th>Product</th><th>Colour / size</th><th>Link</th></tr></thead><tbody>
+<tr><td>Main floor, whole house</td><td>Orientbell Marmo Sierra Ivory (PGVT)<br><small style="color:var(--soft)">Kajaria Onyx Ivory 600x1200 is the same look</small></td><td>Warm ivory marble look, 600x1200 mm. Ask the dealer for the matt/satin version of the same design if available; glossy is listed</td><td><a href="https://lntsufin.com/product/orientbell-pgvt-600-x-1200-mm-marmo-sierra-ivory-glossy-gvt-tile/17307-3098" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Terrace + balcony floor</td><td>Orientbell DR DGVT Larch Wood Honey<br><small style="color:var(--soft)">Ask for the anti-skid (R11) version for outdoors</small></td><td>Wood-look plank, 200x1200 mm, matt</td><td><a href="https://www.orientbell.com/dr-dgvt-larch-wood-honey" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>All four toilets: floor (same everywhere)</td><td>Orientbell GFT BHF Sand Beige</td><td>Warm beige stone look, 600x600 mm, matt anti-skid</td><td><a href="https://www.orientbell.com/gft-bhf-sand-beige" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>All four toilets: base walls (same everywhere)</td><td>Orientbell DGVT Real Travertine Beige<br><small style="color:var(--soft)">Budget: any beige matt 300x600 wall tile</small></td><td>Travertine look, matt; ask for 600x1200 (the linked page shows the 600x600 size)</td><td><a href="https://www.orientbell.com/dgvt-travertine-beige" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Ground-floor toilet: accent (shower) wall, terracotta</td><td>Orientbell terracotta range, 75x300 mm subway, gloss<br><small style="color:var(--soft)">No single listed SKU in gloss 75x300: pick the deepest terracotta at the dealer; the Caramel Matte Bamboo Flutes subway is the in-stock alternative</small></td><td>Deep terracotta, stacked vertically</td><td><a href="https://www.orientbell.com/tiles/terracotta-tiles" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Master Bedroom 2 toilet: accent (shower) wall, soft blue</td><td>Orientbell Navy Blue Gloss Cloudy Subway</td><td>75x300 mm gloss, stacked vertically (pick a dusty/light blue from the same Cloudy series if the dealer has it)</td><td><a href="https://www.orientbell.com/navy-blue-gloss-cloudy-subway" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Master Bedroom 1 toilet: accent (shower) wall, sage fluted</td><td>Orientbell Light Green Gloss Ridges / Arch Subway</td><td>Sage green, 75x300 mm, ribbed</td><td><a href="https://www.orientbell.com/light-green-gloss-arch-subway" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Second-floor toilet: accent (shower) wall, charcoal</td><td>Orientbell DGVT Sand Charcoal Grey</td><td>600x1200 mm matt</td><td><a href="https://www.orientbell.com/dgvt-sand-charcoal-grey" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Kitchen backsplash</td><td>Orientbell White Gloss Cloudy Subway</td><td>75x300 mm</td><td><a href="https://www.orientbell.com/white-gloss-cloudy-subway" target="_blank" rel="noopener">buy / see</a></td></tr>
+</tbody></table></details>
+<details class="croom" open><summary><span>Bathroom fittings</span><b>10 items</b></summary>
+<table class="stack"><thead><tr><th>For</th><th>Product</th><th>Colour / size</th><th>Link</th></tr></thead><tbody>
+<tr><td>Wall-hung WC + concealed cistern</td><td>Hindware Pure extended wall-mount WC + Hindware concealed cistern</td><td>White</td><td><a href="https://hindware.com/p/bath/pure-extended-wall-mount-toilet" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Basin mixer</td><td>Builder-supplied CP fittings</td><td>Chrome (as per builder spec)</td><td>made to order</td></tr>
+<tr><td>Rain shower 200 mm + arm</td><td>Hindware Italian Collection F160149RGD (brass, rose gold)</td><td>200 mm</td><td><a href="https://www.amazon.in/Hindware-Collection-F160149RGD-Overhead-Bathroom/dp/B0CP2J779H" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Wall-hung vanity, 3 toilets + dining hand-wash (2 ft)</td><td>MONTAGE DMS00049 wall-mounted HDHMR vanity with basin</td><td>58 x 45 cm; oak finish in all three toilets and at the dining hand-wash</td><td><a href="https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Round gold mirror (all 4 toilets + hand-wash)</td><td>Round metal-frame bathroom mirror, gold</td><td>80 cm diameter (60 cm also fine for the 2 ft vanity)</td><td><a href="https://www.amazon.in/Mirror-Diameter-Modern-Decorative-Bathroom/dp/B0FBRDCH3W" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Towel rail 450 mm</td><td>Perk QUBIX 450 mm brass towel bar (gold)</td><td>Gold</td><td><a href="https://www.amazon.in/Perk-Towel-450MM-Brass-QUBIX/dp/B0B1B5GJL3" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Grab bars (Master Bedroom 2 toilet)</td><td>Viking SS304 grab bar, 32 mm x 450 mm</td><td>Brushed steel; fix into solid backing</td><td><a href="https://www.amazon.in/Viking-Grab-Bar-Stainless-Brushed/dp/B0CLX6V1H9" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Hand-wash soap dispenser + towel ring</td><td>Brass-finish towel ring + amber glass soap dispenser</td><td>Gold / amber</td><td><a href="https://www.amazon.in/s?k=brass+towel+ring+gold" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Geyser 15 L (x4)</td><td>Crompton Amica Pro 15 L 5-star (ASWH-5215)</td><td>White</td><td><a href="https://www.amazon.in/Crompton-Superior-Glassline-Powerful-Advanced/dp/B0D62M6S8N" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Wall heater</td><td>WelTherm WM Scorcher 1000/2000 W wall heater<br><small style="color:var(--soft)">Full: 4 toilets. Budget: Master Bedroom 2 toilet only</small></td><td>White; no IP rating is listed, so mount it high and away from the shower</td><td><a href="https://amazon.in/WelTherm-Watts-Electric-Heater-SCORCHER/dp/B0B9VBRWBJ" target="_blank" rel="noopener">buy / see</a></td></tr>
+</tbody></table></details>
+<details class="croom" open><summary><span>Lights, fans, power</span><b>6 items</b></summary>
+<table class="stack"><thead><tr><th>For</th><th>Product</th><th>Colour / size</th><th>Link</th></tr></thead><tbody>
+<tr><td>Ceiling fans (x5)</td><td>atomberg Renesa+ 1200 mm BLDC, Metallic Gold or Golden Oakwood</td><td>Gold/wood (as in the renders)</td><td><a href="https://www.amazon.in/Gorilla-Renesa-Ceiling-control-Supported/dp/B07QKKCBS2" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Downlights</td><td>Wipro Garnet 7 W round downlight, 2700 K warm white</td><td>3&quot; cut-out</td><td><a href="https://www.amazon.in/Downlight-Junction-Glare-Free-Recessed-Ceiling/dp/B0CNCZW1GT" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Dining pendants (x3)</td><td>HDC 10-light glass staircase chandelier (or 3 single globes)</td><td>Warm white</td><td><a href="https://www.amazon.in/HDC-Staircase-Chandelier-Hanging-Ceiling/dp/B0GLYNN6FN" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Inverter</td><td>Luminous Zelio+ 1700</td><td>1.5 kVA pure sine</td><td><a href="https://www.luminousindia.com/product/zelio-1700" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>AC (x2)</td><td>Lloyd 1.5 T 3-star inverter</td><td></td><td><a href="https://www.reliancedigital.in/collection/lloyd-1-5-ton-3-star-ac" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Dressing-bay mirror light</td><td>Warm-white 3000 K aluminium LED profile + diffuser around the mirror</td><td>Warm white</td><td><a href="https://www.amazon.in/s?k=led+aluminium+profile+warm+white+3000k" target="_blank" rel="noopener">buy / see</a></td></tr>
+</tbody></table></details>
+<details class="croom" open><summary><span>Furniture + soft furnishings</span><b>16 items</b></summary>
+<table class="stack"><thead><tr><th>For</th><th>Product</th><th>Colour / size</th><th>Link</th></tr></thead><tbody>
+<tr><td>Living sofa 3-seater</td><td>Wakefit Napper 3-seater fabric</td><td>Ivory/grey</td><td><a href="https://www.flipkart.com/wakefit-napper-mini-sofa-fabric-3-seater/p/itmc063c1bf8a73a" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Armchairs (sage, x2)</td><td>Vimal Enterprises velvet accent chair, sage green</td><td>Sage, wooden legs</td><td><a href="https://www.amazon.in/Enterprises-Velvet-Accent-Curved-Colour/dp/B0DJ7W6WKT" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Oval coffee table</td><td>Funshelf oval coffee table, marble-finish top, gold frame</td><td>120 x 60 cm</td><td><a href="https://www.amazon.in/Funshelf-Coffee-Table-Cocktail-Elegant/dp/B0HL6BH88G" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Living rug</td><td>Machine-made sage green + beige rug</td><td>8 x 10 ft (or 5 x 8 ft)</td><td><a href="https://www.amazon.in/sage-green-rug/s?k=sage+green+rug+8x10" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>6-seater dining set</td><td>Wooden Street Janet cushioned 6-seater, honey finish</td><td>6 x 3 ft table</td><td><a href="https://www.woodenstreet.com/product/janet-cushioned-6-seater-dining-set-honey-finish" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Beds (guest + Master Bedroom 2, king)</td><td>Wakefit Leo engineered wood king box bed</td><td></td><td><a href="https://flipkart.com/wakefit-leo-engineered-wood-king-box-bed/p/itm015c885647b40" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Bed (Master Bedroom 1, queen)</td><td>Wakefit Orion engineered wood queen hydraulic</td><td></td><td><a href="https://www.flipkart.com/wakefit-orion-engineered-wood-queen-hydraulic-bed/p/itm53135c2f0bc5f" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Mattresses</td><td>Wakefit ShapeSense Orthopedic Classic</td><td>King 78x72, queen 78x60</td><td><a href="https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Nightstands</td><td>Wooden Street Venice sheesham bedside table, honey finish</td><td>Honey wood, drawer + shelf</td><td><a href="https://www.woodenstreet.com/product/venice-sheesham-wood-bedside-table-with-storage-honey-finish" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Dressing stools (x2)</td><td>AMAN ARTICLE velvet round pouffe, gold base</td><td>Cream</td><td><a href="https://www.amazon.in/AMAN-Luxurious-Ottoman-Footrest-Dressing/dp/B0F5NSZPPF" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Window-reveal seat cushions + bolsters</td><td>Made-to-measure 3&quot; foam cushion in linen-look fabric + 2 round bolsters (any local upholsterer)<br><small style="color:var(--soft)">The seat board itself is carpentry (solid wood or laminated ply)</small></td><td>Guest: about 6&#x27;10&quot; x 9&quot;; Master Bedroom 2: about 5&#x27;8&quot; x 9&quot; (measure your reveal)</td><td><a href="https://www.amazon.in/s?k=custom+size+seat+cushion+foam" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Office chair</td><td>Green Soul Jupiter Superb</td><td></td><td><a href="https://www.pricebefore.com/green-soul-jupiter-superb-2026-edition-b0dst8jhb6-m1030672" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Sofa-cum-bed (office)</td><td>Wakefit sofa cum bed (fabric, beige)</td><td></td><td><a href="https://www.wakefit.co/sofa-set/sofa-cum-bed" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Curtains: sheer</td><td>KALIYO linen-look sheer pleated, 9 ft</td><td>Ivory</td><td><a href="https://www.amazon.in/KALIYO-Linen-Curtains-Filtering-9FT/dp/B0H6SGYQVK" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Curtains: blackout</td><td>Story@Home true blackout, 9 ft, beige</td><td>Beige</td><td><a href="https://www.amazon.in/curtains-9-feet-long-beige-colour/s?k=curtains+9+feet+long+beige+colour" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Wall paint</td><td>Asian Paints Pure Ivory (L124)<br><small style="color:var(--soft)">Royale (full) or Apcolite/Tractor (budget) in the same shade</small></td><td>Warm off-white, walls + ceilings</td><td><a href="https://www.asianpaints.com/colour-catalogue/off-white-wall-colours/pure-ivory.html" target="_blank" rel="noopener">buy / see</a></td></tr>
+</tbody></table></details>
+<details class="croom" open><summary><span>Kitchen appliances</span><b>3 items</b></summary>
+<table class="stack"><thead><tr><th>For</th><th>Product</th><th>Colour / size</th><th>Link</th></tr></thead><tbody>
+<tr><td>Chimney 60 cm</td><td>Elica WDFL 606 HAC LTW MS NERO</td><td>Filterless, auto-clean</td><td><a href="https://www.amazon.in/Elica-AUTO-SENSE-WDFL-NERO/dp/B0CP7KF7GB" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Air fryer</td><td>Philips NA130 6.2 L</td><td></td><td><a href="https://www.domesticappliances.philips.co.in/philips-6-2-litre-large-airfryer-na130-00" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Induction</td><td>Prestige PIC 6.1 V3</td><td></td><td><a href="https://www.pricebefore.com/prestige-pic-6-1-v3-2000-watt-induction-cooktop-black-p373824.html" target="_blank" rel="noopener">buy / see</a></td></tr>
+</tbody></table></details>
+<details class="croom" open><summary><span>Carpentry materials (for your carpenter / modular firm)</span><b>2 items</b></summary>
+<table class="stack"><thead><tr><th>For</th><th>Product</th><th>Colour / size</th><th>Link</th></tr></thead><tbody>
+<tr><td>Oak laminate (TV unit, wardrobes, window seats, vanity)</td><td>Merino Light Drift Oak (14172)</td><td>1 mm, 8x4 ft sheets</td><td><a href="https://www.merinolaminates.com/en/design/14172-light-drift-oak/" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Hinges + drawer runners</td><td>Hettich Sensys soft-close hinges, InnoTech/tandem drawers</td><td></td><td><a href="https://www.hettich.com/en-in/home" target="_blank" rel="noopener">buy / see</a></td></tr>
+</tbody></table></details>
+<details class="croom" open><summary><span>Pooja, terrace, plants</span><b>10 items</b></summary>
+<table class="stack"><thead><tr><th>For</th><th>Product</th><th>Colour / size</th><th>Link</th></tr></thead><tbody>
+<tr><td>Prefab pooja cabin</td><td>Local prefab-cabin maker (steel + PUF panels, WPC finish)<br><small style="color:var(--soft)">Get 3 quotes; ask for bolted, no-foundation design</small></td><td>6&#x27;1&quot; x 5&#x27;5&quot; outside</td><td><a href="https://m.indiamart.com/impcat/portable-log-cabins.html" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Hanging diya + bells</td><td>Kartique brass peacock hanging diya with bells</td><td>Brass</td><td><a href="https://www.amazon.in/Kartique-Peacock-Hanging-Brass-Bells/dp/B078KTMH4V" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Temple bells (pair)</td><td>Kartique brass hanging bell with chain, 20&quot;</td><td>Brass</td><td><a href="https://www.amazon.in/Kartique-Brass-Hanging-Pooja-Mandir/dp/B01MZ3UFDG" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Terrace roll-down blinds</td><td>SVK PVC bamboo outdoor roll-up blind</td><td>Bamboo/brown, measure each bay</td><td><a href="https://www.amazon.in/Outdoor-Curtains-Premium-Weatherproof-Protects/dp/B0F1LKQ2F5" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Removable shade over half the terrace</td><td>Free-standing canopy (local fabricator)</td><td>Aluminium frame + PVC canvas</td><td><a href="https://m.indiamart.com/impcat/waterproof-canopies.html" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Backyard roof (whole yard)</td><td>Clear multiwall polycarbonate sheet, 6 mm, UV-protected, on a powder-coated steel frame (local fabricator)<br><small style="color:var(--soft)">Get the frame and fixing quoted locally with the sheets; ask for UV coating on the top face</small></td><td>Clear/opal, about 19&#x27;6&quot; x 7&#x27;10&quot; with gutter</td><td><a href="https://www.amazon.in/s?k=multiwall+polycarbonate+sheet+6mm" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Stair handrail + stair-well guards</td><td>Teak handrail on brass-finish square balusters (full); wooden handrail on the builder MS balusters (budget)<br><small style="color:var(--soft)">Local carpenter/fabricator; balusters no more than 4&quot; apart</small></td><td>Teak + champagne brass</td><td>made to order</td></tr>
+<tr><td>Large planters (terrace, backyard, living)</td><td>Large fibreglass/fibrestone planter</td><td>Beige or grey, 16-20 inch</td><td><a href="https://www.amazon.in/fiberglass-planters-large/s?k=fiberglass+planters+large+outdoor" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Terracotta pots</td><td>Ugaoo gardening pots, terracotta colour</td><td></td><td><a href="https://www.ugaoo.com/products/gardening-pots-terracotta" target="_blank" rel="noopener">buy / see</a></td></tr>
+<tr><td>Plants in the renders</td><td>Ugaoo rubber plant (large) + golden money plant</td><td>Large rubber plant = the tall leafy plant in the living room</td><td><a href="https://www.ugaoo.com/rubber-plant-with-self-watering-pot-with-7-5-inch-self-watering-pot.html" target="_blank" rel="noopener">buy / see</a></td></tr>
+</tbody></table></details>
 </div></section>
 
 <section class="band" id="builder">
@@ -643,15 +736,22 @@ const plates = [
   ['dining', 'Dining under the double-height void', 'Table for six, one 6 ft laminate crockery sideboard, three simple pendants instead of the cascade chandelier.', 0],
   ['dining_eve', 'Dining with the lights on', 'The pendants and downlights in the evening.', 0],
   ['kitchen', 'Kitchen, looking towards the backyard', 'Same layout, laminate shutters, builder granite top, 3-burner glass hob and 60 cm chimney on the south wall, your fridge at the end of the run.', 0],
-  ['backyard', 'Backyard', 'Utensil sink under a polycarbonate cover; the dishwasher can come later.', 0],
-  ['guest', 'Guest bedroom (ground floor)', 'King box-storage bed with the head to the east, 7 ft laminate wardrobe, no false ceiling.', 0],
-  ['parents', "Master Bedroom 2 (first floor)", 'King box-storage bed with the head to the east, laminate dressing table with a mirror and stool, L-shaped wardrobes with lofts, AC included.', 0],
-  ['master', 'Master Bedroom 1', 'Queen hydraulic bed with the head to the south, two hinged laminate wardrobes (one mirror shutter), the fold-down desk by the window, AC included.', 0],
-  ['bath', 'Master Bedroom 1 toilet', 'Warm sand tiles with a sage wall behind the basin, matt anti-skid floor, builder fittings, a ready-made vanity, one fixed glass shower panel and a 15 L geyser.', 0],
+  ['backyard', 'Backyard', 'The whole yard under one MS-frame polycarbonate roof, paved; utensil sink now, the dishwasher can come later.', 0],
+  ['handwash', 'Hand-wash corner by the dining', 'A short stub wall by the kitchen with a ready-made wall-hung basin, so you face east while washing.', 0],
+  ['guest', 'Guest bedroom (ground floor)', 'King box-storage bed with the head to the east, 7 ft laminate wardrobe with a mirror door, no false ceiling.', 0],
+  ['gseat', 'Guest bedroom: the seat in the window', 'The window frame moves to the outer face and the deep reveal becomes a cushioned seat; nothing on the floor.', 0],
+  ['parents', "Master Bedroom 2 (first floor)", 'King box-storage bed with the head to the east, the dressing bay built into the wardrobe, AC included.', 0],
+  ['pseat', 'Master Bedroom 2: the seat in the window', 'The same seat in the window reveal, for morning tea.', 0],
+  ['master', 'Master Bedroom 1', 'Queen hydraulic bed with the head to the south, two hinged laminate wardrobes (one mirror shutter, one with a dressing bay), the fold-down desk by the window, AC included.', 0],
+  ['bath', 'Master Bedroom 1 toilet', 'Beige stone-look walls with a sage accent wall in the shower, builder fittings, a ready-made vanity, one fixed glass shower panel and a 15 L geyser.', 0],
+  ['gbath', 'Ground-floor toilet', 'Beige stone-look walls with a terracotta accent wall in the shower and a ready-made oak-finish vanity: the same kit as the other toilets.', 0],
+  ['pbath', 'Master Bedroom 2 toilet', 'Soft blue accent wall in the shower, grab bars, the wall heater.', 0],
+  ['bath2', 'Second-floor toilet', 'Charcoal accent wall in the shower, a ready-made vanity and a round mirror.', 0],
   ['office', 'Second-floor office and gym', 'One wall-mounted desk facing north, sofa-cum-bed, gym mirror and yoga corner.', 0],
   ['pooja', 'Pooja cabin (terrace, north-east)', 'A removable steel-and-PUF-panel cabin with a wood-look finish; a simpler laminate mandir with a CNC jaali on the east wall, so you face east while praying.', 0],
   ['pooja_out', 'Pooja cabin from the covered terrace', 'The cabin is bolted together on a raised deck and fixed to nothing, so it can be lifted out in a day.', 0],
   ['terrace', 'Terrace', 'Half under a removable canvas shade with roll-down blinds and a drying stand; the open half for plants.', 0],
+  ['stair1', 'The stair from the first-floor landing', 'Open to the landing, a wooden handrail on the builder balusters and a guard rail round the stair well.', 0],
   ['understair', 'Under-stair storage', 'One deep pull-out, the inverter bay and a laundry shelf.', 0],
 ];
 document.getElementById('plates').innerHTML = plates.map(([f, t, d, w]) =>
@@ -659,12 +759,12 @@ document.getElementById('plates').innerHTML = plates.map(([f, t, d, w]) =>
 
 const rooms = [
   ['Living (front, south-east)', ['3-seater sofa (7\'10") on the south wall facing the TV; two armchairs make it seat 6–7 without crowding.', 'Your TV on the north wall above a floating fluted-oak console, framed by travertine-look tiles.', 'The pooja moves to its own cabin on the terrace; this corner gets a console and a tall plant.', 'Slim 9-inch shoe console with an arched brass mirror at the entry, so shoes never reach the sofa.', 'Picture-frame wall mouldings and an LED cove for the old-money feel, without clutter.']],
-  ['Dining (void)', ['6-seater table (6×3 ft) with upholstered chairs centred under the skylight.', 'South wall is all crockery: two glass display units with LED shelves and a 6 ft drawer sideboard between them.', 'Brass cascade chandelier hung from the skylight down to about 5\'4" above the floor.']],
-  ['Kitchen (rear, south-west)', ['Only 6\'10" wide, so: a 2 ft counter on the hob side and, opposite, a 22-inch sink counter and an 18-inch pantry, leaving a clear 3 ft aisle where you stand at the sink.', 'Hob under the chimney on the south wall, as in the booklet; your fridge sits at the end of that run beside the dining opening, not at the door, with a loft above it. The slot is 70 cm wide: please measure your fridge.', 'The sink sits in the middle of the north counter, not in the corner, so the back door and the pantry no longer block where you stand; the back door opens outward. Microwave beside the sink, RO on the wall above it.', 'Utensil washing and the dishwasher move to the covered backyard wet kitchen through the rear door.']],
-  ['Guest room (rear, north-west, GF)', ['King hydraulic storage bed, head east, two nightstands.', '7 ft wardrobe with loft on the south wall, upholstered bench at the window.']],
-  ['Master Bedroom 2 (rear, north-west, 1F)', ['King storage bed, head east: south would put the headboard on the toilet wall, and north is the direction Vastu avoids.', 'Dressing table (5 ft) with drawers, a backlit mirror and a stool on the wall beside the dressing opening; one wardrobe shutter in the dressing area is a full-length mirror.', 'L-shaped wardrobes in the dressing area, about 9 ft of run.', 'Door re-hung so it no longer blocks the dressing opening (see the checklist).']],
-  ['Master Bedroom 1 (front, south-east, 1F)', ['Queen storage bed with the head on the south wall, opposite the toilet and balcony, with nightstands and brass sconces.', 'Sliding 6\'8" wardrobe by the entry plus a 7\'9" wardrobe with loft beside the bed: about 14½ ft of storage.', 'No TV for now (the wall stays ready for one); fold-down wall desk beside the east window, sage reading chair.', 'Dressing table (3.6 ft) with drawers, a backlit mirror and a stool between the balcony door and the window, so the light falls from the side; one sliding-wardrobe shutter is a full-length mirror.', 'Balcony with cane chairs and a tea table, opening straight off the bedroom.']],
-  ['All four toilets', ['Matt anti-skid (R11) 600×600 floor tiles, sloped to the drain, with a step-down at the door.', 'A 25 L storage geyser on the wall above each WC, feeding the shower mixer and the basin.', 'A splash-proof (IPX4) wall heater in each toilet, away from the shower, for winter mornings.', 'Geysers and heaters run on mains only (not on the inverter).']],
+  ['Dining (void)', ['6-seater table (6×3 ft) with upholstered chairs centred under the skylight.', 'South wall: a 6 ft drawer sideboard and one glass display unit with LED shelves.', 'Hand-wash in the corner by the kitchen: a short stub wall with a wall-hung basin, so you face east while washing.', 'Brass cascade chandelier hung from the skylight down to about 5\'4" above the floor.']],
+  ['Kitchen (rear, south-west)', ['Only 6\'10" wide, so: a 2 ft counter on the hob side and, opposite, a 22-inch sink counter and an 18-inch pantry, leaving a clear 3 ft aisle.', 'Hob under the chimney on the south wall, as in the booklet; your fridge sits at the end of that run beside the dining opening, not at the door, with a loft above it. The slot is 70 cm wide: please measure your fridge.', 'The sink sits in the corner of the north counter, under the window, so the rest of that counter is one clear prep surface; the back door opens outward, so it never swings into you. Microwave in the tall pantry at chest height, RO on the wall by the sink.', 'Utensil washing and the dishwasher move to the covered backyard wet kitchen through the rear door.']],
+  ['Guest room (rear, north-west, GF)', ['King hydraulic storage bed, head east, two nightstands.', '7 ft wardrobe with loft on the south wall; one door is a full-length mirror.', 'The sitting place is the window itself: the frame moves to the outer face and the deep reveal becomes a cushioned seat on the 18-inch sill. It sticks out only 4 inches and leaves the floor clear (1\'9" stays free at the bed foot).']],
+  ['Master Bedroom 2 (rear, north-west, 1F)', ['King storage bed, head east: south would put the headboard on the toilet wall, and north is the direction Vastu avoids.', 'No loose dressing table: a dressing bay is built into the 4\'1" wardrobe in the dressing area (drawers, quartz top, lit full-width mirror, a stool that tucks under).', 'The seat is the window reveal itself, cushion and bolsters on a wooden board, nothing on the floor.', 'L-shaped wardrobes in the dressing area, about 9 ft of run.', 'Door re-hung so it no longer blocks the dressing opening (see the checklist).']],
+  ['Master Bedroom 1 (front, south-east, 1F)', ['Queen storage bed with the head on the south wall, opposite the toilet and balcony, with nightstands and brass sconces.', 'Sliding 6\'8" wardrobe by the entry plus a 7\'9" wardrobe with loft beside the bed: about 14½ ft of storage.', 'No TV for now (the wall stays ready for one); fold-down wall desk beside the east window. No separate sitting area in the bedroom.', 'The dressing table moves into the 7\'9" wardrobe: a 2\'9" open bay in the middle with drawers, a quartz top, a lit full-width mirror and a stool; one sliding-wardrobe shutter is a full-length mirror.', 'Balcony with cane chairs and a tea table, opening straight off the bedroom.']],
+  ['All four toilets', ['One kit for all four, as modern practice suggests: warm travertine-look walls (not white), the same matt stone-look floor, the same oak wall-hung vanity, round gold mirror and brass fittings. Each toilet then gets ONE accent wall, the shower wall: terracotta (GF), soft blue (Master Bedroom 2), sage fluted (Master Bedroom 1), charcoal (2F). They read as a family, each with its own character.', 'Wall-hung vanities with drawers and an LED glow underneath (no pedestal basins), brass tile trim at 7 ft, a lit niche in every shower.', 'Matt anti-skid (R11) 600×600 floor tiles, the same in all four, sloped to the drain, with a step-down at the door.', 'A 25 L storage geyser on the wall above each WC, feeding the shower mixer and the basin.', 'A splash-proof (IPX4) wall heater in each toilet, away from the shower, for winter mornings.', 'Geysers and heaters run on mains only (not on the inverter).']],
   ['Office + gym (rear, north-west, 2F)', ['One 4.5 ft desk fixed to the north wall (no legs, one drawer), where you face north with the window on your left, so video calls are lit from the side. Shelves above it.', 'Navy or linen sofa-cum-bed (opens to about 4.5×6.5 ft) for gatherings and overflow guests.', 'With the desk fixed to the wall, the middle of the room stays free: yoga rug in front of a 4\'5" × 6\' gym mirror, and a compact dumbbell rack.', 'Walk-in store next door for luggage and seasonal clothes.']],
   ['Pooja cabin (terrace, north-east)', ['Nothing can be built on the terrace, so the pooja room is a removable prefab cabin (about 6\'1" × 5\'5" outside): a light steel frame with insulated panels, clad in fluted teak-look WPC outside and light oak inside, with its own insulated roof panel.', 'It stands on a raised modular deck on adjustable pedestals, so rainwater runs underneath and nothing is drilled into the slab or parapet. It unbolts and lifts out in a day.', 'Backlit jaali mandir on the east wall: you face east while praying. A louvred vent up high lets diya and agarbatti smoke out.', 'WPC-framed door with reeded glass and brass bells, opening from the covered terrace. Power comes from a socket on the terrace wall.']],
   ['Terrace + parking', ['Terrace: no permanent structure. Half of it (the side by the stairs and the pooja cabin) is under a removable canvas shade on a free-standing aluminium frame held down by heavy planters, so nothing is drilled into the slab or parapet. Roll-down outdoor blinds on the open side close it in for rain or privacy. Clothes-drying stand underneath; the open half has planters only.', 'Parking: the Grand Vitara is about 5\'11" wide in an 8\'3" bay. Park with the passenger side 5–6 inches off the south wall so the driver gets about 2 ft; add rubber wall guards and a wheel stop. EV point at the end wall.']],
@@ -674,11 +774,11 @@ document.getElementById('roomcards').innerHTML = rooms.map(([t, l]) =>
 
 const store = [
   ['Master Bedroom 1', 'Sliding wardrobe + tall wardrobe with loft', '14½ ft', 'Both your clothes, with drawers and a long-hanging bay'],
-  ['Master Bedroom 2 dressing', 'L-shaped wardrobes', '9 ft', 'Clothes, saris on pull-out rods, a locker'],
+  ['Master Bedroom 2 dressing', 'L-shaped wardrobes with a built-in dressing bay', '9 ft', 'Clothes, saris on pull-out rods, a locker, make-up drawers'],
   ['2F walk-in', 'Hanging + shelves, seasonal storage', '10 ft', 'Winter wear, luggage, extra bedding'],
   ['Guest room', 'Wardrobe with loft', '7 ft', 'Guest use plus overflow linen'],
   ['3 beds', 'Hydraulic lift-up storage', '3 beds', 'Quilts, blankets, rarely used items'],
-  ['Dining', 'Two glass crockery units + drawer sideboard', '11 ft', 'Display crockery, glassware, cutlery, table linen'],
+  ['Dining', 'Glass crockery unit + drawer sideboard', '8\'6"', 'Display crockery, glassware, cutlery, table linen'],
   ['Kitchen', 'Base and wall cabinets, 18" tall pantry, fridge loft', '≈20 ft', 'Daily crockery, groceries, appliances'],
   ['Under-stair', 'Two deep pull-outs + laundry tower', '≈8 ft', 'Big vessels, festive dinner sets, cleaning supplies'],
   ['Living', 'TV console drawers, window console, shoe console', '≈12 ft', 'Media, everyday shoes, odds and ends'],
@@ -702,11 +802,12 @@ const chk = [
   ['Approve and order tiles', 'Per the schedule above, one batch per tile type, with the 600×1200 upgrade for the main floor.', 'Urgent'],
   ['Inverter wiring', 'Separate inverter circuit at the DB for lights, fans and key sockets, plus a 16 A point and earthing in the under-stair cabinet.', 'Before plaster'],
   ['Re-hang two doors', 'Master Bedroom 2 door: move the hinge to the other jamb so the leaf opens against the wall, not across the dressing. Second-floor office door: same, so it does not block the walk-in store.', 'Before frames are fixed'],
-  ['Backyard wet kitchen', 'Water inlet and drain for a utensil sink and dishwasher outside the kitchen rear door, a 16 A socket, and a light point. Confirm the society allows a polycarbonate roof on a pergola.', 'Before tiling'],
+  ['Backyard wet kitchen', 'Water inlet and drain for a utensil sink and dishwasher outside the kitchen rear door, a 16 A socket, two light points, and a rain gutter + downpipe for the backyard roof. Confirm the society allows covering the whole yard with a polycarbonate roof.', 'Before tiling'],
   ['Kitchen chimney duct', 'Both side walls are shared with the neighbours, so the 6-inch chimney duct must run along the ceiling to the rear (west) wall and out there.', 'Before tiling'],
   ['Pooja cabin on the terrace', 'Nothing to build: the cabin is prefab and stands on its own deck. Only give a weatherproof socket and a light point on the inverter circuit on the terrace wall near the north-east corner, and make sure that corner drains to a rainwater outlet.', 'Before terrace tiling'],
   ['Terrace shade', 'Nothing to build: the shade stands on weighted planters. Only make sure the covered half slopes to a rainwater outlet and there is a light point and socket near the pooja cabin.', 'Before terrace tiling'],
-  ['Stairs', 'Single-piece light granite treads with rounded nosing in place of tiles on treads.', 'With flooring'],
+  ['Stairs', 'Single-piece light granite treads with rounded nosing in place of tiles on treads. Keep the first-floor landing open to the upper flight; leave fixing points for the handrail and the guard rails round the stair well on the 1F and 2F.', 'With flooring'],
+  ['Hand-wash + doors', 'A short stub wall (2\'3" long, full height) at the dining corner by the kitchen with a water inlet and drain for the hand-wash basin. Architrave casing on both faces of every internal door.', 'Before plastering'],
   ['Toilet levels', 'A 10–15 mm step-down at every toilet door with a stone threshold, and floors sloped to the drain inside the glass shower area.', 'With flooring'],
   ['Ceiling plan', 'Keep the clear height; only a 6-inch perimeter drop for the LED cove in the living room, bedrooms and office. Fans on short downrods.', 'After tiling'],
   ['Parking', 'Anti-skid parking tiles with a fall to the road; EV charging point at the inner end of the bay.', 'With flooring'],
@@ -733,7 +834,7 @@ const qs = [
   'Your fridge and washing machine: what are their widths? The fridge slot is 70 cm and the laundry slot about 66 cm.',
   'Kitchen: keep the hob on the south wall as the booklet has it, or move it to the north wall so you cook facing north?',
   'Is the society fine with a removable cabin and shade on the terrace? (Both are fixed to nothing and can be taken down in a day.)',
-  'Does the society allow a covered pergola in the backyard?',
+  'Does the society allow a roof over the whole backyard?',
   'Feature walls: travertine-look tiles, or lime-wash paint to save money?',
   'Sofa-cum-bed colour: navy (more character) or linen (calmer)?',
 ];
@@ -748,27 +849,27 @@ const T = {"scenes":{"living":{"title":"Living room","fl":0,"u":7.95,"v":29.0,"y
 const ORDER = ['living','dining','kitchen','backyard','understair','gbath','guest','lounge','parents','pdress','pbath','master','mdress','mbath','balcony','office','bath2','terrace','terrace2','pooja'];
 const NOTE = {
   living: 'Sofa on the south wall, your TV on the travertine wall opposite, a console and tall plant in the window corner.',
-  dining: 'Table for six under the double-height void. The whole south wall is crockery: two lit glass units and a 6 ft sideboard.',
-  kitchen: 'Hob and chimney on the south wall (where the booklet puts the gas point), your fridge at the end of that run, sink on the opposite counter with a clear 3 ft aisle to stand in, 18-inch pantry beside it.',
-  backyard: 'Covered wet kitchen for utensil washing and the dishwasher, the rest kept as garden. No seating out here.',
-  gbath: 'Ground-floor toilet: matt anti-skid floor tiles, a 25 L geyser above the WC, a splash-proof wall heater and a glass shower.',
-  pdress: 'The dressing area of Master Bedroom 2: L-shaped wardrobes with lofts, one shutter faced with a full-length mirror, and the toilet door. The dressing table with a lit mirror is just outside, on the bedroom side of this wall.',
-  pbath: 'Master Bedroom 2 toilet: matt anti-skid floor, a 25 L geyser above the WC and a wall heater for winter mornings.',
-  mdress: 'The wardrobe wall by the door of Master Bedroom 1: a 6\'8" sliding wardrobe with one full-length mirror shutter. The dressing table is across the room, between the balcony door and the window.',
-  bath2: 'Second-floor toilet: matt anti-skid floor, a 25 L geyser above the WC and a wall heater.',
+  dining: 'Table for six under the double-height void, a 6 ft sideboard and a lit glass unit on the south wall. Behind you, in the corner by the kitchen, the hand-wash basin where you face east.',
+  kitchen: 'Hob and chimney on the south wall (where the booklet puts the gas point), your fridge at the end of that run. On the opposite counter the sink is in the corner under the window, leaving the rest free to work on; the microwave is in the tall pantry.',
+  backyard: 'The whole yard is under one clear polycarbonate roof and paved: wet kitchen with sink and dishwasher, potted plants in the raised planter. No seating out here.',
+  gbath: 'Ground-floor toilet: the house kit (travertine-look walls, matt floor, oak vanity, round gold mirror) with a terracotta accent wall in the shower, 25 L geyser and a wall heater.',
+  pdress: 'The dressing area of Master Bedroom 2: L-shaped wardrobes with lofts and a dressing bay built into the wardrobe (drawers, quartz top, lit mirror, stool), and the toilet door.',
+  pbath: 'Master Bedroom 2 toilet: the house kit with a soft blue accent wall in the shower, grab bars, a rain shower behind glass, a 25 L geyser and a wall heater.',
+  mdress: 'The wardrobe wall by the door of Master Bedroom 1: a 6\'8" sliding wardrobe with one full-length mirror shutter. The dressing bay is built into the tall wardrobe beside the bed.',
+  bath2: 'Second-floor toilet: the house kit with a charcoal accent wall in the shower, oak vanity, round gold mirror, rain shower, 25 L geyser and a wall heater.',
   terrace2: 'Under the removable canvas shade, just outside the pooja cabin door: roll-down blind lowered on the open side, clothes-drying stand. Nothing here is fixed to the building.',
-  understair: 'Pull-outs under the first flight, louvered inverter cabinet under the landing, laundry tower by the toilet.',
-  guest: 'King storage bed with the head to the east, 7 ft wardrobe with loft on the south wall, bench by the window.',
-  lounge: 'The landing at the glass railing, kept clear: there is no room for seating here.',
-  parents: 'King storage bed with the head to the east (not against the toilet wall), a 5 ft dressing table with a lit mirror and a stool, and the dressing area through the side opening.',
-  master: 'Queen storage bed with the head to the south, away from the toilet and balcony. A dressing table with a lit mirror between the balcony door and the window, two wardrobes, a fold-down desk by the east window, no TV for now.',
-  mbath: 'Warm sand stone-look wall tiles with a sage wall behind the basin, matt anti-skid floor, wall-hung WC with a 25 L geyser above it, a wall heater, oak vanity, glass shower.',
+  understair: 'Pull-outs under the first flight, louvered inverter cabinet under the landing, laundry tower by the toilet. The stair rail is one continuous teak handrail on brass-finish balusters.',
+  guest: 'King storage bed with the head to the east, 7 ft wardrobe with loft and a full-length mirror door, and a cushioned seat built into the window reveal itself (nothing on the floor).',
+  lounge: 'The landing at the glass railing, kept clear. The upper flight now opens straight onto it, with a guard rail along the open edge of the stair well.',
+  parents: 'King storage bed with the head to the east (not against the toilet wall), a cushioned seat built into the window reveal, and the dressing area (with the dressing bay in the wardrobe) through the side opening.',
+  master: 'Queen storage bed with the head to the south, away from the toilet and balcony. Two wardrobes, the tall one with a dressing bay built in, and a fold-down desk by the east window. No separate sitting area, no TV for now.',
+  mbath: 'The house kit with a sage fluted accent wall in the shower and a lit niche, oak vanity with quartz top and a round gold mirror, 25 L geyser and a wall heater.',
   balcony: 'Wood-look tiles, two simple chairs and a tea table (no sofa), facing east.',
-  office: 'One desk, fixed to the north wall: you face north with the window on your left. Sofa-cum-bed, and the middle of the room free for the yoga mat in front of the gym mirror.',
+  office: 'One desk, fixed to the north wall: you face north with the window on your left. Sofa-cum-bed, the middle free for the yoga mat. Four downlights and a brighter cove make it as bright as the other rooms.',
   terrace: 'Half the terrace under a removable canvas shade on a free-standing frame (no permanent structure), with roll-down blinds to close it in and a clothes-drying stand. The open half has only plants.',
   pooja: 'Inside the removable pooja cabin in the north-east corner of the terrace. Light-oak lining, the mandir on the east wall, so you face east while praying; a louvred vent up high lets diya smoke out.'
 };
-const NB = {"living": "Sofa on the south wall, a wall-hung laminate TV unit for your TV on the wall opposite, plain painted ceiling with LED panels, one plant in the window corner.", "dining": "Table for six under the double-height void, one 6 ft laminate crockery sideboard on the south wall and three simple pendants instead of the chandelier.", "kitchen": "Same layout: hob and chimney on the south wall, your fridge at the end of the run, sink on the opposite counter with 3 ft to stand, pantry beside it. Laminate shutters, builder granite top.", "guest": "King box-storage bed with the head to the east, 7 ft laminate wardrobe, ready-made curtains.", "parents": "King box-storage bed with the head to the east, L-shaped wardrobes with lofts, a laminate dressing table with a mirror and a stool. An AC is included here.", "pdress": "The dressing area: L-shaped laminate wardrobes with lofts, one shutter faced with a full-length mirror.", "mdress": "The wardrobe wall by the door: a 6'8\" hinged laminate wardrobe with one full-length mirror shutter. The dressing table is by the window.", "gbath": "Builder fittings, matt anti-skid floor tiles, a 15 L geyser above the WC, one fixed glass shower panel.", "pbath": "Matt anti-skid floor, a 15 L geyser above the WC and a wall heater (the parents' toilet gets the only heater in this version).", "bath2": "Matt anti-skid floor, a 15 L geyser above the WC, one fixed glass shower panel.", "backyard": "A utensil sink under a simple polycarbonate cover; the dishwasher can come later. The rest is garden, no seating.", "master": "Queen hydraulic bed with the head to the south, two hinged laminate wardrobes, a laminate dressing table with a mirror by the window, the fold-down desk. An AC is included here.", "mbath": "Builder fittings and tiles (matt anti-skid floor), a ready-made vanity, one fixed glass shower panel, a 15 L geyser above the WC.", "office": "One wall-mounted laminate desk facing north, sofa-cum-bed, gym mirror and yoga corner; no false ceiling."}; if (NB) Object.assign(NOTE, NB);
+const NB = {"living": "Sofa on the south wall, a wall-hung laminate TV unit for your TV on the wall opposite, plain painted ceiling with LED panels, one plant in the window corner.", "dining": "Table for six under the double-height void, one 6 ft laminate crockery sideboard on the south wall and three simple pendants instead of the chandelier.", "kitchen": "Same layout: hob and chimney on the south wall, your fridge at the end of the run, the sink in the corner under the window, microwave on a shelf in the pantry. Laminate shutters, builder granite top.", "guest": "King box-storage bed with the head to the east, 7 ft laminate wardrobe with a mirror door, a cushioned seat in the window reveal, ready-made curtains.", "parents": "King box-storage bed with the head to the east, a seat in the window reveal, L-shaped wardrobes with lofts and a laminate dressing bay built in. An AC is included here.", "pdress": "The dressing area: L-shaped laminate wardrobes with lofts and a dressing bay with a mirror and LED strip.", "mdress": "The wardrobe wall by the door: a 6'8\" hinged laminate wardrobe with one full-length mirror shutter. The dressing bay is in the tall wardrobe beside the bed.", "gbath": "The house kit in simpler tiles: beige stone-look walls with a terracotta accent wall in the shower, builder fittings, a ready-made oak-finish vanity, a 15 L geyser, one fixed glass panel.", "pbath": "Beige walls with a soft blue accent wall in the shower, a ready-made vanity, grab bars, a 15 L geyser and a wall heater (Master Bedroom 2's toilet gets the only heater in this version).", "bath2": "Beige walls with a charcoal accent wall in the shower, a ready-made vanity, a round mirror, a 15 L geyser, one fixed glass shower panel.", "backyard": "The whole yard under an MS-frame polycarbonate roof, paved; utensil sink now, the dishwasher can come later. No seating.", "master": "Queen hydraulic bed with the head to the south, two hinged laminate wardrobes (the tall one with a dressing bay), the fold-down desk. No separate sitting area. An AC is included here.", "mbath": "Beige walls with a sage accent wall in the shower, builder fittings, a ready-made vanity, one fixed glass shower panel, a 15 L geyser above the WC.", "office": "One wall-mounted laminate desk facing north, sofa-cum-bed, gym mirror and yoga corner; no false ceiling, but extra LED panels so it is as bright as the other rooms."}; if (NB) Object.assign(NOTE, NB);
 const S = T.scenes;
 const tip = (div, text) => { const b = document.createElement('span'); b.className = 'hsl'; b.textContent = text; div.appendChild(b); };
 const scenes = {};

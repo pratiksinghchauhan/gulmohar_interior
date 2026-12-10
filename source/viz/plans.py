@@ -26,7 +26,7 @@ ROOMS = {
     0: [(8.65, 19.55, 22.0, 34.6, 'LIVING'), (10.4, 19.55, 10.4, 22.0, 'DINING  (double-height void)'),
         (12.7, 19.55, 0, 10.0, 'KITCHEN'), (0, 12.3, 0, 10.0, 'GUEST BEDROOM'), (0, 8.25, 19.8, 24.2, 'TOILET'),
         (0, 8.25, 24.6, 41.0, 'CAR PARKING\nGrand Vitara 15\'x5.9\''), (0, 9.05, 10.4, 19.4, ''), (8.65, 10.4, 10.4, 22.0, ''), (9.05, 12.3, 10.4, 10.4, ''),
-        (0, 19.55, -9.0, -0.75, 'BACKYARD\ngarden + covered\nwet kitchen')],
+        (0, 19.55, -9.0, -0.75, 'BACKYARD\nfully covered\n+ wet kitchen')],
     1: [(0, 12.95, 0, 10.3, 'MASTER BEDROOM 2'), (13.25, 19.55, 0, 5.6, 'TOILET'), (13.25, 19.55, 6.0, 10.8, 'DRESSING'),
         (9.15, 14.55, 11.2, 20.0, 'LANDING'), (9.15, 19.55, 20.4, 39.7, 'MASTER BEDROOM 1'), (0, 8.75, 26.6, 32.4, 'MASTER 1 TOILET'),
         (0, 8.75, 32.9, 39.7, 'BALCONY'), (0, 8.75, 19.4, 26.1, 'PASSAGE'), (14.55, 19.55, 11.2, 20.0, 'VOID\n(open to dining)')],
@@ -36,14 +36,14 @@ ROOMS = {
 # door swing side: +1 = opens toward +v (or +u for along v), -1 toward -v
 DOOR_SIDE = {'d_gbed': -1, 'd_gtoil': 1, 'd_kback': -1, 'd_main': -1, 'd_par': -1, 'd_mas': 1, 'd_mtoil': -1, 'd_off': -1}
 FIXTURES = {  # (kind, u, v) or ('shower', u0,u1,v0,v1) / ('vanity', u0,u1,v0,v1)
-    0: [('wc', 4.15, 23.5), ('basin', 7.3, 23.6), ('shower', 0, 2.35, 19.8, 24.2),
+    0: [('wc', 4.15, 23.5), ('vanity', 6.25, 8.15, 22.72, 24.2), ('shower', 0, 2.35, 19.8, 22.5),
         ('sink', 13.6, 2.6), ('hob', 18.55, 4.75), ('sink', 15.8, -7.5)],
-    1: [('wc', 18.9, 2.8), ('basin', 14.2, 0.6), ('shower', 15.6, 17.6, 3.6, 5.6),
-        ('wc', 4.45, 27.3), ('vanity', 5.9, 8.6, 26.6, 28.2), ('shower', 0, 3.35, 26.6, 32.4)],
-    2: [('wc', 18.9, 2.5), ('basin', 13.8, 0.6), ('shower', 15.0, 17.4, 3.2, 5.0)],
+    1: [('wc', 18.9, 4.2), ('vanity', 13.35, 15.3, 0, 1.48), ('shower', 16.45, 19.55, 0, 3.3),
+        ('wc', 4.45, 27.3), ('vanity', 5.9, 8.6, 26.6, 28.2), ('shower', 0, 3.35, 26.6, 30.2)],
+    2: [('wc', 18.9, 3.95), ('vanity', 12.85, 14.65, 0, 1.48), ('shower', 16.3, 19.55, 0, 2.9)],
 }
 LABEL_AT = {'LIVING': (27.0, 11.2), 'DINING  (double-height void)': (16.0, 10.95), 'GUEST BEDROOM': (5.0, 9.45),
-            'KITCHEN': (6.0, 16.3), 'MASTER BEDROOM 2': (5.0, 9.4), 'MASTER BEDROOM 1': (32.8, 11.6), 'MASTER 1 TOILET': (31.0, 5.0), 'BALCONY': (38.3, 4.4), 'DRESSING': (7.2, 15.6), 'TOILET': (1.9, 16.6), 'BACKYARD\ngarden + covered\nwet kitchen': (-4.9, 6.5), 'TERRACE': (36.0, 4.0)}
+            'KITCHEN': (6.0, 16.3), 'MASTER BEDROOM 2': (5.0, 9.4), 'MASTER BEDROOM 1': (32.8, 11.6), 'MASTER 1 TOILET': (31.0, 5.0), 'BALCONY': (38.3, 4.4), 'DRESSING': (7.2, 15.6), 'TOILET': (1.9, 16.6), 'BACKYARD\nfully covered\n+ wet kitchen': (-4.9, 6.5), 'TERRACE': (36.0, 4.0)}
 SHORT = {'Deep pull-out: dinner sets / big vessels': 'Deep pull-outs', 'Low pull-out: festive/ occasional items': 'Low pull-outs',
          'Laundry: front-load W/M + detergent cabinet': 'Washer +\ncabinet', 'Inverter + batteries (louvered)': 'Inverter\n(louvered)',
          'Appliance counter (microwave, air fryer)': 'Appliance counter', 'Tall pantry 18" deep': 'Tall pantry 18"',
@@ -91,8 +91,8 @@ def draw(fl, out):
                         f"{ft_in(v1 - v0)} x {ft_in(u1 - u0)}", ha='center', va='center', fontsize=6.5, color=ACC, zorder=6)
     # backyard pergola
     if fl == 0:
-        R(ax, 11.5, 19.55, -9.0, -5.5, fc='none', ec=ACC, lw=0.8, ls='--', zorder=2)
-        ax.text(-7.2, 11.9, ('MS frame + polycarbonate cover' if SUF else 'pergola + polycarbonate roof'), fontsize=6, color=ACC)
+        R(ax, 0.1, 19.45, -8.9, -0.85, fc='none', ec=ACC, lw=0.8, ls='--', zorder=2)
+        ax.text(-4.8, 11.9, ('whole yard under MS frame + polycarbonate roof' if SUF else 'whole yard under steel + polycarbonate roof'), fontsize=5.5, color=ACC, ha='center')
         ax.add_patch(Rectangle((24.8, 0.9), 15.0, 5.9, fc='none', ec='#8a8a8a', lw=0.8, ls=':', zorder=3))
         ax.text(32.3, 7.4, 'keep 2 ft clear on driver side', fontsize=6, color='#666', ha='center')
         ax.text(39.5, 3.8, 'EV\npoint', fontsize=6, color='#666', ha='center')

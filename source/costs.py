@@ -5,6 +5,10 @@ from published 2026 guides x measured quantity; 'est' = my estimate for a compar
 import csv, json, html
 
 L = {  # sources
+ 'van': 'https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025',
+ 'grab': 'https://www.amazon.in/Viking-Grab-Bar-Stainless-Brushed/dp/B0CLX6V1H9',
+ 'ledm': 'https://www.amazon.in/STARLEAD-Bathroom-Mirror-LED-Lights-Bathroom-LED-Mirror-Waterproof/dp/B08Y6PS99C',
+ 'lam': 'https://www.merinolaminates.com/en/design/14172-light-drift-oak/',
  'gey25': 'https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white',
  'gey15': 'https://www.smartprix.com/geysers/crompton-brand/price-5000_to_7000',
  'heat': 'https://www.bajajfinserv.in/wall-mounted-room-heaters',
@@ -61,13 +65,18 @@ add(W, 'Floor tile upgrade', 'Kajaria/Somany 600x1200 satin marble-look GVT; you
 add(W, 'Terrace + balcony wood-look tiles', '200x1200 matt anti-skid, incl. 8% wastage', 350, 'sq ft', 65, 'rate', 'tile')
 add(W, 'Granite stair treads upgrade', 'Light granite treads + risers instead of vitrified (difference)', 1, 'lot', 35000, 'est')
 add(W, 'Anti-skid toilet floor tiles', '600x600 matt anti-skid (R11) greige in all 4 toilets; the builder spec says anti-skid, insist on R11 matt, not glossy. Upgrade over builder rate, incl. 8% wastage', 170, 'sq ft', 25, 'est', 'tile')
-add(W, 'Sage accent tile (toilets)', 'Glazed subway tile on the basin wall of each toilet, extra over the builder tile', 180, 'sq ft', 120, 'est')
+add(W, 'Accent wall tiles (toilets)', 'One accent wall per toilet, the shower wall: terracotta zellige-look (GF), soft blue (MB2), sage fluted (MB1), charcoal (2F); extra over the builder tile', 200, 'sq ft', 150, 'est', 'tile')
+add(W, 'Travertine-look base wall tiles (toilets)', 'Same warm 600x1200 matt stone-look on the other walls of all four toilets, instead of plain white; extra over the builder tile', 600, 'sq ft', 55, 'est', 'tile')
+add(W, 'Anti-skid floor tiles (toilets)', 'The same matt stone-look floor in all four toilets, extra over the builder tile', 150, 'sq ft', 80, 'est', 'tile')
+add(W, 'Brass trim + lit shower niches', 'Brass tile edge at 7 ft in all toilets, one LED-lit niche per shower', 4, 'toilet', 6000, 'est')
 add(W, 'Premium paint', 'Asian Paints Royale-class emulsion over builder putty, walls + ceilings', 7000, 'sq ft', 22, 'rate', 'paint')
 add(W, 'Inverter', 'Luminous Optimus 3500 (3 kVA pure sine)', 1, 'no', 20899, 'seen', 'inv')
 add(W, 'Inverter batteries', '150 Ah tall tubular (Luminous LPTT12150H class); 3 if the inverter is 36 V, 2 if 24 V', 3, 'no', 16000, 'est', 'inv')
 add(W, 'Inverter wiring + trolley', 'Separate inverter circuit at the DB (lights, fans, router, fridge)', 1, 'lot', 7000, 'est')
 add(W, 'BLDC ceiling fans', 'Atomberg Renesa 1200 mm (living, guest, both master bedrooms, office)', 5, 'no', 3899, 'seen', 'fan')
-add(W, 'COB downlights', 'Wipro/Philips 6-9 W COB, 2700 K (all rooms + passages)', 60, 'no', 740, 'seen', 'cob')
+add(W, 'COB downlights', 'Wipro/Philips 6-9 W COB, 2700 K (all rooms + passages; 4 extra in the top-floor office)', 64, 'no', 740, 'seen', 'cob')
+add(W, 'Stair railing upgrade + stair-well guards', 'Teak handrail on brass-finish square balusters (4" gaps), newel posts, plus 1 m guard rails round the open stair well on the 1F and 2F; difference over the builder MS railing', 60, 'rft', 1400, 'est')
+add(W, 'Door frames + architraves', 'Moulded casing on both faces of all 9 internal doors, so every leaf sits in a proper frame', 9, 'door', 3500, 'est')
 add(W, 'Electrician labour (lights, fans, coves)', 'Fixing + cove drivers + switch changes', 1, 'lot', 30000, 'est')
 add(W, 'Split ACs (optional)', 'Daikin 1.5 T 5-star inverter, living + guest + both master bedrooms + office', 5, 'no', 48990, 'seen', 'ac')
 add(W, 'AC installation + copper', 'Standard install + extra copper/stand', 5, 'no', 5500, 'est')
@@ -87,8 +96,9 @@ add(LV, 'Curtains', 'Floor-to-ceiling sheer + lined side panels, ceiling track',
 
 DN = 'Dining'
 add(DN, '6-seater dining set', 'Wooden Street Janet sheesham, cushioned chairs (honey)', 1, 'set', 49989, 'seen', 'dine')
-add(DN, 'Glass crockery units', '2 units 2\'6" x 7\', glass shutters, LED shelves', 35, 'sq ft', 2200, 'rate', 'ward')
+add(DN, 'Glass crockery unit', '1 unit 2\'6" x 7\', glass shutters, LED shelves (the other corner is now the hand-wash)', 17.5, 'sq ft', 2200, 'rate', 'ward')
 add(DN, 'Crockery sideboard 6 ft', 'Drawers, quartz/oak top', 1, 'no', 60000, 'est')
+add(DN, 'Hand-wash corner', 'Short stub wall (brick + plaster, travertine cladding on the dining side) so you face east, wall-hung 2 ft vanity + basin + tap, round mirror, plumbing + drain', 1, 'lot', 38000, 'est', 'van')
 add(DN, 'Chandelier', 'Brass cascade for the double-height void', 1, 'no', 45000, 'est')
 add(DN, 'Painting / art', 'Large canvas for the void wall', 1, 'no', 15000, 'est')
 
@@ -99,6 +109,7 @@ add(KT, 'Counter upgrade to quartz (optional)', 'Over builder granite', 26, 'sq 
 add(KT, 'Backsplash', '75x300 gloss subway tile', 45, 'sq ft', 120, 'est')
 add(KT, 'Built-in hob 75 cm', 'Faber Bella HT754, 4 brass burners', 1, 'no', 33990, 'seen', 'hob')
 add(KT, 'Chimney 90 cm', 'Faber filterless auto-clean BLDC', 1, 'no', 18990, 'seen', 'chim')
+add(KT, 'Microwave housing in the tall pantry', 'Ventilated shelf at chest height, frees the counter (sink moved to the corner under the window)', 1, 'no', 6000, 'est', 'kit')
 add(KT, 'Microwave 32 L convection', 'LG MC3286BLU', 1, 'no', 19440, 'seen', 'mw')
 add(KT, 'Air fryer 6.2 L', 'Philips NA130', 1, 'no', 6999, 'seen', 'af')
 add(KT, 'Induction cooktop', 'Prestige PIC 6.1 V3', 1, 'no', 4780, 'seen', 'ind')
@@ -109,8 +120,9 @@ BY = 'Backyard wet kitchen'
 add(BY, 'Dishwasher', 'Bosch SMS66GW01I 13-place, kadhai programme', 1, 'no', 44000, 'seen', 'dw')
 add(BY, 'Outdoor base cabinets', 'Aluminium/WPC carcass (no ply outdoors), ~6\'10"', 7, 'rft', 8000, 'est')
 add(BY, 'Utensil sink + tap + granite top', 'Deep SS sink, pull-out tap', 1, 'lot', 17000, 'est')
-add(BY, 'Pergola over wet kitchen', 'Aluminium frame, polycarbonate roof, ~8x12 ft', 96, 'sq ft', 1000, 'rate', 'perg')
-add(BY, 'Plants + shrubs', 'No seating in the backyard', 1, 'lot', 15000, 'est')
+add(BY, 'Roof over the whole backyard', 'Powder-coated steel frame (ledger on the house wall at 9\'6", 3 posts on the rear wall) + clear 6 mm multiwall polycarbonate with gutter, ~19\'6" x 7\'10"', 155, 'sq ft', 700, 'rate', 'perg')
+add(BY, 'Paving the yard', 'Matt stone-look outdoor pavers in place of grass (covered yard)', 150, 'sq ft', 90, 'est')
+add(BY, 'Potted plants + 2 lights', 'Plants in the raised planter (daylight through the clear roof), 2 downlights', 1, 'lot', 15000, 'est')
 
 US = 'Under-stair + laundry'
 add(US, 'Deep + low pull-outs', '2 full-depth pull-out cabinets on heavy runners', 2, 'no', 27000, 'est')
@@ -123,14 +135,16 @@ add(GB, 'Mattress king 8"', 'Wakefit ShapeSense Orthopedic Classic 78x72x8', 1, 
 add(GB, 'Nightstands', 'Pair', 2, 'no', 7500, 'est')
 add(GB, 'Wardrobe 6\'10" x 7\'', 'BWR ply + laminate, hinged', 48, 'sq ft', 1500, 'rate', 'ward')
 add(GB, 'Loft over wardrobe', '2 ft', 14, 'sq ft', 1100, 'rate', 'ward2')
-add(GB, 'Bench + reading lamp', '', 1, 'lot', 12000, 'est')
+add(GB, 'Seat in the window reveal', '6\'10" wide: window frame re-fixed at the outer face, solid-wood seat board on the 18" sill with a 4" nosing, 3" cushion + 2 bolsters; nothing on the floor', 1, 'no', 15000, 'est')
+add(GB, 'Mirror shutter on the wardrobe', 'One full-length mirror door', 1, 'no', 6000, 'est')
 add(GB, 'False ceiling with cove', '', 123, 'sq ft', 140, 'rate', 'ceil')
 add(GB, 'Curtains', 'Sheer + blackout, 6\'10" window', 1, 'window', 12000, 'rate', 'curt')
 
 T0 = 'Guest toilet (GF)'
 add(T0, 'Glass shower enclosure', '10 mm toughened, frameless, ~29 sq ft with hardware', 29, 'sq ft', 950, 'rate', 'glass')
 add(T0, 'CP fitting upgrade', 'Jaquar shower mixer + basin mixer + overhead shower', 1, 'set', 12000, 'seen', 'jaq')
-add(T0, 'Mirror + accessories', 'LED mirror, towel rails, niches', 1, 'lot', 10000, 'est')
+add(T0, 'Wall-hung vanity 2 ft + basin', 'oak finish, 2 drawers, LED under-glow, wall-mounted mixer', 1, 'no', 16000, 'est', 'van')
+add(T0, 'Mirror + accessories', '80 cm round gold mirror, brass towel rail, paper holder', 1, 'lot', 9000, 'est')
 add(T0, 'Storage geyser 25 L', 'Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter', 1, 'no', 12000, 'seen', 'gey25')
 add(T0, 'Wall heater', 'Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower', 1, 'no', 3500, 'est', 'heat')
 
@@ -141,16 +155,17 @@ add(PB, 'Mattress king 8"', 'Wakefit ShapeSense Orthopedic Classic', 1, 'no', 16
 add(PB, 'Nightstands', 'Pair', 2, 'no', 7500, 'est')
 add(PB, 'L-shaped dressing wardrobes', '4\'10" + 4\'1" x 7\', BWR ply + laminate', 62, 'sq ft', 1500, 'rate', 'ward')
 add(PB, 'Lofts', '', 18, 'sq ft', 1100, 'rate', 'ward2')
-add(PB, 'Dressing table 5 ft + lit mirror + stool', 'Wall-hung, oak veneer + quartz top, 4 drawers, 3 ft backlit mirror, velvet stool tucked under; on the wall next to the dressing area', 1, 'no', 38000, 'est')
-add(PB, 'Full-length mirror shutter', 'One wardrobe shutter in the dressing area faced with mirror', 1, 'no', 6000, 'est')
-add(PB, 'Armchair + tea table + rug', '', 1, 'lot', 36000, 'est')
+add(PB, 'Dressing bay in the wardrobe', '2\'4" open bay in the 4\'1" wardrobe: 2 drawers + quartz top, full-width mirror with LED surround, cabinet above, stool tucks under', 1, 'no', 22000, 'est')
+add(PB, 'Seat in the window reveal', '5\'8" wide: window frame re-fixed at the outer face, solid-wood seat board with a 4" nosing, cushion + bolsters; nothing on the floor', 1, 'no', 14000, 'est')
+add(PB, 'Rug', '5 x 8 ft', 1, 'no', 9000, 'est')
 add(PB, 'False ceiling with cove', '', 134, 'sq ft', 140, 'rate', 'ceil')
 add(PB, 'Curtains', 'Sheer + blackout', 1, 'window', 12000, 'rate', 'curt')
 
 T1 = "Master Bedroom 2 toilet (1F)"
 add(T1, 'Glass shower partition', '10 mm, corner, ~26 sq ft', 26, 'sq ft', 950, 'rate', 'glass')
 add(T1, 'CP fitting upgrade', 'Jaquar set', 1, 'set', 12000, 'seen', 'jaq')
-add(T1, 'Grab bar + mirror + accessories', 'Grab bar near WC and shower for parents', 1, 'lot', 12000, 'est')
+add(T1, 'Wall-hung vanity 2 ft + basin', 'oak finish (same as every toilet), 2 drawers, LED under-glow, wall-mounted mixer', 1, 'no', 16000, 'est', 'van')
+add(T1, 'Grab bars + mirror + accessories', 'Grab bar near the WC and in the shower (Master Bedroom 2), round gold mirror, towel rail', 1, 'lot', 12000, 'est', 'grab')
 add(T1, 'Storage geyser 25 L', 'Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter', 1, 'no', 12000, 'seen', 'gey25')
 add(T1, 'Wall heater', 'Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower', 1, 'no', 3500, 'est', 'heat')
 
@@ -159,11 +174,11 @@ add(MB, 'Queen bed, hydraulic storage', 'Solid sheesham (Wakefit Andromeda queen
 add(MB, 'Mattress queen 8"', 'Wakefit ShapeSense Orthopedic Classic 78x60', 1, 'no', 14000, 'est', 'matt')
 add(MB, 'Nightstands + wall sconces', '', 1, 'lot', 22000, 'est')
 add(MB, 'Sliding wardrobe 6\'8"', '21" deep, sliding hardware, one full-length mirror shutter', 47, 'sq ft', 1800, 'rate', 'ward')
-add(MB, 'Dressing table 3.6 ft + lit mirror + stool', 'Wall-hung, oak veneer + quartz top, 3 drawers, backlit mirror, velvet stool; between the balcony door and the window (daylight from the side)', 1, 'no', 32000, 'est')
-add(MB, 'Wardrobe 7\'9" x 7\'', 'Hinged, BWR ply + laminate', 54, 'sq ft', 1500, 'rate', 'ward')
+add(MB, 'Wardrobe 7\'9" x 7\' with dressing bay', 'Hinged, BWR ply + laminate; 2\'9" open dressing bay in the middle (drawers, quartz top, lit full-width mirror, stool)', 54, 'sq ft', 1500, 'rate', 'ward')
 add(MB, 'Lofts', '', 17, 'sq ft', 1100, 'rate', 'ward2')
 add(MB, 'Fold-down wall desk + folding chair', 'Wall-mounted, folds flat when not in use', 1, 'lot', 18000, 'est')
-add(MB, 'Reading chair + side table + rug', '', 1, 'lot', 38000, 'est')
+add(MB, 'Dressing bay fittings', 'Mirror, LED surround, quartz top, drawer runners, stool', 1, 'no', 16000, 'est')
+add(MB, 'Rug', '5 x 8 ft', 1, 'no', 9000, 'est')
 add(MB, 'False ceiling with cove', '', 200, 'sq ft', 140, 'rate', 'ceil')
 add(MB, 'Curtains', 'Window + balcony door, sheer + blackout', 2, 'window', 12000, 'rate', 'curt')
 
@@ -171,7 +186,7 @@ T2 = 'Master Bedroom 1 toilet (1F)'
 add(T2, 'Glass shower enclosure', '10 mm frameless, ~38 sq ft', 38, 'sq ft', 950, 'rate', 'glass')
 add(T2, 'Vanity with quartz top', '2\'8" wide, drawers', 1, 'no', 38000, 'est')
 add(T2, 'CP fitting upgrade', 'Jaquar set', 1, 'set', 12000, 'seen', 'jaq')
-add(T2, 'LED mirror + accessories', '', 1, 'lot', 12000, 'est')
+add(T2, 'Mirror + accessories', '80 cm round gold mirror, brass towel rail + paper holder', 1, 'lot', 10000, 'est')
 add(T2, 'Storage geyser 25 L', 'Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter', 1, 'no', 12000, 'seen', 'gey25')
 add(T2, 'Wall heater', 'Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower', 1, 'no', 3500, 'est', 'heat')
 
@@ -191,7 +206,8 @@ add(OF, 'Curtains', 'Sheer + blackout (video calls)', 1, 'window', 12000, 'rate'
 
 T3 = 'Toilet (2F)'
 add(T3, 'Glass shower partition', '10 mm, ~27 sq ft', 27, 'sq ft', 950, 'rate', 'glass')
-add(T3, 'Mirror + accessories', '', 1, 'lot', 8000, 'est')
+add(T3, 'Wall-hung vanity 2 ft + basin', 'oak finish (same as every toilet), 2 drawers, LED under-glow, wall-mounted mixer', 1, 'no', 16000, 'est', 'van')
+add(T3, 'Mirror + accessories', '80 cm round gold mirror, brass towel rail, paper holder', 1, 'lot', 9000, 'est')
 add(T3, 'Storage geyser 25 L', 'Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter', 1, 'no', 12000, 'seen', 'gey25')
 add(T3, 'Wall heater', 'Splash-proof (IPX4) wall-mounted fan heater, 2 kW, away from the shower', 1, 'no', 3500, 'est', 'heat')
 

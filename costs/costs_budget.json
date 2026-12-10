@@ -24,14 +24,25 @@
   },
   {
    "room": "Whole house",
-   "item": "Sage accent tile (toilets)",
-   "spec": "Glazed subway tile on the basin wall of each toilet, extra over the builder tile",
-   "qty": 180,
+   "item": "Accent wall tiles (toilets)",
+   "spec": "One accent wall per toilet, the shower wall: terracotta-look (GF), soft blue (MB2), sage (MB1), charcoal (2F); extra over the builder tile",
+   "qty": 200,
    "unit": "sq ft",
-   "rate": 90,
-   "amount": 16200,
+   "rate": 100,
+   "amount": 20000,
    "basis": "est",
-   "src": null
+   "src": "https://m.indiamart.com/impcat/glazed-vitrified-tiles.html"
+  },
+  {
+   "room": "Whole house",
+   "item": "Stone-look base wall tiles (toilets)",
+   "spec": "Same warm matt beige 300x600 on the other walls of all four toilets instead of plain white; small extra over the builder tile",
+   "qty": 600,
+   "unit": "sq ft",
+   "rate": 30,
+   "amount": 18000,
+   "basis": "est",
+   "src": "https://m.indiamart.com/impcat/glazed-vitrified-tiles.html"
   },
   {
    "room": "Whole house",
@@ -98,6 +109,28 @@
    "amount": 15750,
    "basis": "rate",
    "src": "https://m.indiamart.com/impcat/wipro-led-light.html"
+  },
+  {
+   "room": "Whole house",
+   "item": "Stair railing + stair-well guards",
+   "spec": "Wooden handrail on the builder MS balusters (re-spaced to 4\" gaps), newel posts, 1 m guards round the stair well on 1F and 2F (difference over builder)",
+   "qty": 60,
+   "unit": "rft",
+   "rate": 400,
+   "amount": 24000,
+   "basis": "est",
+   "src": null
+  },
+  {
+   "room": "Whole house",
+   "item": "Door architraves",
+   "spec": "Simple moulded casing, 9 internal doors",
+   "qty": 9,
+   "unit": "door",
+   "rate": 1800,
+   "amount": 16200,
+   "basis": "est",
+   "src": null
   },
   {
    "room": "Whole house",
@@ -277,6 +310,17 @@
   },
   {
    "room": "Dining",
+   "item": "Hand-wash corner",
+   "spec": "Short stub wall so you face east, ready-made 2 ft wall-hung vanity + basin + tap, round mirror, plumbing",
+   "qty": 1,
+   "unit": "lot",
+   "rate": 22000,
+   "amount": 22000,
+   "basis": "est",
+   "src": "https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025"
+  },
+  {
+   "room": "Dining",
    "item": "Pendant light",
    "spec": "Rattan/brass-look over the table",
    "qty": 1,
@@ -354,6 +398,17 @@
   },
   {
    "room": "Kitchen",
+   "item": "Microwave shelf in the tall pantry",
+   "spec": "Frees the counter (sink moved to the corner under the window)",
+   "qty": 1,
+   "unit": "no",
+   "rate": 3000,
+   "amount": 3000,
+   "basis": "est",
+   "src": null
+  },
+  {
+   "room": "Kitchen",
    "item": "Microwave 25-28 L convection",
    "spec": "IFB/LG basic convection",
    "qty": 1,
@@ -409,19 +464,30 @@
   },
   {
    "room": "Backyard wet kitchen",
-   "item": "Rain cover over wet kitchen",
-   "spec": "MS frame + polycarbonate, ~8x8 ft",
-   "qty": 64,
+   "item": "Roof over the whole backyard",
+   "spec": "MS frame (ledger on the house wall, 3 posts on the rear wall) + clear polycarbonate sheet with gutter, ~19'6\" x 7'10\"",
+   "qty": 155,
    "unit": "sq ft",
-   "rate": 650,
-   "amount": 41600,
+   "rate": 450,
+   "amount": 69750,
    "basis": "rate",
    "src": "https://alukraft.pages.dev/products/pergolas/"
   },
   {
    "room": "Backyard wet kitchen",
+   "item": "Paving the yard",
+   "spec": "Basic outdoor pavers in place of grass",
+   "qty": 150,
+   "unit": "sq ft",
+   "rate": 60,
+   "amount": 9000,
+   "basis": "est",
+   "src": null
+  },
+  {
+   "room": "Backyard wet kitchen",
    "item": "Plants",
-   "spec": "Pots + a few shrubs (no seating)",
+   "spec": "Pots in the planter (no seating)",
    "qty": 1,
    "unit": "lot",
    "rate": 5000,
@@ -507,6 +573,28 @@
    "src": "https://www.studiomatrx.org/guides/curtain-cost-per-window-india"
   },
   {
+   "room": "Guest bedroom (GF)",
+   "item": "Seat in the window reveal",
+   "spec": "6'10\" wide: frame re-fixed at the outer face, laminated ply seat board with a 4\" nosing, 3\" cushion; nothing on the floor",
+   "qty": 1,
+   "unit": "no",
+   "rate": 7500,
+   "amount": 7500,
+   "basis": "est",
+   "src": null
+  },
+  {
+   "room": "Guest bedroom (GF)",
+   "item": "Mirror shutter on the wardrobe",
+   "spec": "One full-length mirror door",
+   "qty": 1,
+   "unit": "no",
+   "rate": 3500,
+   "amount": 3500,
+   "basis": "est",
+   "src": null
+  },
+  {
    "room": "Guest toilet (GF)",
    "item": "Fixed glass shower panel",
    "spec": "8 mm toughened, one fixed panel (walk-in), ~15 sq ft",
@@ -519,8 +607,19 @@
   },
   {
    "room": "Guest toilet (GF)",
+   "item": "Wall-hung vanity 2 ft + basin",
+   "spec": "Ready-made HDHMR (Montage class), oak finish, 2 drawers",
+   "qty": 1,
+   "unit": "no",
+   "rate": 9000,
+   "amount": 9000,
+   "basis": "est",
+   "src": "https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025"
+  },
+  {
+   "room": "Guest toilet (GF)",
    "item": "Mirror + accessories",
-   "spec": "Mirror, towel rail, soap shelf (builder CP fittings)",
+   "spec": "Round gold mirror, towel rail, paper holder (builder CP fittings)",
    "qty": 1,
    "unit": "lot",
    "rate": 4000,
@@ -596,23 +695,12 @@
   },
   {
    "room": "Master Bedroom 2 (1F)",
-   "item": "Dressing table 5 ft + mirror + stool",
-   "spec": "Wall-hung, laminate, drawers, plain mirror with LED strip, stool",
+   "item": "Dressing bay in the wardrobe",
+   "spec": "Open bay in the 4'1\" wardrobe: drawers + laminate top, mirror with LED strip, stool",
    "qty": 1,
    "unit": "no",
-   "rate": 15000,
-   "amount": 15000,
-   "basis": "est",
-   "src": null
-  },
-  {
-   "room": "Master Bedroom 2 (1F)",
-   "item": "Full-length mirror shutter",
-   "spec": "One wardrobe shutter in the dressing area faced with mirror",
-   "qty": 1,
-   "unit": "no",
-   "rate": 3500,
-   "amount": 3500,
+   "rate": 10000,
+   "amount": 10000,
    "basis": "est",
    "src": null
   },
@@ -628,6 +716,17 @@
    "src": "https://www.studiomatrx.org/guides/curtain-cost-per-window-india"
   },
   {
+   "room": "Master Bedroom 2 (1F)",
+   "item": "Seat in the window reveal",
+   "spec": "5'8\" wide: frame re-fixed at the outer face, seat board with a 4\" nosing, cushion; nothing on the floor",
+   "qty": 1,
+   "unit": "no",
+   "rate": 7000,
+   "amount": 7000,
+   "basis": "est",
+   "src": null
+  },
+  {
    "room": "Master Bedroom 2 toilet (1F)",
    "item": "Fixed glass shower panel",
    "spec": "8 mm, ~15 sq ft",
@@ -640,8 +739,19 @@
   },
   {
    "room": "Master Bedroom 2 toilet (1F)",
+   "item": "Wall-hung vanity 2 ft + basin",
+   "spec": "Ready-made HDHMR (Montage class), oak finish, 2 drawers",
+   "qty": 1,
+   "unit": "no",
+   "rate": 9000,
+   "amount": 9000,
+   "basis": "est",
+   "src": "https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025"
+  },
+  {
+   "room": "Master Bedroom 2 toilet (1F)",
    "item": "Grab bars + mirror + accessories",
-   "spec": "Grab bar near WC and shower for parents",
+   "spec": "Grab bar near the WC and in the shower (Master Bedroom 2), round gold mirror, towel rail",
    "qty": 1,
    "unit": "lot",
    "rate": 6000,
@@ -717,12 +827,12 @@
   },
   {
    "room": "Master Bedroom 1 (1F)",
-   "item": "Dressing table 3.6 ft + mirror + stool",
-   "spec": "Wall-hung, laminate, drawers, plain mirror with LED strip, stool; between the balcony door and the window",
+   "item": "Dressing bay in the 7'9\" wardrobe",
+   "spec": "Open bay: drawers + laminate top, mirror with LED strip, stool",
    "qty": 1,
    "unit": "no",
-   "rate": 12000,
-   "amount": 12000,
+   "rate": 9000,
+   "amount": 9000,
    "basis": "est",
    "src": null
   },
@@ -904,12 +1014,23 @@
   },
   {
    "room": "Toilet (2F)",
+   "item": "Wall-hung vanity 2 ft + basin",
+   "spec": "Ready-made HDHMR (Montage class), oak finish, 2 drawers",
+   "qty": 1,
+   "unit": "no",
+   "rate": 9000,
+   "amount": 9000,
+   "basis": "est",
+   "src": "https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025"
+  },
+  {
+   "room": "Toilet (2F)",
    "item": "Mirror + accessories",
-   "spec": "",
+   "spec": "Round gold mirror, towel rail, paper holder",
    "qty": 1,
    "unit": "lot",
-   "rate": 3500,
-   "amount": 3500,
+   "rate": 4000,
+   "amount": 4000,
    "basis": "est",
    "src": null
   },
@@ -1080,28 +1201,28 @@
   }
  ],
  "subtotals": {
-  "Whole house": 410435,
+  "Whole house": 472435,
   "Living": 75747,
-  "Dining": 69000,
-  "Kitchen": 196479,
-  "Backyard wet kitchen": 60600,
+  "Dining": 91000,
+  "Kitchen": 199479,
+  "Backyard wet kitchen": 97750,
   "Under-stair + laundry": 30000,
-  "Guest bedroom (GF)": 92300,
-  "Guest toilet (GF)": 20450,
-  "Master Bedroom 2 (1F)": 140600,
-  "Master Bedroom 2 toilet (1F)": 25450,
-  "Master Bedroom 1 (1F)": 180600,
+  "Guest bedroom (GF)": 103300,
+  "Guest toilet (GF)": 29450,
+  "Master Bedroom 2 (1F)": 139100,
+  "Master Bedroom 2 toilet (1F)": 34450,
+  "Master Bedroom 1 (1F)": 177600,
   "Master Bedroom 1 toilet (1F)": 35400,
   "Balcony (1F)": 8000,
   "Office + gym (2F)": 47400,
-  "Toilet (2F)": 19950,
+  "Toilet (2F)": 29450,
   "Walk-in store (2F)": 15000,
   "Terrace": 74625,
   "Pooja cabin (terrace, north-east)": 108000,
   "Parking": 4000
  },
- "total": 1614036,
- "contingency": 161404,
- "grand": 1775440,
+ "total": 1772186,
+ "contingency": 177219,
+ "grand": 1949405,
  "ac": 86980
 }
