@@ -8,6 +8,8 @@ Phase,Room,Item,Product / spec,Qty,Unit,Rate (Rs),Amount (Rs),Price basis,From,S
 1,Whole house,Door frames + architraves,"Moulded casing on both faces of all 9 internal doors, so every leaf sits in a proper frame",9,door,3500,31500,est,full,
 1,Whole house,Electrical points during construction,"Light-point layout for the false ceilings, inverter circuit, AC points + copper pre-piping for the 3 later ACs, geyser 16 A points, dishwasher point in the backyard, hand-wash plumbing",1,lot,22000,22000,est,new,
 1,Whole house,Inverter wiring + trolley,"Separate inverter circuit at the DB (lights, fans, router, fridge)",1,lot,6000,6000,est,budget,
+1,Whole house,Two-shelf shower niches,"Built by the tiler in all four showers: 2 ft wide, two quartz shelves (shampoo, conditioner, body wash; soap and loofah above), LED strip, brass edge",4,no,4000,16000,est,new,
+2,Whole house,Towel rails + robe hooks by every shower,"On the dry wall just outside the shower glass: 60 cm brushed-gold towel rail at 4 ft + 3 robe hooks at 5'5"", in all four toilets",4,set,3500,14000,est,new,
 2,Whole house,False ceilings with cove lighting,"Gypsum peripheral drop + warm LED cove: living, guest room, both master bedrooms, office (prices from the full list)",1,lot,101080,101080,rate,new,https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026
 2,Whole house,COB downlights,"Wipro/Philips 6-9 W COB, 2700 K (all rooms + passages; 4 extra in the top-floor office)",64,no,740,47360,seen,full,https://m.indiamart.com/impcat/wipro-led-light.html
 2,Whole house,"Electrician labour (lights, fans, coves)",Fixing + cove drivers + switch changes,1,lot,30000,30000,est,full,
@@ -29,7 +31,8 @@ Phase,Room,Item,Product / spec,Qty,Unit,Rate (Rs),Amount (Rs),Price basis,From,S
 3,Living,Coffee table,"Engineered wood, oak finish",1,no,7000,7000,est,budget,
 3,Living,Rug 5x7 ft,"Machine-made, ivory",1,no,5000,5000,est,budget,
 3,Living,Plant + pot,Window corner,1,lot,3000,3000,est,budget,
-1,Dining,Hand-wash corner,"Short stub wall so you face east (builder builds it with the plumbing), ready-made 2 ft wall-hung vanity + basin + tap, round mirror",1,lot,22000,22000,est,budget,https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025
+1,Dining,Hand-wash on the kitchen wall,"No stub wall: the basin sits on the dining face of the kitchen wall, beside the open kitchen entrance (plumbing from the kitchen side). Ready-made 2 ft wall-hung vanity, vessel basin + tall single-lever mixer, round mirror",1,lot,22000,22000,est,budget,https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025
+1,Dining,Kitchen wall + open entrance,"Builder closes the kitchen with a solid wall (replacing the glass partition and sliding door idea), leaving a 2'11"" open entrance with no door; oak jamb lining",1,lot,12000,12000,est,new,
 2,Dining,Chandelier,Brass cascade pendant for the double-height void; the hook and a ceiling box go in during construction,1,no,45000,45000,est,full,
 2,Dining,6-seater dining set,"Sheesham/engineered wood, cushioned chairs",1,set,30000,30000,est,budget,https://www.woodenstreet.com/product/janet-cushioned-6-seater-dining-set-honey-finish
 3,Dining,Crockery sideboard 6 ft,"BWR ply + laminate, drawers + shutters (one unit, no glass cabinets)",1,no,28000,28000,est,budget,
@@ -49,19 +52,20 @@ Phase,Room,Item,Product / spec,Qty,Unit,Rate (Rs),Amount (Rs),Price basis,From,S
 3,Backyard wet kitchen,Plants,Pots in the planter (no seating),1,lot,5000,5000,est,budget,
 3,Under-stair + laundry,Pull-out + inverter shelf,"One deep pull-out + ventilated inverter bay, laminate",1,lot,26000,26000,est,budget,
 2,Under-stair + laundry,Laundry shelf,Open shelf over/beside the washer,1,no,4000,4000,est,budget,
-1,Guest bedroom (GF),Window frame at the outer face,"Builder fixes the window frame at the OUTER face of the wall so the 9"" reveal becomes part of the seat",1,window,2500,2500,est,new,
+1,Guest bedroom (GF),Box-bay window for the seat,"The rear window is pushed out 15"" into the covered backyard in a powder-coated aluminium box (sides, roof, soffit) with the sliding window at its outer face. With the 9"" wall the seat is 24"" deep and sits IN the window",1,window,38000,38000,est,new,
 2,Guest bedroom (GF),King box-storage bed,Wakefit Leo engineered wood king box bed,1,no,18000,18000,rate,budget,https://flipkart.com/wakefit-leo-engineered-wood-king-box-bed/p/itm015c885647b40
 2,Guest bedroom (GF),"Mattress king 8""",Wakefit ShapeSense Orthopedic Classic 78x72x8,1,no,16349,16349,seen,full,https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm
 2,Guest bedroom (GF),Bedside tables,"Pair, ready-made",2,no,3000,6000,est,budget,
 2,Guest bedroom (GF),"Wardrobe 6'10"" x 7'","HDHMR/BWR ply + laminate, hinged",48,sq ft,1100,52800,rate,budget,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
 3,Guest bedroom (GF),Loft over the wardrobe,"2 ft loft to the ceiling (suitcases, quilts)",14,sq ft,800,11200,rate,new,https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost
 2,Guest bedroom (GF),Mirror shutter on the wardrobe,One full-length mirror door,1,no,3500,3500,est,budget,
-3,Guest bedroom (GF),Built-in window seat,"6'10"" wide, 21"" deep (9"" reveal + 12"" bench), 18"" high: solid-wood seat board, 3 drawers below, 4"" cushion, back cushions + bolsters",1,no,18000,18000,est,new,
+3,Guest bedroom (GF),Window seat in the bay,"6'10"" wide, 24"" deep, 18"" high: cantilevered solid-wood seat board with a 2"" nosing, nothing below it and nothing on the room floor, 4"" cushion, back cushions + bolsters",1,no,9000,9000,est,new,
 2,Guest bedroom (GF),Roman blind,Inside the window reveal (no curtains over the seat),1,window,5000,5000,est,new,
 2,Guest toilet (GF),Fixed glass shower panel,"8 mm toughened, one fixed panel (walk-in), ~15 sq ft",15,sq ft,650,9750,rate,budget,https://www.studiomatrx.org/guides/shower-cost-india
 2,Guest toilet (GF),Wall-hung vanity 2 ft + basin,"Ready-made HDHMR (Montage class), oak finish, 2 drawers",1,no,9000,9000,est,budget,https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025
 2,Guest toilet (GF),Mirror + accessories,"Round gold mirror, towel rail, paper holder (builder CP fittings)",1,lot,4000,4000,est,budget,
 2,Guest toilet (GF),Storage geyser 25 L,"Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",1,no,12000,12000,seen,full,https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white
+1,Guest toilet (GF),CP fitting upgrade,"Jaquar single-lever set in brushed gold: concealed diverter + shower mixer, hand shower on a slide rail, overhead shower, tall basin mixer, health faucet. The concealed body goes into the wall while the builder is on site",1,set,12000,12000,seen,full,https://m.indiamart.com/impcat/jaquar-wall-mixer.html
 1,Master Bedroom 2 (1F),Window frame at the outer face,"Builder fixes the window frame at the OUTER face of the wall so the 9"" reveal becomes part of the seat",1,window,2500,2500,est,new,
 2,Master Bedroom 2 (1F),King box-storage bed,"Engineered wood, head east",1,no,18000,18000,rate,budget,https://flipkart.com/wakefit-leo-engineered-wood-king-box-bed/p/itm015c885647b40
 2,Master Bedroom 2 (1F),"Mattress king 8""",Wakefit ShapeSense Orthopedic Classic,1,no,16349,16349,seen,full,https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm
@@ -75,22 +79,25 @@ Phase,Room,Item,Product / spec,Qty,Unit,Rate (Rs),Amount (Rs),Price basis,From,S
 2,Master Bedroom 2 toilet (1F),Wall-hung vanity 2 ft + basin,"Ready-made HDHMR (Montage class), oak finish, 2 drawers",1,no,9000,9000,est,budget,https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025
 2,Master Bedroom 2 toilet (1F),Grab bars + mirror + accessories,"Grab bar near the WC and in the shower (Master Bedroom 2), round gold mirror, towel rail",1,lot,6000,6000,est,budget,
 2,Master Bedroom 2 toilet (1F),Storage geyser 25 L,"Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",1,no,12000,12000,seen,full,https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white
+1,Master Bedroom 2 toilet (1F),CP fitting upgrade,"Jaquar single-lever set in brushed gold: concealed diverter + shower mixer, hand shower on a slide rail, overhead shower, tall basin mixer, health faucet. The concealed body goes into the wall while the builder is on site",1,set,12000,12000,seen,full,https://m.indiamart.com/impcat/jaquar-wall-mixer.html
 2,Master Bedroom 1 (1F),Queen hydraulic storage bed,"Wakefit Orion engineered wood queen hydraulic, head south",1,no,22000,22000,rate,budget,https://www.flipkart.com/wakefit-orion-engineered-wood-queen-hydraulic-bed/p/itm53135c2f0bc5f
 2,Master Bedroom 1 (1F),"Mattress queen 8""",Wakefit ShapeSense Orthopedic Classic 78x60,1,no,14000,14000,est,full,https://bestbuysindia.com/product/wakefit-shapesense-orthopedic-classic-memory-foam-mattress-10-years-warranty-mattress-king-bed-8-inch-bed-mattress-king-size-78x72x8-inches-medium-firm
-2,Master Bedroom 1 (1F),Bedside tables + 2 wall sconces,,1,lot,8000,8000,est,budget,
-2,Master Bedroom 1 (1F),"Wardrobe 6'8"" (hinged)","HDHMR/BWR ply + laminate, plain shutters (the only mirror in this room is at the dresser)",47,sq ft,1100,51700,rate,budget,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
+2,Master Bedroom 1 (1F),"Bedside tables 16"" + 2 wall sconces","Slim 16"" bedside tables so the bed sits 3 ft clear of the hinged wardrobe",1,lot,8000,8000,est,budget,
+2,Master Bedroom 1 (1F),"Wardrobe 6'8"" (hinged)","HDHMR/BWR ply + laminate, plain shutters; 3'0"" clear in front of it to the bedside table",47,sq ft,1100,51700,rate,budget,https://www.nobroker.in/interiors/design-guides/modular-wardrobe-price/
 3,Master Bedroom 1 (1F),"Loft over the 6'8"" wardrobe",2 ft loft to the ceiling,13,sq ft,800,10400,rate,new,https://plywood.royaletouche.com/blogs/plywood-wardrobe-cost
-3,Master Bedroom 1 (1F),"Study + dresser wall 7'8""","Replaces the 7'9"" wardrobe and fold-down desk: wall-hung desk with 3-drawer pedestal and pinboard | oak partition fin | dresser with drawers and a lit mirror | full-length mirror (1'6"" x 6'), cabinets above the whole run to the ceiling. BWR ply + oak-look laminate",1,lot,58000,58000,est,new,
-3,Master Bedroom 1 (1F),Swivel chair,"Upholstered tub chair on a swivel base, used at both the desk and the dresser",1,no,9000,9000,est,new,
+2,Master Bedroom 1 (1F),Tall cupboard + full-length mirror shutter,"2'6"" x 2' deep, floor to ceiling with a loft, beside the bed on the south wall; 15"" x 6'6"" mirror on the outer face of one shutter (faces north, does not reflect the bed or the door). Replaces the dresser and its second mirror",1,no,26000,26000,est,new,
+3,Master Bedroom 1 (1F),"Wall-hung study desk 3'4""","Oak-look top with a 2-drawer band, open wall above (no partition or shelf), cabinets from 5'9"" to the ceiling with an LED strip",1,no,22000,22000,est,new,
+3,Master Bedroom 1 (1F),Swivel chair,Upholstered tub chair on a swivel base for the desk,1,no,9000,9000,est,new,
 2,Master Bedroom 1 (1F),Curtains,"Window + balcony door, ready-made",2,window,4500,9000,est,budget,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
 2,Master Bedroom 1 toilet (1F),Fixed glass shower panel,"8 mm, ~18 sq ft",18,sq ft,650,11700,rate,budget,https://www.studiomatrx.org/guides/shower-cost-india
 2,Master Bedroom 1 toilet (1F),Vanity,"Ready-made 2'6"" PVC/ply vanity with basin",1,no,12000,12000,est,budget,
 2,Master Bedroom 1 toilet (1F),Mirror + accessories,,1,lot,5000,5000,est,budget,
 2,Master Bedroom 1 toilet (1F),Storage geyser 25 L,"Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",1,no,12000,12000,seen,full,https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white
+1,Master Bedroom 1 toilet (1F),CP fitting upgrade,"Jaquar single-lever set in brushed gold: concealed diverter + shower mixer, hand shower on a slide rail, overhead shower, tall basin mixer, health faucet. The concealed body goes into the wall while the builder is on site",1,set,12000,12000,seen,full,https://m.indiamart.com/impcat/jaquar-wall-mixer.html
 3,Balcony (1F),Two chairs + small table,Outdoor cane-look,1,set,6000,6000,est,budget,
 3,Balcony (1F),Planters,,1,lot,2000,2000,est,budget,
 2,Office + gym (2F),Wall-mounted desk 4.5 ft,"Laminate top with one drawer, fixed to the north wall, no legs",1,no,8000,8000,est,budget,https://www.pepperfry.com/category/wall-mounted-tables.html
-3,Office + gym (2F),Storage beside the desk,"Full-height unit 1'6"" wide (files, printer shelf at desk height) + 3-drawer pedestal under the desk",1,lot,18000,18000,est,new,
+3,Office + gym (2F),Storage beside the desk,"Closed unit 1'6"" wide from floor to ceiling, no open gap: printer + router behind ventilated lower shutters, files in the middle, loft on top; 3-drawer pedestal tight against it under the desk",1,lot,21000,21000,est,new,
 2,Office + gym (2F),Ergonomic chair,Green Soul Jupiter Superb (2026),1,no,10690,10690,seen,full,https://www.pricebefore.com/green-soul-jupiter-superb-2026-edition-b0dst8jhb6-m1030672
 2,Office + gym (2F),Curtains,"Sheer + blackout, ready-made",1,window,4500,4500,est,budget,https://www.studiomatrx.org/guides/curtain-cost-per-window-india
 3,Office + gym (2F),Sofa-cum-bed,"Fabric, opens to 4.5 x 6.5 ft",1,no,20000,20000,est,budget,
@@ -100,6 +107,7 @@ Phase,Room,Item,Product / spec,Qty,Unit,Rate (Rs),Amount (Rs),Price basis,From,S
 2,Toilet (2F),Wall-hung vanity 2 ft + basin,"Ready-made HDHMR (Montage class), oak finish, 2 drawers",1,no,9000,9000,est,budget,https://www.flipkart.com/montage-wash-basin-vanity-high-quality-hdhmr-engineered-wood-wall-mounted-cabinet-dms00049-table-top/p/itm738bb60d75025
 2,Toilet (2F),Mirror + accessories,"Round gold mirror, towel rail, paper holder",1,lot,4000,4000,est,budget,
 2,Toilet (2F),Storage geyser 25 L,"Racold Omnis 25 L 5-star, 2 kW, above the WC; own 16 A point, not on the inverter",1,no,12000,12000,seen,full,https://www.vijaysales.com/p/218898/racold-omnis-rs-25-litres-5-star-storage-water-geyser-with-2000-watts-white
+1,Toilet (2F),CP fitting upgrade,"Jaquar single-lever set in brushed gold: concealed diverter + shower mixer, hand shower on a slide rail, overhead shower, tall basin mixer, health faucet. The concealed body goes into the wall while the builder is on site",1,set,12000,12000,est,new,
 3,Walk-in store (2F),Shelving + hanging rod,Powder-coated steel racks + one hanging rail,1,lot,15000,15000,est,budget,
 2,"Pooja cabin (terrace, north-east)",Prefab pooja cabin (removable),"Steel frame + PUF panels with wood-look laminate/WPC sheet finish, roof panel with overhang, louvred vent; ~6'1"" x 5'5"". Bolted, nothing fixed to the building",1,lot,48000,48000,est,budget,https://m.indiamart.com/impcat/portable-log-cabins.html
 2,"Pooja cabin (terrace, north-east)",Raised modular deck,"Adjustable pedestals + WPC boards, ~40 sq ft; no drilling into the slab",40,sq ft,300,12000,rate,budget,https://m.indiamart.com/impcat/portable-log-cabins.html
@@ -111,11 +119,10 @@ Phase,Room,Item,Product / spec,Qty,Unit,Rate (Rs),Amount (Rs),Price basis,From,S
 3,Terrace,Removable shade over half the terrace,"Free-standing frame, waterproof PVC canvas, ~160 sq ft; nothing drilled into the slab",160,sq ft,300,48000,rate,budget,https://m.indiamart.com/impcat/waterproof-canopies.html
 3,Terrace,Weighted planter bases,Six heavy planters that hold the frame down,6,no,1500,9000,est,budget,
 3,Terrace,Roll-down side blinds,"Outdoor PVC, 2 bays, ~95 sq ft",95,sq ft,75,7125,rate,budget,https://m.indiamart.com/impcat/roll-up-blind.html
-2,Terrace,Clothes-drying stand,Steel,1,no,3000,3000,est,budget,
 3,Terrace,Planters,Open half,1,lot,5000,5000,est,budget,
 3,Terrace,Outdoor lights,2 wall lights under the cover,1,lot,2500,2500,est,budget,
 3,Parking,Wall guards + wheel stop,"Rubber, for the Grand Vitara bay",1,lot,4000,4000,est,budget,
 
-,,Subtotal,,,,,2349766
-,,Contingency 10%,,,,,234977
-,,TOTAL,,,,,2584743
+,,Subtotal,,,,,2456266
+,,Contingency 10%,,,,,245627
+,,TOTAL,,,,,2701893

@@ -52,7 +52,7 @@ SHORT = {'Deep pull-out: dinner sets / big vessels': 'Deep pull-outs', 'Low pull
          'Floating TV console (fluted oak)': 'TV console (your TV)', 'Slim shoe console 9"': 'Shoe console',
          'Hob counter 7\'6" (drawers)': 'Hob counter 7\'6"', 'Fridge (end of run)': 'Fridge',
          'Walk-in: hanging + shelves': 'Hanging + shelves', 'Walk-in: seasonal storage': 'Seasonal storage',
-         'Gym mirror + yoga zone': '', 'Sliding wardrobe 6\'8" (21" deep)': 'Sliding wardrobe 6\'8"'}
+         'Gym mirror + yoga zone': '', 'Hand-wash on kitchen wall': 'Hand-\nwash', 'Tall cupboard + full-length mirror shutter': 'Cupboard\n+ mirror', 'Wall-hung study desk + overhead cabinets': 'Study desk', 'Swivel chair': 'Chair', 'Bay window seat 24" deep (in the window)': 'Bay seat 24" (in the window)', 'Sliding wardrobe 6\'8" (21" deep)': 'Sliding wardrobe 6\'8"'}
 FLOOR_NAMES = {0: 'GROUND FLOOR', 1: 'FIRST FLOOR', 2: 'SECOND FLOOR + TERRACE'}
 
 
@@ -209,8 +209,11 @@ def draw(fl, out):
         ax.text(18.6, 20.5, 'skylight void above', fontsize=6, color='#6d6258', ha='center', zorder=9, style='italic')
         ax.annotate('MAIN\nENTRY', xy=(35.5, 11.05), xytext=(38.5, 11.05), fontsize=6.5, color=ACC, ha='center', va='center',
                     arrowprops=dict(arrowstyle='->', color=ACC), zorder=9)
-        R(ax, 12.7, 19.55, 10.05, 10.35, fc='#cfe0ea', ec='#6c8fb3', lw=0.6, zorder=6)
-        ax.text(10.75, 13.6, 'fluted-glass slider', fontsize=5, color='#4f6f8f', ha='center', va='center', rotation=90, zorder=9)
+        if SUF == '_f':   # round 8: solid kitchen wall, open entrance without doors
+            ax.text(10.75, 15.7, 'open, no door', fontsize=5, color='#6d6258', ha='center', va='center', rotation=90, zorder=9, style='italic')
+        else:
+            R(ax, 12.7, 19.55, 10.05, 10.35, fc='#cfe0ea', ec='#6c8fb3', lw=0.6, zorder=6)
+            ax.text(10.75, 13.6, 'fluted-glass slider', fontsize=5, color='#4f6f8f', ha='center', va='center', rotation=90, zorder=9)
     if fl == 2:
         for r in [(9.15, 14.25, 14.8, 31.5), (14.25, 19.55, 20.4, 31.5), (5.85, 9.15, 26.5, 31.5)]:
             R(ax, *r, fc='none', ec=ACC, lw=0.8, ls='--', zorder=2)

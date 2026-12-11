@@ -355,24 +355,20 @@ def pedestal(p, w, d, h=0.70, body=None):
         B(p, 'pd_pull', -0.06, 0.06, y0 - 0.012, y0, z1 - 0.05, z1 - 0.04, M['brass'])
     return p
 
-def office_tower(p, w, d, h=2.13, body=None):
-    """Full-height storage beside the desk: closed shutters below, open printer shelf at desk height, shutters above."""
+def office_tower(p, w, d, h=2.85, body=None):
+    """Round 8: full-height storage beside the desk, closed all the way (no open niche, no gap): printer + router
+    behind the lower shutters (ventilated), files behind the tall middle shutters, loft to the ceiling."""
     M = P(); body = body or M['cab_ivory']
     y0, y1 = -d / 2, d / 2
-    t = 0.018
-    B(p, 'ot_back', -w / 2, w / 2, y1 - t, y1, 0, h, body)
-    for x in (-w / 2, w / 2 - t):
-        B(p, 'ot_side', x, x + t, y0, y1, 0, h, body)
-    B(p, 'ot_top', -w / 2, w / 2, y0, y1, h - t, h, body)
-    B(p, 'ot_low', -w / 2 + t, w / 2 - t, y0 + 0.02, y1 - t, 0.06, 0.74, body)
-    B(p, 'ot_mid', -w / 2 + t, w / 2 - t, y0 + 0.02, y1 - t, 1.12, h - t, body)
-    B(p, 'ot_shelf', -w / 2 + t, w / 2 - t, y0, y1 - t, 0.74, 0.76, body)
-    B(p, 'ot_shelf2', -w / 2 + t, w / 2 - t, y0, y1 - t, 1.10, 1.12, body)
-    B(p, 'ot_printer', -0.20, 0.20, -0.15, 0.17, 0.76, 0.95, M['black'], 0.01, 2)
+    B(p, 'ot_carcass', -w / 2, w / 2, y0 + 0.02, y1, 0, h, body, 0.002, 1)
+    B(p, 'ot_plinth', -w / 2 + 0.01, w / 2 - 0.01, y0 + 0.04, y0 + 0.06, 0, 0.07, M['trim'])
     for i in range(2):
-        a = -w / 2 + i * w / 2
-        shaker_door(p, a + 0.002, a + w / 2 - 0.002, 0.065, 0.735, y0, body, handle_side='right' if i else 'left', handle_v='bot')
-        shaker_door(p, a + 0.002, a + w / 2 - 0.002, 1.125, h - 0.005, y0, body, handle_side='right' if i else 'left', handle_v='top')
+        a = -w / 2 + i * w / 2; side = 'right' if i else 'left'
+        shaker_door(p, a + 0.002, a + w / 2 - 0.002, 0.075, 0.745, y0, body, handle_side=side, handle_v='top')
+        shaker_door(p, a + 0.002, a + w / 2 - 0.002, 0.755, 2.25, y0, body, handle_side=side, handle_v='mid')
+        shaker_door(p, a + 0.002, a + w / 2 - 0.002, 2.26, h - 0.01, y0, body, handle=False)
+    for k in range(6):   # vent slots on the printer shutters
+        B(p, 'ot_vent', -w / 2 + 0.06, w / 2 - 0.06, y0 - 0.002, y0, 0.12 + k * 0.025, 0.128 + k * 0.025, mat('plinth_dark', (0.25, 0.22, 0.19), 0.6))
     return p
 
 def tall_glass_cabinet(p, w, d=0.36, h=2.4, body=None, shelf_n=4, lit=True, items=True, door_w=0.5, base_h=0.85):
@@ -439,7 +435,7 @@ def base_cabinets(p, w, d=0.60, h=0.86, body=None, top=None, door_w=0.45, drawer
         sx = sink_at
         B(p, 'sink_bowl', sx - 0.30, sx + 0.30, y0 + 0.08, y1 - 0.10, h - 0.20, h + 0.012, M['steel'])
         B(p, 'sink_in', sx - 0.28, sx + 0.28, y0 + 0.10, y1 - 0.12, h - 0.19, h + 0.02, mat('sink_dark', (0.25, 0.25, 0.25), 0.3, metal=1.0))
-        C(p, 'tap', 0.018, 0.30, sx, y1 - 0.06, h, M['brass'])
+        kitchen_mixer(p, sx, y1 - 0.06, h + 0.012)
         o = C(p, 'spout', 0.012, 0.22, sx, y1 - 0.16, h + 0.30, M['brass'], rot=(math.radians(90), 0, 0))
     if hob_at is not None:
         hx = hob_at
@@ -773,4 +769,228 @@ def wardrobe_dresser(p, w, d=0.60, h=2.85, body=None, door_w=0.50, loft=0.55, ni
     sp = bpy.data.objects.new('dz_stool', None); link(sp); sp.parent = p
     sp.location = ((nx0 + nx1) / 2, y0 + 0.05, 0)
     pouf(sp, r=0.18, h=0.44, fab=M['camel'])
+    return p
+
+# ---------------------------------------------------------------- round 8: realistic sanitaryware + fittings
+import bmesh as _bm
+
+def tube(p, name, pts, r, m, seg=14, caps=True):
+    """Round pipe swept along a polyline of local points (smooth-shaded). Used for spouts, hoses, rails."""
+    pts = [Vector(q) for q in pts]
+    me = bpy.data.meshes.new(name); bm = _bm.new(); rings = []
+    prev_n = None
+    for i, c in enumerate(pts):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        if prev_n is None:
+            ref = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
+            n = t.cross(ref).normalized()
+        else:
+            n = (prev_n - t * prev_n.dot(t)).normalized()       # parallel transport: no twisting
+        b = t.cross(n).normalized(); prev_n = n
+        rings.append([bm.verts.new(c + r * (math.cos(2 * math.pi * k / seg) * n + math.sin(2 * math.pi * k / seg) * b)) for k in range(seg)])
+    for a, b2 in zip(rings[:-1], rings[1:]):
+        for k in range(seg):
+            bm.faces.new([a[k], a[(k + 1) % seg], b2[(k + 1) % seg], b2[k]])
+    if caps:
+        bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
+    _bm.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob); ob.parent = p
+    ob.data.materials.append(m)
+    for f in ob.data.polygons: f.use_smooth = True
+    return ob
+
+def arc(c, r, a0, a1, n=12, plane='yz'):
+    """Points on a circular arc (local), angles in degrees, in the y-z plane (x fixed) or x-y plane."""
+    out = []
+    for k in range(n + 1):
+        a = math.radians(a0 + (a1 - a0) * k / n)
+        if plane == 'yz': out.append((c[0], c[1] + r * math.cos(a), c[2] + r * math.sin(a)))
+        else: out.append((c[0] + r * math.cos(a), c[1] + r * math.sin(a), c[2]))
+    return out
+
+def lathe(p, name, profile, m, loc=(0, 0, 0), sx=1.0, sy=1.0, seg=48):
+    """Surface of revolution from a (radius, z) profile chain, optionally squashed into an oval."""
+    me = bpy.data.meshes.new(name); bm = _bm.new()
+    vs = [bm.verts.new((r_, 0, z_)) for (r_, z_) in profile]
+    es = [bm.edges.new((a, b)) for a, b in zip(vs[:-1], vs[1:])]
+    _bm.ops.spin(bm, geom=vs + es, cent=(0, 0, 0), axis=(0, 0, 1), angle=2 * math.pi, steps=seg, use_duplicate=False)
+    _bm.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    for v in bm.verts: v.co.x *= sx; v.co.y *= sy
+    _bm.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); ob.location = loc; link(ob); ob.parent = p
+    ob.data.materials.append(m)
+    for f in ob.data.polygons: f.use_smooth = True
+    return ob
+
+def tapered_block(p, name, xb, xf, y0, y1, zb, zf, z1, m, bevel=0.05, seg=6):
+    """Box whose back (y1) is xb wide and bottom zb, front (y0) xf wide and bottom zf; top at z1. Rounded."""
+    me = bpy.data.meshes.new(name); bm = _bm.new()
+    V = [bm.verts.new(q) for q in [(-xf, y0, zf), (xf, y0, zf), (xb, y1, zb), (-xb, y1, zb),
+                                     (-xf, y0, z1), (xf, y0, z1), (xb, y1, z1), (-xb, y1, z1)]]
+    for f in [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]:
+        bm.faces.new([V[i] for i in f])
+    _bm.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob); ob.parent = p
+    bv = ob.modifiers.new('bv', 'BEVEL'); bv.width = bevel; bv.segments = seg; bv.limit_method = 'NONE'
+    ob.data.materials.append(m)
+    for f in ob.data.polygons: f.use_smooth = True
+    return ob
+
+def CHROME():
+    return mat('chrome', (0.80, 0.80, 0.80), 0.06, metal=1.0)
+
+def basin_mixer(p, x, y, z, tall=False, m=None):
+    """Single-lever basin mixer: round body on a base collar, curved spout with aerator, side lever. Spout faces -Y."""
+    M = P(); m = m or M['brass']
+    hb = 0.24 if tall else 0.13
+    C(p, 'bm_collar', 0.030, 0.012, x, y, z, m, verts=32)
+    C(p, 'bm_body', 0.022, hb, x, y, z + 0.012, m, verts=32)
+    C(p, 'bm_cap', 0.022, 0.012, x, y, z + 0.012 + hb, m, r2=0.016, verts=32)
+    zt = z + 0.012 + hb - 0.03
+    pts = [(x, y, zt), (x, y - 0.05, zt + 0.006)] + arc((x, y - 0.10, zt - 0.03), 0.04, 80, -10, 6)[1:]
+    pts = [(x, y, zt), (x, y - 0.06, zt + 0.004), (x, y - 0.10, zt), (x, y - 0.125, zt - 0.015), (x, y - 0.135, zt - 0.035)]
+    tube(p, 'bm_spout', pts, 0.011, m, seg=16)
+    C(p, 'bm_aer', 0.012, 0.012, x, y - 0.135, zt - 0.05, mat('aerator', (0.15, 0.15, 0.15), 0.4, metal=0.5), verts=16)
+    # lever on the right side, tilted up
+    o = C(p, 'bm_hub', 0.014, 0.03, 0, 0, 0, m, verts=16, rot=(0, math.radians(90), 0)); o.location = (x + 0.032, y, z + 0.012 + hb - 0.05)
+    tube(p, 'bm_lever', [(x + 0.045, y, z + hb - 0.04), (x + 0.07, y + 0.01, z + hb - 0.02), (x + 0.10, y + 0.03, z + hb - 0.005)], 0.006, m, seg=10)
+    return p
+
+def kitchen_mixer(p, x, y, z, m=None):
+    """Tall gooseneck kitchen mixer with a pull-down head. Spout faces -Y."""
+    M = P(); m = m or M['brass']
+    C(p, 'km_base', 0.032, 0.015, x, y, z, m, verts=32)
+    C(p, 'km_body', 0.024, 0.20, x, y, z + 0.015, m, verts=32)
+    zt = z + 0.215
+    pts = [(x, y, zt)] + [(x, y - 0.11 + 0.11 * math.cos(math.radians(a)), zt + 0.11 * math.sin(math.radians(a))) for a in range(10, 181, 10)]
+    pts += [(x, y - 0.22, zt - 0.04)]
+    tube(p, 'km_neck', pts, 0.014, m, seg=16)
+    C(p, 'km_head', 0.017, 0.09, x, y - 0.22, zt - 0.13, m, r2=0.019, verts=24)
+    C(p, 'km_spray', 0.016, 0.005, x, y - 0.22, zt - 0.135, mat('aerator', (0.15, 0.15, 0.15), 0.4, metal=0.5), verts=24)
+    tube(p, 'km_lever', [(x + 0.025, y, z + 0.17), (x + 0.06, y + 0.01, z + 0.19), (x + 0.085, y + 0.03, z + 0.205)], 0.007, m, seg=10)
+    return p
+
+def vessel_basin(p, x, y, z, w=0.50, d=0.38, h=0.13, m=None):
+    """Thin-rim countertop basin (oval), flat foot, inner bowl and a pop-up waste."""
+    M = P(); m = m or M['porcelain']
+    R = w / 2
+    prof = [(0.0, 0.0), (R * 0.62, 0.0), (R * 0.80, 0.012), (R * 0.93, h * 0.40), (R * 0.99, h * 0.82), (R, h),
+            (R - 0.008, h), (R * 0.95, h * 0.80), (R * 0.86, h * 0.40), (R * 0.62, 0.022), (0.0, 0.016)]
+    lathe(p, 'vb_bowl', prof, m, loc=(x, y, z), sy=d / w)
+    C(p, 'vb_waste', 0.022, 0.006, x, y, z + 0.016, M['brass'], verts=24)
+    return p
+
+def wc_wallhung(p, y_wall=-0.05, m=None):
+    """Rimless wall-hung WC: rounded tapered bowl, soft-close seat and closed lid with a visible shadow gap."""
+    M = P(); m = m or M['porcelain']
+    y1 = y_wall; y0 = y_wall - 0.53
+    tapered_block(p, 'wc_body', 0.185, 0.14, y0, y1, 0.20, 0.27, 0.39, m, bevel=0.085, seg=8)
+    tapered_block(p, 'wc_seat', 0.180, 0.145, y0 - 0.005, y1 - 0.06, 0.392, 0.392, 0.412, mat('wc_seat', (0.93, 0.93, 0.91), 0.15, coat=0.4), bevel=0.012, seg=3)
+    tapered_block(p, 'wc_lid', 0.176, 0.140, y0 + 0.002, y1 - 0.065, 0.414, 0.414, 0.432, mat('wc_seat', (0.93, 0.93, 0.91), 0.15, coat=0.4), bevel=0.014, seg=4)
+    for xs in (-0.11, 0.11):
+        C(p, 'wc_hinge', 0.012, 0.035, xs, y1 - 0.045, 0.405, CHROME(), verts=16, rot=(0, math.radians(90), 0)).location = (xs, y1 - 0.045, 0.418)
+    return p
+
+def health_faucet(p, x, y, z, m=None):
+    """Hand-held bidet spray (standard in Indian toilets): angle valve, braided hose, wall holder, spray head."""
+    M = P(); m = m or CHROME()
+    C(p, 'hf_valve', 0.022, 0.04, x, y, z, m, verts=20, rot=(math.radians(90), 0, 0)).location = (x, y - 0.02, z)
+    C(p, 'hf_knob', 0.016, 0.02, x, y - 0.045, z + 0.025, m, verts=16)
+    B(p, 'hf_holder', x - 0.02, x + 0.02, y - 0.05, y, z + 0.16, z + 0.20, m, 0.004, 2)
+    o = C(p, 'hf_head', 0.017, 0.13, x, y - 0.06, z + 0.17, m, r2=0.012, verts=20); o.location = (x, y - 0.065, z + 0.235)
+    C(p, 'hf_nozzle', 0.02, 0.05, x, y - 0.065, z + 0.30, m, r2=0.017, verts=20, rot=(math.radians(-70), 0, 0)).location = (x, y - 0.09, z + 0.31)
+    hose = [(x, y - 0.045, z)] + [(x + 0.06 * math.sin(math.radians(a)), y - 0.06, z - 0.22 * math.sin(math.radians(a / 2))) for a in range(20, 361, 20)] + [(x, y - 0.065, z + 0.165)]
+    tube(p, 'hf_hose', hose, 0.006, mat('hose_steel', (0.62, 0.62, 0.62), 0.35, metal=1.0), seg=8, caps=False)
+    return p
+
+def shower_set(p, m=None, rail=True, xr=0.30):
+    """Wall-mounted single-lever shower mixer + diverter, hand shower on a 70 cm slide rail with hose.
+    Local origin on the wall surface, front -Y."""
+    M = P(); m = m or M['brass']
+    C(p, 'sm_plate', 0.075, 0.008, 0, -0.004, 0.0, m, verts=48, rot=(math.radians(90), 0, 0)).location = (0, -0.004, 1.00)
+    C(p, 'sm_body', 0.028, 0.05, 0, -0.03, 0.0, m, verts=32, rot=(math.radians(90), 0, 0)).location = (0, -0.03, 1.00)
+    tube(p, 'sm_lever', [(0, -0.05, 1.00), (0, -0.085, 1.015), (0, -0.10, 1.04), (0, -0.105, 1.09)], 0.008, m, seg=10)
+    C(p, 'sm_div', 0.012, 0.03, 0, -0.02, 0.0, m, verts=16, rot=(math.radians(90), 0, 0)).location = (0, -0.02, 0.93)
+    if rail:
+        C(p, 'sr_bar', 0.011, 0.72, xr, -0.045, 1.02, m, verts=16)
+        for zz in (1.04, 1.72):
+            o = C(p, 'sr_brk', 0.014, 0.045, xr, -0.022, 0.0, m, verts=16, rot=(math.radians(90), 0, 0)); o.location = (xr, -0.022, zz)
+        B(p, 'sr_slider', xr - 0.025, xr + 0.025, -0.07, -0.035, 1.50, 1.56, m, 0.006, 2)
+        o = C(p, 'sr_handle', 0.016, 0.20, xr, -0.085, 1.30, m, r2=0.013, verts=20); o.location = (xr, -0.085, 1.48)
+        o = C(p, 'sr_head', 0.052, 0.025, 0, 0, 0, m, verts=40, rot=(math.radians(-60), 0, 0)); o.location = (xr, -0.10, 1.60)
+        C(p, 'sr_face', 0.046, 0.003, 0, 0, 0, mat('spray_face', (0.12, 0.12, 0.12), 0.4), verts=40, rot=(math.radians(-60), 0, 0)).location = (xr, -0.112, 1.607)
+        hose = [(0.0, -0.03, 0.93)] + [(0.05 + (xr - 0.05) * k / 10, -0.05 - 0.01 * math.sin(k / 3), 0.93 - 0.42 * math.sin(math.pi * k / 10)) for k in range(1, 10)] + [(xr, -0.085, 1.37)]
+        tube(p, 'sr_hose', hose, 0.007, mat('hose_steel', (0.62, 0.62, 0.62), 0.35, metal=1.0), seg=8, caps=False)
+    return p
+
+def towel_hooks(p, towel_col=(0.86, 0.83, 0.77), robe_col=(0.92, 0.90, 0.86), m=None, n_hooks=3):
+    """Dry-zone hanging wall: 60 cm towel rail at 1.2 m with a folded towel, and a row of robe hooks at 1.65 m
+    with a bathrobe on one hook. Local origin on the wall surface, front -Y."""
+    M = P(); m = m or M['brass']
+    for e in (-0.30, 0.30):
+        o = C(p, 'th_post', 0.012, 0.07, e, -0.035, 0.0, m, verts=16, rot=(math.radians(90), 0, 0)); o.location = (e, -0.035, 1.22)
+    tube(p, 'th_bar', [(-0.31, -0.07, 1.22), (0.31, -0.07, 1.22)], 0.011, m, seg=16)
+    B(p, 'th_towel', -0.22, 0.22, -0.095, -0.045, 0.78, 1.235, mat('towel_dry', towel_col, 0.95), 0.02, 3)
+    B(p, 'th_towel2', -0.20, 0.20, -0.10, -0.05, 0.80, 1.24, mat('towel_dry', towel_col, 0.95), 0.02, 3).location.y -= 0.004
+    for k in range(n_hooks):
+        x = -0.24 + k * 0.24
+        C(p, 'th_rose', 0.02, 0.012, x, -0.006, 0.0, m, verts=20, rot=(math.radians(90), 0, 0)).location = (x, -0.006, 1.65)
+        tube(p, 'th_hook', [(x, -0.01, 1.65), (x, -0.05, 1.65), (x, -0.065, 1.665), (x, -0.065, 1.685)], 0.007, m, seg=10)
+    # a hand towel on the first hook (the other hooks stay free for clothes)
+    xr = -0.24
+    B(p, 'th_htowel', xr - 0.12, xr + 0.12, -0.085, -0.05, 1.20, 1.675, mat('towel_dry', towel_col, 0.95), 0.015, 3)
+    B(p, 'th_htowel_fold', xr - 0.125, xr + 0.125, -0.09, -0.045, 1.60, 1.68, mat('towel_dry', towel_col, 0.95), 0.02, 3)
+    return p
+
+def niche2(p, w, h=0.62, depth=0.11, m_box=None, on=6):
+    """Two-shelf tiled shower niche box (local origin at the wall surface, bottom at z 1.15, projecting to -Y):
+    shampoo, conditioner, body wash, face wash on the lower shelf; soap dish + loofah on the upper one."""
+    M = P(); z0 = 1.15
+    box = m_box or M['quartz']
+    back = mat('niche_shadow', (0.50, 0.46, 0.41), 0.4)
+    B(p, 'n2_back', -w / 2, w / 2, -0.01, 0.0, z0, z0 + h, back)
+    for xs in (-w / 2 - 0.03, w / 2):
+        B(p, 'n2_side', xs, xs + 0.03, -depth, 0.0, z0 - 0.03, z0 + h + 0.03, box, 0.003, 2)
+    B(p, 'n2_top', -w / 2 - 0.03, w / 2 + 0.03, -depth, 0.0, z0 + h, z0 + h + 0.03, box, 0.003, 2)
+    for zz in (z0 - 0.03, z0 + 0.30):
+        B(p, 'n2_shelf', -w / 2, w / 2, -depth - 0.012, 0.0, zz, zz + 0.03, M['quartz'], 0.003, 2)
+    for (a, b, c, d) in [(-w / 2 - 0.035, w / 2 + 0.035, z0 + h + 0.03, z0 + h + 0.04)]:
+        B(p, 'n2_trim', a, b, -depth - 0.005, 0.0, c, d, M['brass'], 0.0, 1)
+    B(p, 'n2_led', -w / 2 + 0.03, w / 2 - 0.03, -depth + 0.01, -depth + 0.03, z0 + h - 0.008, z0 + h, emit_mat('led_strip', (1.0, 0.80, 0.55), on))
+    cols = [(0.86, 0.84, 0.78), (0.52, 0.40, 0.30), (0.30, 0.36, 0.32), (0.80, 0.62, 0.50)]
+    hs = [0.19, 0.19, 0.16, 0.13]
+    n = len(cols); sp = (w - 0.06) / n
+    for k in range(n):
+        x = -w / 2 + 0.03 + sp * (k + 0.5)
+        C(p, 'n2_bottle', 0.026, hs[k], x, -depth / 2, z0, mat('bottle_%d' % k, cols[k], 0.3, coat=0.3), verts=20)
+        C(p, 'n2_pump', 0.008, 0.035, x, -depth / 2, z0 + hs[k], M['black'], verts=10)
+    zs = z0 + 0.33
+    B(p, 'n2_soapdish', -w / 2 + 0.04, -w / 2 + 0.16, -depth + 0.02, -0.02, zs, zs + 0.012, M['oak'], 0.003, 2)
+    B(p, 'n2_soap', -w / 2 + 0.06, -w / 2 + 0.14, -depth + 0.03, -0.03, zs + 0.012, zs + 0.035, mat('soap_bar', (0.90, 0.84, 0.70), 0.4), 0.01, 3)
+    sphere('n2_loofah', 0.05, (w / 2 - 0.09, -depth / 2, zs + 0.05), mat('loofah', (0.86, 0.72, 0.62), 0.95), parent=p, scale=(1.0, 0.8, 0.85))
+    return p
+
+def study_desk(p, w, d, on=0.35, h=2.85, zc=1.75):
+    """Round 8 (MB1): clean wall-hung study desk. Oak top with a slim 2-drawer band, knee space below, open wall
+    above (no fin, no shelf), overhead cabinets from 5'9" to the ceiling with an LED under-strip. Back +Y, front -Y."""
+    M = P(); body = M['cab_ivory']; oak = M['oak']
+    y0, y1 = -d / 2, d / 2
+    led = emit_mat('led_warm', (1.0, 0.78, 0.5), 18)
+    yc = y1 - 0.36
+    B(p, 'sk_upper', -w / 2, w / 2, yc + 0.02, y1, zc, h - 0.01, body)
+    n = max(2, round(w / 0.45)); dw = w / n
+    for i in range(n):
+        a = -w / 2 + i * dw
+        shaker_door(p, a + 0.002, a + dw - 0.002, zc + 0.004, h - 0.012, yc, body, handle_side='right' if i % 2 else 'left', handle_v='bot')
+    B(p, 'sk_upled', -w / 2 + 0.03, w / 2 - 0.03, yc + 0.05, yc + 0.07, zc - 0.006, zc - 0.002, led)
+    dd = d - 0.06
+    B(p, 'sk_top', -w / 2, w / 2, y1 - dd, y1, 0.735, 0.765, oak, 0.004, 2)
+    B(p, 'sk_band', -w / 2 + 0.01, w / 2 - 0.01, y1 - dd + 0.02, y1, 0.62, 0.735, oak, 0.003, 2)
+    for k in range(2):
+        a = -w / 2 + 0.01 + k * (w - 0.02) / 2; b = a + (w - 0.02) / 2
+        B(p, 'sk_dr', a + 0.004, b - 0.004, y1 - dd + 0.008, y1 - dd + 0.02, 0.625, 0.73, oak, 0.003, 2)
+        B(p, 'sk_pull', (a + b) / 2 - 0.07, (a + b) / 2 + 0.07, y1 - dd - 0.004, y1 - dd + 0.008, 0.66, 0.67, M['brass'])
     return p

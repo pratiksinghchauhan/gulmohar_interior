@@ -99,8 +99,11 @@ add('fb', P, 'Terracotta pots', 'Ugaoo gardening pots, terracotta colour', '', '
 add('fb', P, 'Plants in the renders', 'Ugaoo rubber plant (large) + golden money plant', 'Large rubber plant = the tall leafy plant in the living room', 'https://www.ugaoo.com/rubber-plant-with-self-watering-pot-with-7-5-inch-self-watering-pot.html')
 
 FIN_FULL = ('Geyser 25 L (x4)', 'Living sofa 3-seater', 'Dining chandelier (through the void)', 'Bedside wall sconces (Master Bedroom 1)')
-add('x', 'Furniture', 'Swivel chair (Master Bedroom 1 desk + dresser)', 'Upholstered tub chair on a swivel base, camel/beige fabric', 'About 60 cm wide, seat 45 cm', 'https://www.pepperfry.com/category/accent-chairs.html')
-add('x', 'Furniture', 'Full-length mirror (Master Bedroom 1)', 'Made by your carpenter with the dresser wall: 5 mm mirror, 18 x 72 in, slim oak frame, LED edge strip', '1\'6" x 6\'', '')
+add('x', 'Furniture', 'Swivel chair (Master Bedroom 1 desk)', 'Upholstered tub chair on a swivel base, camel/beige fabric', 'About 60 cm wide, seat 45 cm', 'https://www.pepperfry.com/category/accent-chairs.html')
+add('x', 'Furniture', 'Mirror shutter (Master Bedroom 1 cupboard)', 'Made by your carpenter: 5 mm mirror bonded to one shutter of the 2\'6" cupboard, slim oak edge', '15 x 78 in', '')
+add('x', B, 'Single-lever CP set, all 4 toilets (final pick)', 'Jaquar Kubix Prime range in Gold Matt PVD: tall basin mixer, concealed diverter with single-lever shower mixer, hand shower on a slide rail, health faucet', 'Brushed gold; the concealed diverter bodies must go in before tiling', 'https://www.jaquar.com/')
+add('x', B, 'Robe hooks (3 per toilet)', 'Brushed-gold single robe hooks, matching the towel rail', 'Fix at 5\'5" on the dry wall outside the shower', '')
+add('x', K, 'Kitchen sink mixer', 'Gooseneck single-lever sink mixer with a pull-down spray, brushed gold or steel', 'Deck-mounted, about 40 cm tall', '')
 def frag(budget, final=False):
     code = 'b' if budget else 'f'
     rows = [s for s in S if code in s['v']]
@@ -108,6 +111,7 @@ def frag(budget, final=False):
         rows = []
         for s in S:
             if 'Wall heater' in s['item']: continue
+            if s['item'] == 'Basin mixer' and s['v'] == 'b': continue   # final: Jaquar set instead of builder CP
             if s['item'] in FIN_FULL or s['item'] in ('Geyser 15 L (x4)',):
                 if s['v'] == 'f': rows.append(s)
                 continue

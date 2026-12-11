@@ -110,3 +110,17 @@
 - New stills: gseat, pseat, stair1, handwash. run_r6.sh / x/r6log.txt / x/r6.stamp.
 - NB export_glb.py needs the OUT path as last arg (running it without one overwrites the script).
 - Costs: full 42,15,447; budget 19,49,405.
+
+## Round 8 (Dec 11, final version only; GVAR=f)
+- Guest seat: window(seat=dict(bay=1.25)) = 15" aluminium box-bay outside the rear wall, seat 24" deep IN the window, no base.
+- Kitchen: glass partition + slider gone; wall('kit_din') solid with open 14.25-17.15 (no door); hand-wash on its dining face
+  (group handwash 18.3,10.43 '+v'); wash_stub removed. plans.py: 'open, no door' for SUF _f.
+- Toilets: furn.wc_wallhung, vessel_basin, basin_mixer(tall), health_faucet, shower_set (rail), niche2 (projecting 2-shelf),
+  towel_hooks (hooks= param per bath, dry wall outside glass); kitchen_mixer at sinks. tube()/lathe()/tapered_block helpers.
+- Lounge: floating hanging_picture_frame at (9.2,12.9) removed; guest picture -> fancy_picture_frame_01.
+- MB1: dresser/fin gone. mcup wardrobe 33.75-36.25 (mirror_idx=(1,)), F.study_desk 36.3-39.65; bed 26.9-31.9, 16" nightstands
+  -> 3'0" clear in front of the hinged rear wardrobe.
+- Office: office_tower closed floor-to-ceiling; pedestal 3.57.  Terrace drying stand removed.
+- New still 'bathfx'. Colab: kernel can hang after upload -> `colab restart-kernel -s S` fixes it. x/colab/boot.sh, r8loop.sh.
+- Costs: 27,01,893 incl 10% (P1 3.74 L, P2 17.40 L, P3 3.43 L before contingency).
+- NB: round-8 scene edits are NOT gated by variant; full/budget pages were not re-rendered. viz/*_r7.py reproduce round 7 for them.
