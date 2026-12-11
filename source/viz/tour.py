@@ -27,7 +27,7 @@ PANOS = {
     'master':     (1, 13.0, 33.6, 1.5, 2.7),
     'mbath':      (1, 6.0, 29.8, 1.5, -0.7),
     'balcony':    (1, 4.4, 37.6, 1.5, 0.6),
-    'office':     (2, 5.8, 5.5, 1.5, 1.5),
+    'office':     (2, 5.8, 5.5, 1.5, 2.0),
     'terrace':    (2, 11.5, 33.0, 1.6, 0.4),
     'pooja':      (2, 3.0, 28.0, 1.5, 0.8),
     'mdress':     (1, 15.0, 23.3, 1.5, 2.7),
@@ -57,6 +57,7 @@ def base_scene(samples, res):
     try: sc.view_settings.look = 'AgX - Medium High Contrast'
     except Exception: pass
     house.build(day=True, evening=False)
+    use_gpu(sc)
     setup_world(day=True)
     return sc
 

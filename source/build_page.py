@@ -1,7 +1,9 @@
 import json, re, sys, os
 D = '/tmp/claude-0/s/502535891025/scratchpad/site/'
-BUD = len(sys.argv) > 1 and sys.argv[1] == 'b'
-OUT = D[:-1] + '_b/' if BUD else D
+MODE = sys.argv[1] if len(sys.argv) > 1 else ''
+BUD = MODE == 'b'
+FIN = MODE == 'f'
+OUT = D[:-1] + '_b/' if BUD else (D[:-1] + '_f/' if FIN else D)
 URL_FULL = 'https://claude.ai/artifact/MoBReHDPN3A8jUqP8zn8aP'
 URL_BUD = open(D + 'budget_url.txt').read().strip() if os.path.exists(D + 'budget_url.txt') else ''
 s = open(D + 'index.src.html').read()
@@ -34,6 +36,11 @@ CSS = r"""
 .map .cone{fill:color-mix(in srgb,var(--brass) 38%,transparent)}
 .map .dl{font:600 1.05px Jost,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:.35px}
 .hint{grid-column:1/-1;margin:0}
+.rlist{grid-column:1/-1;display:grid;gap:8px}
+.rlist div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rlist b{font-weight:500;color:var(--soft);font-size:14px;min-width:120px}
+.rlist button{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.rlist button:hover{border-color:var(--ink)}.rlist button[aria-current=true]{background:var(--brass);border-color:var(--brass);color:#fff}
 .cuts{display:grid;gap:clamp(18px,2.4vw,32px)}
 .cuts img{aspect-ratio:auto;object-fit:contain;background:#efe7d3}
 .hs{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.93);border:2px solid #9a733a;box-shadow:0 2px 12px rgba(0,0,0,.4);cursor:pointer}
@@ -112,6 +119,18 @@ function drawMap(fl) {
   }
 }
 function go(k) { if (viewer && k !== cur) viewer.loadScene(k); }
+const RL = el('roomlist');
+if (RL) {
+  const FLN = ['Ground floor', 'First floor', 'Second floor + terrace'];
+  for (const fl of [0, 1, 2]) {
+    const row = document.createElement('div'); const h = document.createElement('b'); h.textContent = FLN[fl]; row.appendChild(h);
+    for (const k of ORDER) if (S[k].fl === fl) {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = S[k].title;
+      b.addEventListener('click', () => go(k)); row.appendChild(b);
+    }
+    RL.appendChild(row);
+  }
+}
 function setUI(k) {
   cur = k; const s = S[k], i = ORDER.indexOf(k);
   el('roomname').textContent = s.title;
@@ -120,6 +139,7 @@ function setUI(k) {
   if (s.fl !== mapFl) drawMap(s.fl);
   for (const n of map.querySelectorAll('.dot')) n.classList.toggle('cur', n.id === 'dot-' + k);
   for (const b of document.querySelectorAll('.tab[data-fl]')) b.setAttribute('aria-selected', String(+b.dataset.fl === s.fl));
+  for (const b of document.querySelectorAll('#roomlist button')) b.setAttribute('aria-current', String(b.dataset.k === k));
 }
 function tick() {
   if (viewer && !document.hidden) {
@@ -162,6 +182,8 @@ if BUD:
       'mbath': 'Beige walls with a sage accent wall in the shower, builder fittings, a ready-made vanity, one fixed glass shower panel, a 15 L geyser above the WC.',
       'office': 'One wall-mounted laminate desk facing north, sofa-cum-bed, gym mirror and yoga corner; no false ceiling, but extra LED panels so it is as bright as the other rooms.',
     }
+exec(open(D + 'final_page.py').read())
+if FIN: NB = FIN_NB
 JS = JS.replace('__NB__', json.dumps(NB))
 
 def budget(s):
@@ -222,6 +244,7 @@ BUD_INTRO = '''<section class="band" id="diff">
   </div>
 </section>'''
 
+
 # 1. head: pannellum css
 s = s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">',
               '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">', 1)
@@ -247,9 +270,9 @@ s = s.replace('<a href="#builder">', '<a href="#costs">Costs</a><a href="#shop">
 
 # 8. interactive 3D model + picture zoom
 mfrag = open(D + 'model3d.html').read()
-glb = 'house_b.glb' if BUD else 'house.glb'
+glb = 'house_b.glb' if BUD else ('house_f.glb' if FIN else 'house.glb')
 nbytes = os.path.getsize('/tmp/claude-0/s/502535891025/scratchpad/glb/' + glb)
-glb_url = open(D + ('glb_url_b.txt' if BUD else 'glb_url.txt')).read().strip()
+glb_url = open(D + ('glb_url_b.txt' if BUD else ('glb_url_f.txt' if FIN else 'glb_url.txt'))).read().strip()
 mfrag = mfrag.replace('__GLB__', glb_url).replace('__BYTES__', str(nbytes)).replace('__MB__', f'{nbytes / 1048576:.0f}')
 a = s.index('<section class="band" id="cutaways">'); b = s.index('</section>', a) + len('</section>')
 s = s[:b] + '\n' + mfrag + s[b:]
@@ -274,6 +297,8 @@ i = s.rindex('</body>'); s = s[:i] + open(D + 'zoom.html').read() + s[i:]
 other = URL_FULL if BUD else URL_BUD
 lab = ('Budget version (about Rs 19.5 lakh)', 'See the full version (about Rs 42.2 lakh)') if BUD else ('Full version (about Rs 42.2 lakh)', 'See the budget version (about Rs 19.5 lakh)')
 sw = f'<p class="ver"><b>{lab[0]}</b>' + (f'<a href="{other}">{lab[1]}</a>' if other else '') + '</p>'
+if FIN:
+    sw = f'<p class="ver"><b>Final version (about {FIN_TOTAL})</b><a href="{URL_FULL}">Full version</a><a href="{URL_BUD}">Budget version</a></p>'
 s = s.replace('<h1>Walk through your house</h1>', '<div><h1>Walk through your house</h1>' + sw + '</div>', 1)
 
 # 10. full-screen buttons for the 360 view and the 3D model
@@ -334,6 +359,7 @@ FSJS = """<script>
 """
 i = s.rindex('</body>'); s = s[:i] + FSJS + s[i:]
 if BUD: s = budget(s)
+if FIN: s = final(s)
 os.makedirs(OUT, exist_ok=True)
 open(OUT + 'index.html', 'w').write(s)
 print('ok', len(s))

@@ -1,6 +1,6 @@
 """2D furnished plans (north up, east right) from plan.json + footprints.json."""
 import json, math, os
-SUF = '_b' if os.environ.get('GBUDGET') == '1' else ''
+SUF = '_f' if os.environ.get('GVAR') == 'f' else ('_b' if os.environ.get('GBUDGET') == '1' else '')
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -27,7 +27,7 @@ ROOMS = {
         (12.7, 19.55, 0, 10.0, 'KITCHEN'), (0, 12.3, 0, 10.0, 'GUEST BEDROOM'), (0, 8.25, 19.8, 24.2, 'TOILET'),
         (0, 8.25, 24.6, 41.0, 'CAR PARKING\nGrand Vitara 15\'x5.9\''), (0, 9.05, 10.4, 19.4, ''), (8.65, 10.4, 10.4, 22.0, ''), (9.05, 12.3, 10.4, 10.4, ''),
         (0, 19.55, -9.0, -0.75, 'BACKYARD\nfully covered\n+ wet kitchen')],
-    1: [(0, 12.95, 0, 10.3, 'MASTER BEDROOM 2'), (13.25, 19.55, 0, 5.6, 'TOILET'), (13.25, 19.55, 6.0, 10.8, 'DRESSING'),
+    1: [(0, 12.95, 0, 10.3, 'MASTER BEDROOM 2'), (13.25, 19.55, 0, 5.6, 'TOILET'), (13.25, 19.55, 6.0, 10.8, 'WARDROBES'),
         (9.15, 14.55, 11.2, 20.0, 'LANDING'), (9.15, 19.55, 20.4, 39.7, 'MASTER BEDROOM 1'), (0, 8.75, 26.6, 32.4, 'MASTER 1 TOILET'),
         (0, 8.75, 32.9, 39.7, 'BALCONY'), (0, 8.75, 19.4, 26.1, 'PASSAGE'), (14.55, 19.55, 11.2, 20.0, 'VOID\n(open to dining)')],
     2: [(0, 12.35, 0, 10.4, 'OFFICE + GYM'), (12.75, 19.55, 0, 5.0, 'TOILET'), (12.75, 19.55, 5.4, 10.4, 'WALK-IN STORE'),
@@ -43,7 +43,7 @@ FIXTURES = {  # (kind, u, v) or ('shower', u0,u1,v0,v1) / ('vanity', u0,u1,v0,v1
     2: [('wc', 18.9, 3.95), ('vanity', 12.85, 14.65, 0, 1.48), ('shower', 16.3, 19.55, 0, 2.9)],
 }
 LABEL_AT = {'LIVING': (27.0, 11.2), 'DINING  (double-height void)': (16.0, 10.95), 'GUEST BEDROOM': (5.0, 9.45),
-            'KITCHEN': (6.0, 16.3), 'MASTER BEDROOM 2': (5.0, 9.4), 'MASTER BEDROOM 1': (32.8, 11.6), 'MASTER 1 TOILET': (31.0, 5.0), 'BALCONY': (38.3, 4.4), 'DRESSING': (7.2, 15.6), 'TOILET': (1.9, 16.6), 'BACKYARD\nfully covered\n+ wet kitchen': (-4.9, 6.5), 'TERRACE': (36.0, 4.0)}
+            'KITCHEN': (6.0, 16.3), 'MASTER BEDROOM 2': (5.0, 9.4), 'MASTER BEDROOM 1': (32.8, 11.6), 'MASTER 1 TOILET': (31.0, 5.0), 'BALCONY': (38.3, 4.4), 'WARDROBES': (7.2, 15.6), 'TOILET': (1.9, 16.6), 'BACKYARD\nfully covered\n+ wet kitchen': (-4.9, 6.5), 'TERRACE': (36.0, 4.0)}
 SHORT = {'Deep pull-out: dinner sets / big vessels': 'Deep pull-outs', 'Low pull-out: festive/ occasional items': 'Low pull-outs',
          'Laundry: front-load W/M + detergent cabinet': 'Washer +\ncabinet', 'Inverter + batteries (louvered)': 'Inverter\n(louvered)',
          'Appliance counter (microwave, air fryer)': 'Appliance counter', 'Tall pantry 18" deep': 'Tall pantry 18"',
@@ -232,7 +232,7 @@ def draw(fl, out):
     ax.annotate('', xy=(cx, cy - 1.6), xytext=(cx, cy + 0.4), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1))
     ax.text(cx, cy - 1.9, 'N', ha='center', fontsize=9, weight='bold', color=INK)
     ax.text(cx + 1.2, cy + 0.2, 'E = road', fontsize=5.5, color='#6d6258', ha='left')
-    ax.text(vmin + 0.2, -2.9, FLOOR_NAMES[fl] + ('  ·  BUDGET VERSION' if SUF else ''), fontsize=13, family='serif', color=INK, weight='bold')
+    ax.text(vmin + 0.2, -2.9, FLOOR_NAMES[fl] + ({'_b': '  ·  BUDGET VERSION', '_f': '  ·  FINAL VERSION'}.get(SUF, '')), fontsize=13, family='serif', color=INK, weight='bold')
     ax.text(vmin + 0.2, -1.8, 'Furnished layout, as built (same as the booklet drawing, road at the bottom of the booklet page). Villament: both side walls shared. Feet-inches, clear inside walls. Rear/backyard = WEST, road = EAST.',
             fontsize=6.5, color='#6d6258')
     fig.savefig(out, bbox_inches='tight', facecolor='white')

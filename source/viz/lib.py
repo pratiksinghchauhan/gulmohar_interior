@@ -2,8 +2,13 @@
 Plan coords (feet): u = from SOUTH interior wall face toward NORTH, v = from REAR (west) interior wall toward FRONT (east).
 Blender world: X = east (v), Y = north (u), Z = up (metres)."""
 import bpy, bmesh, math, os, random
-BUDGET = os.environ.get('GBUDGET') == '1'   # 15-20 lakh version
-SUF = '_b' if BUDGET else ''
+FINAL = os.environ.get('GVAR') == 'f'        # final (combined) version: budget base + chosen full-spec items
+BUDGET = os.environ.get('GBUDGET') == '1' or FINAL   # 15-20 lakh version
+SUF = '_f' if FINAL else ('_b' if BUDGET else '')
+# full-spec items kept in the final version (see costs_final.py)
+FULLK = {'ceil', 'mould', 'sconce', 'chand', 'wseat', 'geyser', 'pooja', 'granite', 'doorframe'} if FINAL else set()
+def FULL(k):
+    return (not BUDGET) or (k in FULLK)
 from mathutils import Vector, Matrix, Euler
 
 FT = 0.3048
@@ -26,6 +31,24 @@ def mirror_ns():
     for ob in list(bpy.context.scene.objects):   # scene only: model-library sources must stay put
         if ob.parent is None and ob.type not in ('CAMERA',) and not (ob.type == 'LIGHT' and ob.data.type == 'SUN'):
             ob.matrix_world = M @ ob.matrix_world
+
+def use_gpu(sc):
+    """GPU=1 in the environment: render on the CUDA/OptiX GPU (Colab T4); otherwise CPU."""
+    if os.environ.get('GPU') != '1':
+        sc.cycles.device = 'CPU'; return False
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    for kind in ('OPTIX', 'CUDA'):
+        try:
+            prefs.compute_device_type = kind; prefs.get_devices()
+            devs = [d for d in prefs.devices if d.type == kind]
+            if devs:
+                for d in prefs.devices: d.use = (d.type == kind)
+                sc.cycles.device = 'GPU'
+                print('GPU', kind, [d.name for d in devs], flush=True)
+                return True
+        except Exception as e:
+            print('gpu fail', kind, e, flush=True)
+    sc.cycles.device = 'CPU'; return False
 
 def W(u, v, z=0.0):
     return Vector((v * FT, u * FT, z))

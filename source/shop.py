@@ -98,9 +98,27 @@ add('fb', P, 'Large planters (terrace, backyard, living)', 'Large fibreglass/fib
 add('fb', P, 'Terracotta pots', 'Ugaoo gardening pots, terracotta colour', '', 'https://www.ugaoo.com/products/gardening-pots-terracotta')
 add('fb', P, 'Plants in the renders', 'Ugaoo rubber plant (large) + golden money plant', 'Large rubber plant = the tall leafy plant in the living room', 'https://www.ugaoo.com/rubber-plant-with-self-watering-pot-with-7-5-inch-self-watering-pot.html')
 
-def frag(budget):
+FIN_FULL = ('Geyser 25 L (x4)', 'Living sofa 3-seater', 'Dining chandelier (through the void)', 'Bedside wall sconces (Master Bedroom 1)')
+add('x', 'Furniture', 'Swivel chair (Master Bedroom 1 desk + dresser)', 'Upholstered tub chair on a swivel base, camel/beige fabric', 'About 60 cm wide, seat 45 cm', 'https://www.pepperfry.com/category/accent-chairs.html')
+add('x', 'Furniture', 'Full-length mirror (Master Bedroom 1)', 'Made by your carpenter with the dresser wall: 5 mm mirror, 18 x 72 in, slim oak frame, LED edge strip', '1\'6" x 6\'', '')
+def frag(budget, final=False):
     code = 'b' if budget else 'f'
     rows = [s for s in S if code in s['v']]
+    if final:
+        rows = []
+        for s in S:
+            if 'Wall heater' in s['item']: continue
+            if s['item'] in FIN_FULL or s['item'] in ('Geyser 15 L (x4)',):
+                if s['v'] == 'f': rows.append(s)
+                continue
+            if s['item'] == 'Living sofa 3-seater' or s['item'] == 'Dining pendants (x3)': continue
+            if 'b' in s['v'] or 'x' in s['v']:
+                r = dict(s)
+                if 'accent (shower) wall, terracotta' in r['item']:
+                    r['item'] = 'Ground-floor toilet: accent (shower) wall, soft clay-pink'; r['spec'] = 'Light dusty clay-pink / blush, 75x300 mm, stacked vertically (not the deep terracotta)'
+                if 'base walls (same everywhere)' in r['item']:
+                    r['spec'] = 'Light warm greige stone look, matt (pick the lightest beige/greige in the range, not the deep travertine)'
+                rows.append(r)
     o = ['<section class="band" id="shop"><div class="wrap">', '<h2>Where to buy it</h2>',
          '<p class="lede">The closest product I could find online for each thing in the renders, with the colour and size to ask for. Tiles are Orientbell because its catalogue is online; Kajaria or Somany equivalents are fine if your dealer stocks them. Take a sample home before ordering any tile, and check prices on the day, since they change weekly.</p>']
     grps = []
@@ -122,4 +140,6 @@ D = '/tmp/claude-0/s/502535891025/scratchpad/'
 open(D + 'site/shop_fragment.html', 'w').write(frag(False))
 os.makedirs(D + 'site_b', exist_ok=True)
 open(D + 'site_b/shop_fragment.html', 'w').write(frag(True))
+os.makedirs(D + 'site_f', exist_ok=True)
+open(D + 'site_f/shop_fragment.html', 'w').write(frag(True, final=True))
 print('full', sum(1 for s in S if 'f' in s['v']), 'budget', sum(1 for s in S if 'b' in s['v']))

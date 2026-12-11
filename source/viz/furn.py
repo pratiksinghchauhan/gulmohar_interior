@@ -261,6 +261,120 @@ def wardrobe(p, w, d=0.60, h=2.85, body=None, door_w=0.50, loft=0.55, mirror_idx
         if loft > 0.05: shaker_door(p, a + 0.002, a + dw - 0.002, split + 0.004, h - 0.01, y0, body, handle=False)
     return p
 
+def appliance_tower(p, w, d=0.46, h=2.85, body=None, niche=(0.98, 1.46), loft=0.5):
+    """Tall unit with doors below and above an OPEN appliance niche (microwave), lit, with a pull-out tray. Front -Y."""
+    M = P(); body = body or M['cab_sage']
+    y0, y1 = -d / 2, d / 2
+    za, zb = niche
+    t = 0.018
+    B(p, 'at_back', -w / 2, w / 2, y1 - t, y1, 0, h, body)
+    for x in (-w / 2, w / 2 - t):
+        B(p, 'at_side', x, x + t, y0 + 0.02, y1, 0, h, body)
+    B(p, 'at_plinth', -w / 2 + 0.01, w / 2 - 0.01, y0 + 0.04, y0 + 0.06, 0, 0.08, M['trim'])
+    B(p, 'at_low', -w / 2 + t, w / 2 - t, y0 + 0.02, y1 - t, 0.08, za - t, body)
+    B(p, 'at_shelf', -w / 2 + t, w / 2 - t, y0 + 0.02, y1 - t, za - t, za, body)       # niche floor
+    B(p, 'at_roof', -w / 2 + t, w / 2 - t, y0 + 0.02, y1 - t, zb, zb + t, body)          # niche ceiling
+    B(p, 'at_niche_back', -w / 2 + t, w / 2 - t, y1 - t - 0.01, y1 - t, za, zb, mat('niche_dark', (0.30, 0.31, 0.27), 0.5))
+    B(p, 'at_led', -w / 2 + 0.05, w / 2 - 0.05, y0 + 0.05, y0 + 0.07, zb - 0.006, zb - 0.001, emit_mat('led_warm', (1.0, 0.78, 0.5), 25))
+    B(p, 'at_up', -w / 2 + t, w / 2 - t, y0 + 0.02, y1 - t, zb + t, h, body)
+    n = max(2, round(w / 0.42)); dw = w / n
+    split = h - loft
+    for i in range(n):
+        a = -w / 2 + i * dw; side = 'right' if i % 2 == 0 else 'left'
+        shaker_door(p, a + 0.002, a + dw - 0.002, 0.09, za - 0.02, y0, body, handle_side=side, handle_v='bot')
+        shaker_door(p, a + 0.002, a + dw - 0.002, zb + 0.02, split - 0.004, y0, body, handle_side=side, handle_v='top')
+        shaker_door(p, a + 0.002, a + dw - 0.002, split + 0.004, h - 0.01, y0, body, handle=False)
+    return p
+
+def swivel_chair(p, fab=None):
+    """Upholstered tub chair on a brass disc swivel base (works at a desk and at a dresser). Front -Y."""
+    M = P(); fab = fab or M['camel']
+    C(p, 'sw_disc', 0.24, 0.015, 0, 0, 0.0, M['brass_brushed'], verts=40)
+    C(p, 'sw_post', 0.03, 0.36, 0, 0, 0.015, M['brass_brushed'])
+    o = C(p, 'sw_seat', 0.27, 0.10, 0, 0, 0.37, fab, verts=40); bv = o.modifiers.new('bv', 'BEVEL'); bv.width = 0.03; bv.segments = 4
+    o = C(p, 'sw_cush', 0.24, 0.06, 0, -0.01, 0.47, fab, verts=40); bv = o.modifiers.new('bv', 'BEVEL'); bv.width = 0.025; bv.segments = 4
+    # curved back: ring of slim boxes around the rear half
+    for k in range(9):
+        a = math.radians(15 + k * 18.75)
+        o = B(p, 'sw_back', -0.055, 0.055, -0.04, 0.04, 0.45, 0.78, fab, 0.025, 3)
+        o.location = (0.25 * math.cos(a), 0.25 * math.sin(a), 0.615); o.rotation_euler = (0, 0, a - math.pi / 2)
+    return p
+
+def study_dresser(p, w, d, mirror_w=0.46, dress_w=0.76, fin_w=0.06, on=0.35, h=2.85):
+    """Wall run, left to right (local x): full-length mirror | wall-hung dresser with lit mirror | oak partition fin |
+    wall-hung desk with a drawer pedestal; overhead cabinets to the ceiling across the whole run. Back +Y, front -Y."""
+    M = P(); body = M['cab_ivory']; oak = M['oak']
+    y0, y1 = -d / 2, d / 2
+    mir = mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0)
+    led = emit_mat('led_warm', (1.0, 0.78, 0.5), 18)
+    xm0 = -w / 2; xm1 = xm0 + mirror_w; xd0 = xm1; xd1 = xd0 + dress_w; xf0 = xd1; xf1 = xf0 + fin_w; xk0 = xf1; xk1 = w / 2
+    zc = 2.06                                       # underside of the overhead cabinets
+    yc = y1 - 0.36
+    # overhead cabinets (14" deep) with LED under-strip
+    B(p, 'sd_upper', -w / 2, w / 2, yc + 0.02, y1, zc, h - 0.01, body)
+    n = max(2, round(w / 0.45)); dw = w / n
+    for i in range(n):
+        a = -w / 2 + i * dw
+        shaker_door(p, a + 0.002, a + dw - 0.002, zc + 0.004, h - 0.012, yc, body, handle=False)
+    B(p, 'sd_upled', -w / 2 + 0.03, w / 2 - 0.03, yc + 0.05, yc + 0.07, zc - 0.006, zc - 0.002, led)
+    # full-length mirror (floor to 6'6") with a slim oak frame and an LED edge glow
+    B(p, 'sd_fm_frame', xm0 + 0.03, xm1 - 0.03, y1 - 0.035, y1 - 0.01, 0.10, 1.98, oak, 0.004, 2)
+    B(p, 'sd_fm', xm0 + 0.05, xm1 - 0.05, y1 - 0.04, y1 - 0.034, 0.12, 1.96, mir)
+    B(p, 'sd_fm_glow', xm0 + 0.02, xm1 - 0.02, y1 - 0.01, y1 - 0.005, 0.09, 1.99, emit_mat('mirror_halo', (1.0, 0.86, 0.66), 3))
+    # dresser: drawer band + quartz top, lit mirror above, knee space below (the shared chair slides in)
+    dd = d - 0.08
+    B(p, 'sd_dbody', xd0 + 0.01, xd1, y1 - dd, y1, 0.58, 0.74, oak, 0.004, 2)
+    B(p, 'sd_dtop', xd0 + 0.01, xd1, y1 - dd - 0.01, y1, 0.74, 0.765, M['quartz'], 0.003, 2)
+    for k in range(2):
+        a = xd0 + 0.01 + k * (dress_w - 0.01) / 2; b = a + (dress_w - 0.01) / 2
+        B(p, 'sd_ddr', a + 0.004, b - 0.004, y1 - dd - 0.012, y1 - dd, 0.595, 0.725, oak, 0.003, 2)
+        B(p, 'sd_dpull', (a + b) / 2 - 0.06, (a + b) / 2 + 0.06, y1 - dd - 0.024, y1 - dd - 0.012, 0.70, 0.71, M['brass'])
+    B(p, 'sd_dglow', xd0 + 0.06, xd1 - 0.06, y1 - 0.02, y1 - 0.012, 0.86, 1.92, emit_mat('led_warm', (1.0, 0.78, 0.5), 22))
+    B(p, 'sd_dmirror', xd0 + 0.08, xd1 - 0.08, y1 - 0.03, y1 - 0.02, 0.88, 1.90, mir)
+    # partition fin: oak, floor to the cabinets, 2" proud of the counters
+    B(p, 'sd_fin', xf0, xf1, y0 - 0.05, y1, 0.0, zc, oak, 0.006, 2)
+    # desk: oak top, cable tray, 3-drawer pedestal at the window end, open shelf + pinboard above
+    B(p, 'sd_ktop', xk0, xk1, y1 - dd, y1, 0.73, 0.765, oak, 0.004, 2)
+    pw_ = 0.42
+    B(p, 'sd_ped', xk1 - pw_, xk1, y1 - dd + 0.02, y1, 0.08, 0.73, body)
+    for (z0_, z1_) in [(0.085, 0.36), (0.365, 0.55), (0.555, 0.725)]:
+        B(p, 'sd_pdr', xk1 - pw_ + 0.004, xk1 - 0.004, y1 - dd + 0.008, y1 - dd + 0.02, z0_, z1_, body, 0.003, 2)
+        B(p, 'sd_ppull', xk1 - pw_ / 2 - 0.06, xk1 - pw_ / 2 + 0.06, y1 - dd - 0.004, y1 - dd + 0.008, z1_ - 0.05, z1_ - 0.04, M['brass'])
+    B(p, 'sd_pin', xk0 + 0.05, xk1 - 0.05, y1 - 0.02, y1, 0.95, 1.85, mat('pinboard', (0.62, 0.58, 0.48), 0.95), 0.004, 2)
+    B(p, 'sd_kshelf', xk0 + 0.02, xk1 - 0.02, y1 - 0.24, y1 - 0.02, 1.40, 1.425, oak, 0.003, 2)
+    return p
+
+def pedestal(p, w, d, h=0.70, body=None):
+    """3-drawer pedestal on a recessed plinth. Front -Y."""
+    M = P(); body = body or M['cab_ivory']
+    y0, y1 = -d / 2, d / 2
+    B(p, 'pd_toe', -w / 2 + 0.02, w / 2 - 0.02, y0 + 0.04, y1, 0, 0.06, mat('plinth_dark', (0.25, 0.22, 0.19), 0.6))
+    B(p, 'pd_body', -w / 2, w / 2, y0 + 0.015, y1, 0.06, h, body, 0.003, 2)
+    for (z0, z1) in [(0.065, 0.33), (0.335, 0.52), (0.525, h - 0.005)]:
+        B(p, 'pd_dr', -w / 2 + 0.004, w / 2 - 0.004, y0, y0 + 0.015, z0, z1, body, 0.003, 2)
+        B(p, 'pd_pull', -0.06, 0.06, y0 - 0.012, y0, z1 - 0.05, z1 - 0.04, M['brass'])
+    return p
+
+def office_tower(p, w, d, h=2.13, body=None):
+    """Full-height storage beside the desk: closed shutters below, open printer shelf at desk height, shutters above."""
+    M = P(); body = body or M['cab_ivory']
+    y0, y1 = -d / 2, d / 2
+    t = 0.018
+    B(p, 'ot_back', -w / 2, w / 2, y1 - t, y1, 0, h, body)
+    for x in (-w / 2, w / 2 - t):
+        B(p, 'ot_side', x, x + t, y0, y1, 0, h, body)
+    B(p, 'ot_top', -w / 2, w / 2, y0, y1, h - t, h, body)
+    B(p, 'ot_low', -w / 2 + t, w / 2 - t, y0 + 0.02, y1 - t, 0.06, 0.74, body)
+    B(p, 'ot_mid', -w / 2 + t, w / 2 - t, y0 + 0.02, y1 - t, 1.12, h - t, body)
+    B(p, 'ot_shelf', -w / 2 + t, w / 2 - t, y0, y1 - t, 0.74, 0.76, body)
+    B(p, 'ot_shelf2', -w / 2 + t, w / 2 - t, y0, y1 - t, 1.10, 1.12, body)
+    B(p, 'ot_printer', -0.20, 0.20, -0.15, 0.17, 0.76, 0.95, M['black'], 0.01, 2)
+    for i in range(2):
+        a = -w / 2 + i * w / 2
+        shaker_door(p, a + 0.002, a + w / 2 - 0.002, 0.065, 0.735, y0, body, handle_side='right' if i else 'left', handle_v='bot')
+        shaker_door(p, a + 0.002, a + w / 2 - 0.002, 1.125, h - 0.005, y0, body, handle_side='right' if i else 'left', handle_v='top')
+    return p
+
 def tall_glass_cabinet(p, w, d=0.36, h=2.4, body=None, shelf_n=4, lit=True, items=True, door_w=0.5, base_h=0.85):
     """Crockery/display: closed base, glass upper with shelves & LED, plates/bowls."""
     M = P(); body = body or M['cab_ivory']
@@ -500,10 +614,21 @@ def pooja_unit(p, w=1.05, d=0.40, h=2.40, on=0.6):
     B(p, 'pj_side2', w / 2 - 0.06, w / 2, y0, y1, 0.45, h, body, 0.004, 2)
     B(p, 'pj_top', -w / 2 + 0.061, w / 2 - 0.061, y0, y1, h - 0.12, h, body, 0.004, 2)
     B(p, 'pj_crown', -w / 2 - 0.03, w / 2 + 0.03, y0 - 0.03, y1, h + 0.001, h + 0.03, M['brass'])
-    # lower drawers
-    B(p, 'pj_base', -w / 2 + 0.061, w / 2 - 0.061, y0, y1, 0.45, 0.90, body, 0.004, 2)
-    shaker_door(p, -w / 2 + 0.002, w / 2 - 0.002, 0.452, 0.895, y0, body, handle=False)
-    C(p, 'pj_knob', 0.015, 0.02, 0, y0 - 0.02, 0.67, M['brass'], rot=(math.radians(90), 0, 0))
+    # storage base down to the floor (round 7): a row of 3 drawers (diyas, agarbatti, matches, cloth) over
+    # 2 shutters (pooja thalis, kalash, festival items), recessed toe kick
+    B(p, 'pj_toe', -w / 2 + 0.03, w / 2 - 0.03, y0 + 0.05, y1, 0.0, 0.08, mat('plinth_dark', (0.25, 0.22, 0.19), 0.6))
+    B(p, 'pj_sideL', -w / 2, -w / 2 + 0.06, y0, y1, 0.0, 0.45, body, 0.004, 2)
+    B(p, 'pj_sideR', w / 2 - 0.06, w / 2, y0, y1, 0.0, 0.45, body, 0.004, 2)
+    B(p, 'pj_base', -w / 2 + 0.061, w / 2 - 0.061, y0 + 0.02, y1, 0.08, 0.90, body, 0.004, 2)
+    nd = 3; dw = (w - 0.004) / nd
+    for k in range(nd):
+        a = -w / 2 + 0.002 + k * dw
+        shaker_door(p, a + 0.002, a + dw - 0.002, 0.66, 0.895, y0, body, handle=False)
+        C(p, 'pj_knob', 0.014, 0.02, a + dw / 2, y0 - 0.02, 0.78, M['brass'], rot=(math.radians(90), 0, 0))
+    for k in range(2):
+        a = -w / 2 + 0.002 + k * (w - 0.004) / 2
+        shaker_door(p, a + 0.002, a + (w - 0.004) / 2 - 0.002, 0.085, 0.655, y0, body, handle=False)
+        C(p, 'pj_knob', 0.014, 0.02, a + ((w - 0.004) / 2 - 0.06 if k == 0 else 0.06), y0 - 0.02, 0.56, M['brass'], rot=(math.radians(90), 0, 0))
     B(p, 'pj_platform', -w / 2 + 0.06, w / 2 - 0.06, y0 + 0.02, y1, 0.90, 0.95, M['walnut'])
     # back panel with arch jaali (simulated: backlit panel + arch frame)
     glow = emit_mat('pooja_glow', (1.0, 0.80, 0.52), 3.0 * on + 0.3)

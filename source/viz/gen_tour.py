@@ -18,8 +18,8 @@ PANOS = {
     'office':     (2, 5.8, 5.5, 1.5, 'Office and gym', (9.0, 4.4)),
     'terrace':    (2, 11.5, 33.0, 1.6, 'Terrace', (12.0, 40.0)),
     'pooja':      (2, 3.0, 28.0, 1.5, 'Pooja cabin (terrace)', (2.8, 32.5)),
-    'mdress':     (1, 15.0, 23.3, 1.5, 'Master Bedroom 1: wardrobes', (16.0, 20.4)),
-    'pdress':     (1, 15.4, 7.3, 1.5, 'Master Bedroom 2: dressing area', (15.5, 10.8)),
+    'mdress':     (1, 15.0, 23.3, 1.5, 'Master Bedroom 1: wardrobe', (16.0, 20.4)),
+    'pdress':     (1, 15.4, 7.3, 1.5, 'Master Bedroom 2: wardrobes', (15.5, 10.8)),
     'gbath':      (0, 5.2, 22.0, 1.5, 'Ground-floor toilet', (4.2, 24.2)),
     'pbath':      (1, 16.0, 3.2, 1.5, 'Master Bedroom 2 toilet', (19.55, 2.8)),
     'bath2':      (2, 15.6, 2.6, 1.5, 'Second-floor toilet', (19.55, 2.5)),
@@ -27,8 +27,8 @@ PANOS = {
 }
 # links: from -> [(to, target_u, target_v, target_height_m_above_this_floor)]
 LINKS = {
-    'living': [('dining', 14.0, 20.5, 1.0), ('understair', 8.9, 20.5, 1.0)],
-    'dining': [('living', 14.5, 25.5, 1.0), ('kitchen', 16.0, 10.2, 1.0), ('understair', 6.0, 15.6, 0.9), ('lounge', 6.5, 12.2, 2.4)],
+    'living': [('dining', 14.0, 20.5, 1.0), ('understair', 8.9, 20.5, 1.0), ('gbath', 8.4, 20.3, 1.2)],
+    'dining': [('living', 14.5, 25.5, 1.0), ('kitchen', 16.0, 10.2, 1.0), ('understair', 6.0, 15.6, 0.9), ('lounge', 6.5, 12.2, 2.4), ('guest', 10.75, 10.2, 1.0)],
     'kitchen': [('dining', 15.8, 10.4, 1.0), ('backyard', 16.2, -0.4, 1.0)],
     'backyard': [('kitchen', 16.2, 0.0, 1.0)],
     'understair': [('dining', 12.0, 17.0, 1.0), ('guest', 10.75, 10.2, 1.0), ('lounge', 6.0, 12.2, 2.6), ('gbath', 7.0, 19.6, 1.0)],

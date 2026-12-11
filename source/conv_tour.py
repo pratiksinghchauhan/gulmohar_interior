@@ -1,7 +1,7 @@
 """tour/*.png -> site/tour/*.jpg ; cutaways auto-cropped to the house."""
 from PIL import Image, ImageChops, ImageFilter
 import glob, os
-SUF = '_b' if os.environ.get('GBUDGET') == '1' else ''
+SUF = '_f' if os.environ.get('GVAR') == 'f' else ('_b' if os.environ.get('GBUDGET') == '1' else '')
 S = '/tmp/claude-0/s/502535891025/scratchpad/tour' + SUF; D = '/tmp/claude-0/s/502535891025/scratchpad/site' + SUF + '/tour'
 os.makedirs(D, exist_ok=True)
 for f in sorted(glob.glob(S + '/cut_[0-2].png')):

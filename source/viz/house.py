@@ -5,9 +5,9 @@ import bpy, math, json, random
 from mathutils import Vector
 from lib import *
 import furn as F
-if BUDGET:   # budget version: no wall mouldings, no wall sconces
-    F.wall_mouldings = lambda *a, **k: None
-    F.sconce = lambda *a, **k: None
+if not FULL('mould'): F.wall_mouldings = lambda *a, **k: None   # budget version: no wall mouldings
+if not FULL('sconce'): F.sconce = lambda *a, **k: None
+if BUDGET:
     _ac = F.ac_unit   # only the two first-floor bedrooms get ACs now
     F.ac_unit = lambda p, *a, **k: _ac(p, *a, **k) if 4.0 < p.location.z < 7.0 else None
 
@@ -73,22 +73,45 @@ def window(name, u0, u1, v0, v1, fl, sill_ft, head_ft, along='u', panes=2, sill_
         a0, a1 = u0 * FT, u1 * FT
         def BX(x0, x1, y0, y1, z0_, z1_, m_): bx(name, y0, y1, x0, x1, z0_, z1_, m_)
         if seat is not None:
+            # Built-in window seat (round 7): frame at the outer face, the 9" reveal PLUS a 12" bench inside the room
+            # = a 21" deep seat at 18" height. Drawer base to the floor (no floating ledge), 4" cushion over the full
+            # depth, back cushions against the glass, bolsters at the ends, Roman blind inside the reveal.
             vc = v0 * FT + 0.045                     # frame at the outer face
             ins = v1 * FT                            # inner wall face
+            proj = seat.get('proj', 1.0) * FT        # bench depth inside the room
+            front = ins + proj
             body = seat.get('body') or M['oak']; cush = seat.get('cushion') or M['linen']
+            zs = z0 - 0.045                          # underside of the seat board
+            zf = FLOOR_Z[fl]
             BX(a0, a1, v0 * FT - 0.03, vc - 0.03, z0 - 0.03, z0, sill_m)                    # outer drip sill
-            BX(a0, a1, vc + 0.04, ins + 0.10, z0 - 0.045, z0, body)                          # seat board, 4" nosing
-            BX(a0 + 0.02, a1 - 0.02, vc + 0.05, ins + 0.09, z0, z0 + 0.075, cush)           # seat cushion
-            for (x0_, x1_) in [(a0, a0 + 0.012), (a1 - 0.012, a1)]:                          # wood-lined side reveals
+            BX(a0, a1, vc + 0.04, front + 0.02, zs, z0, body)                                # seat board, 3/4" nosing
+            BX(a0 + 0.01, a1 - 0.01, ins, front - 0.02, zf, zf + 0.08, mat('plinth_dark', (0.25, 0.22, 0.19), 0.6))   # toe kick
+            BX(a0, a1, ins, front - 0.06, zf + 0.08, zs, body)                                    # drawer base
+            nd = max(2, round((a1 - a0) / 0.62)); dw = (a1 - a0) / nd
+            for k in range(nd):
+                x0_ = a0 + k * dw + 0.005; x1_ = x0_ + dw - 0.01
+                BX(x0_, x1_, front - 0.06, front - 0.04, zf + 0.10, zs - 0.015, body)             # drawer fronts
+                BX((x0_ + x1_) / 2 - 0.10, (x0_ + x1_) / 2 + 0.10, front - 0.04, front - 0.025, zs - 0.07, zs - 0.055, M['brass'])
+            BX(a0 + 0.015, a1 - 0.015, vc + 0.05, front - 0.01, z0, z0 + 0.10, cush)         # 4" seat cushion
+            for (x0_, x1_) in [(a0, a0 + 0.012), (a1 - 0.012, a1)]:                          # lined side reveals
                 BX(x0_, x1_, vc + 0.04, ins, z0, z1, body)
             BX(a0, a1, vc + 0.04, ins, z1 - 0.012, z1, body)                                 # lined head
-            for (k, pm) in enumerate(seat.get('pillows') or [M['sage'], M['camel']]):       # bolsters against the side reveals
+            # back cushions leaning on the glass
+            nb = max(2, round((a1 - a0) / 0.55)); bw = (a1 - a0 - 0.30) / nb
+            pm = seat.get('pillows') or [M['sage'], M['camel']]
+            for k in range(nb):
+                x0_ = a0 + 0.15 + k * bw + 0.02; x1_ = x0_ + bw - 0.04
+                o = bx(name + '_backc', -(x1_ - x0_) / 2, (x1_ - x0_) / 2, -0.07, 0.07, 0.0, 0.40, (M['linen'] if k % 2 == 0 else pm[k % len(pm)]), 0.05, 5)
+                o.location = (vc + 0.16, (x0_ + x1_) / 2, z0 + 0.10 + 0.20)
+                o.rotation_euler = (math.radians(-12), 0, math.radians(90))
+            for (k, pmm) in enumerate(pm[:2]):                                                # bolsters at the ends
                 xb = a0 + 0.10 if k == 0 else a1 - 0.10
-                o = cyl(name + '_bolster', 0.085, 0.18, (0, 0, 0), pm, verts=24)
-                o.location = ((vc + ins) / 2 + 0.03, xb, z0 + 0.075 + 0.085); o.rotation_euler = (0, math.radians(90), 0)
-                o.scale = (1.0, 1.0, 1.0)
-            if seat.get('pillow'):
-                BX((a0 + a1) / 2 - 0.22, (a0 + a1) / 2 + 0.22, vc + 0.06, vc + 0.20, z0 + 0.075, z0 + 0.42, seat['pillow'])
+                o = cyl(name + '_bolster', 0.09, 0.20, (0, 0, 0), pmm, verts=24)
+                o.location = ((vc + front) / 2 + 0.05, xb, z0 + 0.10 + 0.09); o.rotation_euler = (0, math.radians(90), 0)
+            # Roman blind, pulled up, inside the reveal head
+            BX(a0 + 0.03, a1 - 0.03, ins - 0.06, ins - 0.02, z1 - 0.30, z1 - 0.012, mat('roman_blind', (0.86, 0.82, 0.74), 0.9))
+            for k in range(3):
+                BX(a0 + 0.03, a1 - 0.03, ins - 0.075, ins - 0.02, z1 - 0.30 + k * 0.09, z1 - 0.27 + k * 0.09, mat('roman_blind', (0.86, 0.82, 0.74), 0.9))
         else:
             BX(a0, a1, v0 * FT - 0.03, v1 * FT + 0.03, z0 - 0.03, z0, sill_m)  # sill
         for (x0, x1) in [(a0, a0 + t), (a1 - t, a1)]: BX(x0, x1, vc - 0.04, vc + 0.04, z0, z1, fr)
@@ -172,7 +195,7 @@ def place(kind, u0, u1, v0, v1, fl, facing, label=None, z=0.0, build=None, **kw)
 
 def cove(u0, u1, v0, v1, fl, drop=0.18, width=0.42, on=1.0, skip=()):
     """Gypsum perimeter drop ceiling with concealed warm LED cove."""
-    if BUDGET:   # budget: plain painted ceiling, one 2x2 ft surface LED panel at the centre
+    if not FULL('ceil'):   # budget: plain painted ceiling, one 2x2 ft surface LED panel at the centre
         if on:
             zc = FLOOR_Z[fl] + CEIL; cu, cv = (u0 + u1) / 2, (v0 + v1) / 2
             box_uv('led_panel', cu - 1, cu + 1, cv - 1, cv + 1, zc - 0.03, zc, emit_mat('panel_led', (1.0, 0.86, 0.68), 1.5 * on))
@@ -223,13 +246,13 @@ def stairs(fl, on_mat=None):
         zt = z0 + 8 * r + (j + 1) * r
         box_uv('tread', 0, 3.35, va - 0.08, vb, zt - 0.035, zt, tread_m, 0.004, 2)
         box_uv('riser', 0, 3.35, va, va + 0.02, zt - r, zt - 0.035, tread_m)
-    # sloped soffits
-    L1 = math.hypot((9.05 - 3.25) * FT, 8 * r); a1 = math.atan2(8 * r, (9.05 - 3.25) * FT)
-    s = bx('soffit1', -L1 / 2, L1 / 2, -(14.0 - 10.4) * FT / 2, (14.0 - 10.4) * FT / 2, -0.08, 0.08, soffit)
-    s.location = W((9.05 + 3.25) / 2, 12.2, z0 + 4 * r - 0.14); s.rotation_euler = (0, a1, math.radians(90))
-    L2 = math.hypot((19.4 - 14.2) * FT, 8 * r); a2 = math.atan2(8 * r, (19.4 - 14.2) * FT)
-    s = bx('soffit2', -L2 / 2, L2 / 2, -3.35 * FT / 2, 3.35 * FT / 2, -0.09, 0.09, soffit)
-    s.location = W(3.35 / 2, (14.2 + 19.4) / 2, z0 + 12 * r - 0.14); s.rotation_euler = (0, -a2, 0)
+    # stair waist (underside): a prism that follows the flight and stops AT the floor (no slab poking up in front
+    # of the first step); 9" waist below the nosing line
+    wst = 0.23
+    k1 = 8 * r / (9.05 - 3.25)
+    prism_uz('waist1', [(9.05, z0), (3.25, z0 + 8 * r), (3.25, z0 + 8 * r - 0.17), (9.05 - wst / k1, z0)], 10.4, 14.2, soffit)   # to 14.2: closes the gap to the slab edge
+    k2 = 8 * r / (19.4 - 14.2)
+    prism_vz('waist2', [(14.2, z0 + 8 * r - 0.17), (14.2, z0 + 8 * r), (19.4, z0 + 16 * r), (19.4, z0 + 16 * r - wst)], 0.0, 3.35, soffit)
     # railing: continuous teak handrail 0.9 m above the nosing line, square champagne balusters at <=4" gaps,
     # newel posts at the bottom, at the landing turn and at the top
     rail = M['teak']; bal = M['brass_brushed']; HR = 0.90
@@ -251,6 +274,30 @@ def stairs(fl, on_mat=None):
     rail_seg('handrail2', W(UB, 14.2, z2n(14.2) + HR), W(UB, 19.4, z2n(19.4) + HR), rail)
     for (uu, vv, zb, zt_) in [(9.05, VB, z0 + r, z1n(9.05) + HR + 0.05), (UB, VB, z0 + 8 * r, z1n(3.31) + HR + 0.05)]:
         box_uv('newel', uu - 0.12, uu + 0.12, vv - 0.12, vv + 0.12, zb, zt_, rail)
+
+def _prism(name, verts2d, a0, a1, to_world, m):
+    """Extrude a closed polygon (2D points) between a0 and a1 along the third axis."""
+    import bmesh
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    n = len(verts2d)
+    lo = [bm.verts.new(to_world(x, y, a0)) for (x, y) in verts2d]
+    hi = [bm.verts.new(to_world(x, y, a1)) for (x, y) in verts2d]
+    bm.faces.new(lo[::-1]); bm.faces.new(hi)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new([lo[i], lo[j], hi[j], hi[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob); ob.data.materials.append(m)
+    return ob
+
+def prism_uz(name, pts, v0, v1, m):
+    """Polygon in the (u ft, z m) plane extruded across v0..v1 (ft)."""
+    return _prism(name, pts, v0, v1, lambda u, z, v: W(u, v, z), m)
+
+def prism_vz(name, pts, u0, u1, m):
+    """Polygon in the (v ft, z m) plane extruded across u0..u1 (ft)."""
+    return _prism(name, pts, u0, u1, lambda v, z, u: W(u, v, z), m)
 
 def rail_seg(name, p0, p1, m, w=0.065, h=0.05):
     """Box handrail running from world point p0 to p1."""
@@ -331,7 +378,7 @@ def build(day=True, evening=False):
     wall('toil_front', 0, 8.25, 24.2, 24.6, 0)
     wall('liv_park', 8.25, 8.65, 19.4, 34.6, 0)
     # windows / doors
-    window('w_gbed', 1.65, 8.45, -0.75, 0, 0, 1.5, 7.0, 'u', panes=3, seat=dict(body=(M['cab_ivory'] if BUDGET else M['oak']), pillows=[M['navy'], M['camel']], pillow=M['sage']))
+    window('w_gbed', 1.65, 8.45, -0.75, 0, 0, 1.5, 7.0, 'u', panes=3, seat=dict(body=(M['oak'] if FULL('wseat') else M['cab_ivory']), pillows=[M['navy'], M['camel']]))
     window('w_kit', 12.95, 14.45, -0.75, 0, 0, 3.5, 7.0, 'u')
     window('w_liv', 12.95, 18.35, 34.6, 35.35, 0, 2.25, 7.0, 'u', panes=3)
     door('d_gbed', 9.25, 12.25, 10.0, 10.4, 0, 'u', open_deg=0, hinge='a1')
@@ -428,7 +475,7 @@ def build(day=True, evening=False):
         place('dchair', 11.15, 12.85, vv - 0.82, vv + 0.82, 0, '+u', 'Chair', build=lambda p, w, d: F.dining_chair(p))
     import_model('ceramic_vase_02', W(14.7, 16.4, 0.76), 0, target_h=0.32)
     import_model('wooden_bowl_01', W(14.7, 17.8, 0.76), 0, target_w=0.32)
-    if BUDGET:   # three simple pendants instead of the cascade
+    if not FULL('chand'):   # three simple pendants instead of the cascade
         F.cascade_chandelier(group('chand', 15.45, 17.0, 0, '-u'), top_z=8.9, bottom_z=1.75, spread=(1.1, 0.05), n=3, on=max(on, 0.6))
     else:
         F.cascade_chandelier(group('chand', 15.45, 17.0, 0, '-u'), top_z=8.9, bottom_z=1.62, spread=(1.6, 0.42), n=21, on=max(on, 0.6))
@@ -454,7 +501,9 @@ def build(day=True, evening=False):
     place('fridge_loft', 17.15, 19.55, 7.55, 10.0, 0, '-u', '', z=1.92, build=lambda p, w, d: F.wardrobe(p, w, d, h=CEIL - 1.92, loft=0.0, door_w=0.4))
     place('k_south_base', 12.7, 14.55, 0.0, 5.2, 0, '+u', 'Sink counter: sink in the corner under the window', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.86, sink_at=w / 2 - 0.37, door_w=0.4))
     place('k_south_wall', 12.7, 13.85, 2.0, 5.2, 0, '+u', '', build=lambda p, w, d: F.wall_cabinets(p, w, d, z0=1.42))
-    place('k_pantry', 12.7, 14.2, 5.2, 10.0, 0, '+u', 'Tall pantry 18" deep', build=lambda p, w, d: F.wardrobe(p, w, d, h=CEIL, loft=0.5, body=M['cab_sage'], door_w=0.37))
+    # tall pantry: 2-door larder (v 5.2-7.2) + appliance tower (v 7.2-10.0) with an OPEN microwave niche at chest height
+    place('k_pantry', 12.7, 14.2, 5.2, 7.2, 0, '+u', 'Tall pantry 18" deep', build=lambda p, w, d: F.wardrobe(p, w, d, h=CEIL, loft=0.5, body=M['cab_sage'], door_w=0.31))
+    place('k_mwtower', 12.7, 14.2, 7.2, 10.0, 0, '+u', 'Appliance tower: open microwave niche', build=lambda p, w, d: F.appliance_tower(p, w, d, h=CEIL, body=M['cab_sage'], niche=(0.98, 1.46)))
     # backsplash
     bs = tiled_tex_mat('backsplash', 'white_plaster_02', tile=(1.0, 0.25), tex_scale=0.5, tint=(1.35, 1.32, 1.24), desat=True, rough=0.15, grout=(0.82, 0.80, 0.76), axes='XZ', joint_mm=2, nor=0.3)
     box_uv('backsplash', 19.53, 19.55, 0.0, 7.5, 0.86, 1.42, bs)
@@ -462,8 +511,9 @@ def build(day=True, evening=False):
     box_uv('backsplash', 12.7, 14.55, 0.0, 0.02, 0.86, 1.06, bs2)
     box_uv('backsplash', 12.7, 12.72, 0.0, 5.2, 0.86, 1.42, bs)
     # appliances on counter
-    mw = group('microwave', 13.62, 7.6, 1.05, '+u')   # built into the tall pantry at chest height
-    F.B(mw, 'mw', -0.25, 0.25, -0.19, 0.19, 0, 0.29, M['black'], 0.01, 2); F.B(mw, 'mwd', -0.23, 0.12, -0.195, -0.19, 0.03, 0.26, M['screen'])
+    mw = group('microwave', 13.55, 8.6, 1.0, '+u')   # sits in the open niche of the appliance tower, door flush with the shutters
+    F.B(mw, 'mw', -0.26, 0.26, -0.20, 0.18, 0, 0.31, M['black'], 0.01, 2); F.B(mw, 'mwd', -0.24, 0.12, -0.205, -0.20, 0.03, 0.28, M['screen'])
+    F.B(mw, 'mwp', 0.15, 0.24, -0.205, -0.20, 0.05, 0.27, mat('mw_panel', (0.12, 0.12, 0.12), 0.3))
     af = group('airfryer', 18.9, 6.85, 0.88, '+u'); F.C(af, 'af', 0.14, 0.32, 0, 0, 0, M['black'], r2=0.12)
     ro = group('ro', 12.85, 1.0, 1.0, '+u'); F.B(ro, 'ro', -0.13, 0.13, -0.1, 0.1, 0, 0.45, M['white'], 0.02, 3)
     import_model('potted_plant_04', W(13.0, 4.8, 0.88), 0, target_h=0.25)
@@ -478,11 +528,10 @@ def build(day=True, evening=False):
     place('ns', 0.1, 1.5, 8.5, 9.9, 0, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
     place('ns', 8.0, 9.2, 8.5, 9.9, 0, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
     F.table_lamp(group('l', 0.8, 9.2, 0.52, '-v'), on=on); F.table_lamp(group('l', 8.6, 9.2, 0.52, '-v'), on=on)
-    place('wardrobe', 10.3, 12.3, 0.2, 7.0, 0, '-u', ('Wardrobe 7ft, mirror door' if BUDGET else 'Wardrobe 7ft + loft, mirror door'), build=lambda p, w, d: F.wardrobe(p, w, d, h=2.13 if BUDGET else 2.85, loft=0.0 if BUDGET else 0.55, mirror_idx=(2,)))
+    place('wardrobe', 10.3, 12.3, 0.2, 7.0, 0, '-u', ('Wardrobe 7ft, mirror door' if (BUDGET and not FINAL) else 'Wardrobe 7ft + loft, mirror door'), build=lambda p, w, d: F.wardrobe(p, w, d, h=2.13 if (BUDGET and not FINAL) else 2.85, loft=0.0 if (BUDGET and not FINAL) else 0.55, mirror_idx=(2,)))
     # seat built INTO the window reveal (frame moved to the outer face); nothing stands on the floor
-    FOOT.append(dict(kind='wseat', label='Seat in window reveal', fl=0, u0=1.65, u1=8.45, v0=-0.6, v1=0.33, facing='+v'))
+    FOOT.append(dict(kind='wseat', label='Window seat 21" deep, drawers below', fl=0, u0=1.65, u1=8.45, v0=-0.6, v1=1.0, facing='+v'))
     F.wall_mouldings(group('mould', 4.6, 10.0, 0, '-v'), 9.0 * FT, CEIL - 0.2)
-    side_curtains(1.65, 8.45, 0, 0)
     F.ac_unit(group('ac', 5.0, 0.0, 2.33, '+v'))
     F.ceiling_fan(group('fan', 6.0, 5.0, 0, '-u'), CEIL - 0.18)
     import_model('hanging_picture_frame_02', W(0.05, 5.0, 1.5), 0, target_w=0.8)
@@ -511,7 +560,7 @@ def build(day=True, evening=False):
     F.shaker_door(p, -lw / 2 + 0.02, 0, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='right')
     F.shaker_door(p, 0, lw / 2 - 0.02, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='left')
     # GF toilet fixtures (common)
-    bathroom_fixtures(0, 8.25, 19.8, 24.2, 0, wc=(3.35, 4.95, '-v'), basin=(6.25, 8.15, '-v'), shower=(0, 2.35, 'u'), bath_wall=bath_wall, heater=(None if BUDGET else (3.6, 19.9, '+v')), scheme='gf', niche=(0.03, 0.12, 20.3, 22.0))
+    bathroom_fixtures(0, 8.25, 19.8, 24.2, 0, wc=(3.35, 4.95, '-v'), basin=(6.25, 8.15, '-v'), shower=(0, 2.35, 'u'), bath_wall=bath_wall, heater=None, scheme='gf', niche=(0.03, 0.12, 20.3, 22.0))
 
     # ---------------- BACKYARD: the whole yard under one roof (wet kitchen + utility + planters)
     # Clear multiwall polycarbonate on a powder-coated steel frame: ledger on the house wall at 9'6" (above the GF window
@@ -549,7 +598,7 @@ def build(day=True, evening=False):
     wall('ff_N', 19.55, 20.4, -0.75, 40.45, 1)
     wall('ff_rear', 0, 19.55, -0.75, 0, 1, ops=[(3.15, 8.85, 1.5, 7.0), (15.05, 18.55, 5.0, 7.0)])
     wall('ff_front', 8.75, 19.55, 39.7, 40.45, 1, ops=[(9.35, 15.15, 1.5, 7.0)])
-    window('w_par', 3.15, 8.85, -0.75, 0, 1, 1.5, 7.0, 'u', panes=3, seat=dict(body=(M['cab_ivory'] if BUDGET else M['oak']), pillows=[M['camel'], M['sage']], pillow=M['camel']))
+    window('w_par', 3.15, 8.85, -0.75, 0, 1, 1.5, 7.0, 'u', panes=3, seat=dict(body=(M['oak'] if FULL('wseat') else M['cab_ivory']), pillows=[M['camel'], M['sage']]))
     window('w_t1', 15.05, 18.55, -0.75, 0, 1, 5.0, 7.0, 'u')
     window('w_mas', 9.35, 15.15, 39.7, 40.45, 1, 1.5, 7.0, 'u', panes=3)
     wall('t1_part', 12.95, 13.25, 0, 6.0, 1)
@@ -605,14 +654,14 @@ def build(day=True, evening=False):
     place('ns', 8.05, 9.45, 8.8, 10.2, 1, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
     F.table_lamp(group('l', 0.85, 9.5, FLOOR_Z[1] + 0.52, '-v'), on=on); F.table_lamp(group('l', 8.75, 9.5, FLOOR_Z[1] + 0.52, '-v'), on=on)
     F.wall_mouldings(group('mould', 4.8, 10.3, FLOOR_Z[1], '-v'), 9.4 * FT, CEIL - 0.2)
-    FOOT.append(dict(kind='wseat', label='Seat in window reveal', fl=1, u0=3.15, u1=8.85, v0=-0.6, v1=0.33, facing='+v'))
+    FOOT.append(dict(kind='wseat', label='Window seat 21" deep, drawers below', fl=1, u0=3.15, u1=8.85, v0=-0.6, v1=1.0, facing='+v'))
     place('rug', 1.2, 8.4, 2.2, 8.6, 1, '-v', 'Rug', build=lambda p, w, d: F.rug(p, w, d))
     place('wardrobe', 17.55, 19.55, 6.0, 10.8, 1, '-u', 'Wardrobe (dressing)', build=lambda p, w, d: F.wardrobe(p, w, d))
-    place('wardrobe', 13.45, 17.55, 8.8, 10.8, 1, '-v', 'Wardrobe + dressing bay (mirror, lights)', build=lambda p, w, d: F.wardrobe_dresser(p, w, d, niche_w=0.72, niche_at='left'))
-    side_curtains(3.15, 8.85, 1, 0)
+    # round 7: no dresser here; the bay becomes wardrobe and a full-length mirror is fixed on the OUTSIDE of one shutter
+    place('wardrobe', 13.45, 17.55, 8.8, 10.8, 1, '-v', 'Wardrobe + mirror shutter', build=lambda p, w, d: F.wardrobe(p, w, d, mirror_idx=(1,)))
     F.ac_unit(group('ac', 6.0, 0.0, FLOOR_Z[1] + 2.33, '+v'))
     F.ceiling_fan(group('fan', 6.0, 5.0, FLOOR_Z[1], '-u'), CEIL - 0.18)
-    bathroom_fixtures(13.25, 19.55, 0, 5.6, 1, wc=(17.75, 19.55, '-u_at_n'), basin=(13.35, 15.3, '+v'), shower=(16.45, 19.55, 'u1'), bath_wall=bath_wall, heater=(17.3, 5.5, '-v'), scheme='mb2', wc_v=4.2,
+    bathroom_fixtures(13.25, 19.55, 0, 5.6, 1, wc=(17.75, 19.55, '-u_at_n'), basin=(13.35, 15.3, '+v'), shower=(16.45, 19.55, 'u1'), bath_wall=bath_wall, heater=None, scheme='mb2', wc_v=4.2,
                       glass=[(16.43, 16.47, 0.05, 2.4), (18.2, 19.55, 3.28, 3.32)], rain=(18.2, 1.5), niche=(19.43, 19.52, 0.6, 2.3))
     # grab bars for Master Bedroom 2's toilet (beside the WC and inside the shower)
     box_uv('grab', 19.40, 19.48, 3.3, 5.0, FLOOR_Z[1] + 0.78, FLOOR_Z[1] + 0.82, M['steel'])
@@ -628,23 +677,20 @@ def build(day=True, evening=False):
     for vv in (23.7, 31.0):
         F.sconce(group('sconce', 19.55, vv, FLOOR_Z[1] + 1.35, '-u'), on=on)
     place('rug', 11.4, 17.4, 23.4, 31.3, 1, '-u', 'Rug', build=lambda p, w, d: F.rug(p, w, d, border=M['sage']))
-    place('wardrobe', 12.9, 19.55, 20.4, 22.15, 1, '+v', ('Wardrobe 6\'8" (hinged)' if BUDGET else 'Sliding wardrobe 6\'8" (21" deep)'), build=lambda p, w, d: F.wardrobe(p, w, d, door_w=0.45 if BUDGET else 0.68, mirror_idx=(1,)))
-    place('wardrobe', 17.55, 19.55, 31.9, 39.65, 1, '-u', 'Wardrobe 7\'9" + dressing bay', build=lambda p, w, d: F.wardrobe_dresser(p, w, d, niche_w=0.85, niche_at='center'))
-    # fold-down wall desk between window and wardrobe (shown open)
-    fd = place('fdesk', 15.25, 17.45, 38.3, 39.7, 1, '-v', 'Fold-down wall desk (opens when needed)')
-    wd = 2.2 * FT
-    F.B(fd, 'fd_cab', -wd / 2, wd / 2, -0.13, 0.0, 0.74, 1.55, M['oak'], 0.004, 2)
-    F.B(fd, 'fd_shelf', -wd / 2 + 0.03, wd / 2 - 0.03, -0.12, -0.02, 1.10, 1.12, M['cab_ivory'])
-    F.B(fd, 'fd_top', -wd / 2, wd / 2, -0.58, -0.13, 0.725, 0.75, M['oak'], 0.004, 2)
-    for x in (-wd / 2 + 0.04, wd / 2 - 0.04):
-        F.B(fd, 'fd_arm', x - 0.008, x + 0.008, -0.45, -0.13, 0.70, 0.725, M['brass_brushed'])
-    place('dchair', 15.55, 17.15, 36.9, 38.5, 1, '+v', 'Folding chair', build=lambda p, w, d: F.dining_chair(p, fab=M['camel']))
-    import_model('classic_laptop', W(16.35, 39.25, FLOOR_Z[1] + 0.75), math.radians(-90), target_w=0.33)
+    # wardrobe on the rear wall: plain shutters (round 7: the only mirror in this room is at the dresser)
+    place('wardrobe', 12.9, 19.55, 20.4, 22.15, 1, '+v', ('Wardrobe 6\'8" + loft (hinged)' if BUDGET else 'Sliding wardrobe 6\'8" (21" deep)'), build=lambda p, w, d: F.wardrobe(p, w, d, door_w=0.45 if BUDGET else 0.68))
+    # round 7: study + dresser wall (replaces the 7'9" wardrobe and the fold-down desk). One 20" deep wall-hung counter:
+    # desk (3'2") | oak partition fin | dresser (2'6") | full-length mirror (1'6"), with cabinets above to the ceiling.
+    # One upholstered swivel chair serves both sides of the fin.
+    F.study_dresser(place('studydress', 17.9, 19.55, 31.95, 39.65, 1, '-u', 'Mirror | dresser | partition | desk (one chair)'),
+                    7.7 * FT, 1.65 * FT, mirror_w=1.5 * FT, dress_w=2.5 * FT, fin_w=0.2 * FT, on=on)
+    place('schair', 16.3, 17.9, 36.4, 38.0, 1, '+u', 'Swivel chair (desk + dresser)', build=lambda p, w, d: F.swivel_chair(p, fab=M['camel']))
+    import_model('classic_laptop', W(18.9, 37.4, FLOOR_Z[1] + 0.765), math.radians(-90), target_w=0.33)
     cp = group('curt', 12.25, 39.45, FLOOR_Z[1], '-v'); F.curtain(cp, 6.4 * FT, 2.3)
     F.ac_unit(group('ac', 16.3, 39.7, FLOOR_Z[1] + 2.33, '-v'))
     F.ceiling_fan(group('fan', 14.4, 28.8, FLOOR_Z[1], '-u'), CEIL - 0.18)
     # master bath
-    bathroom_fixtures(0, 8.75, 26.6, 32.4, 1, wc=(3.75, 5.15, '+v'), basin=(5.9, 8.6, '+v'), shower=(0, 3.35, 'u'), bath_wall=bath_wall, vanity=True, heater=(None if BUDGET else (8.65, 28.9, '-u')), scheme='mb1', niche=(0.03, 0.12, 27.4, 29.4), towel_at=(1.8, 32.37, '-v'))
+    bathroom_fixtures(0, 8.75, 26.6, 32.4, 1, wc=(3.75, 5.15, '+v'), basin=(5.9, 8.6, '+v'), shower=(0, 3.35, 'u'), bath_wall=bath_wall, vanity=True, heater=None, scheme='mb1', niche=(0.03, 0.12, 27.4, 29.4), towel_at=(1.8, 32.37, '-v'))
     # balcony furniture
     place('bal_chair', 1.6, 3.3, 34.4, 36.0, 1, '+u', 'Chair', build=lambda p, w, d: F.dining_chair(p, fab=M['linen'], wood=M['teak']))
     place('bal_chair', 5.1, 6.8, 34.4, 36.0, 1, '-u', 'Chair', build=lambda p, w, d: F.dining_chair(p, fab=M['linen'], wood=M['teak']))
@@ -693,9 +739,12 @@ def build(day=True, evening=False):
     light_area('sky_portal', (15.6 * FT, 17.1 * FT, z2 + CEIL + 0.1), size=(8.8 * FT, 4.9 * FT), portal=True)
     # ---------------- OFFICE + guest/gathering
     room_skirt(0, 12.35, 0, 10.4, 2)
-    cove(0, 12.35, 0, 10.4, 2, on=max(on, 0.8))
+    cove(0, 12.35, 0, 10.4, 2, on=on)
     place('desk', 0.0, 1.75, 3.6, 8.1, 2, '+u', 'Wall-mounted desk 4.5ft (you face NORTH)', build=lambda p, w, d: F.wall_desk(p, w, d, top=M['cab_ivory'] if BUDGET else M['oak']))
     place('ochair', 2.0, 3.8, 4.95, 6.75, 2, '-u', 'Office chair', build=lambda p, w, d: F.office_chair(p))
+    # round 7: storage on one side of the desk: a full-height unit (files, printer, router) + a 3-drawer pedestal under the desk
+    place('ostore', 0.0, 1.5, 1.95, 3.55, 2, '+u', 'Tall storage: files + printer shelf', build=lambda p, w, d: F.office_tower(p, w, d, body=(M['oak'] if not BUDGET else M['cab_ivory'])))
+    place('oped', 0.05, 1.55, 3.65, 4.95, 2, '+u', '3-drawer pedestal', build=lambda p, w, d: F.pedestal(p, w, d, body=(M['oak'] if not BUDGET else M['cab_ivory'])))
     mon = group('monitor', 0.45, 5.85, z2 + 0.75, '+u')
     F.B(mon, 'mon', -0.33, 0.33, -0.02, 0.02, 0.12, 0.50, M['black'], 0.005, 1); F.B(mon, 'mons', -0.32, 0.32, -0.023, -0.02, 0.13, 0.49, M['screen'])
     F.C(mon, 'monst', 0.08, 0.12, 0, 0.0, 0, M['steel'])
@@ -703,8 +752,8 @@ def build(day=True, evening=False):
     import_model('potted_plant_04', W(0.6, 7.6, z2 + 0.75), 0, target_h=0.3)
     F.wall_mouldings(group('mould', 0.0, 5.2, z2, '+u'), 10.0 * FT, CEIL - 0.2)
     for k in range(2):
-        sh = group('shelf', 0.0, 5.85, z2 + 1.55 + k * 0.42, '+u')
-        F.B(sh, 'sh', -0.9, 0.9, -0.12, 0.12, 0, 0.035, M['walnut'])
+        sh = group('shelf', 0.0, 6.1, z2 + 1.55 + k * 0.42, '+u')
+        F.B(sh, 'sh', -0.7, 0.7, -0.12, 0.12, 0, 0.035, M['walnut'])
         import_model('book_encyclopedia_set_01', W(0.4, 4.85 + k * 1.0, z2 + 1.585 + k * 0.42), math.radians(90), target_w=0.4)
     import_model('ceramic_vase_03', W(0.4, 7.05, z2 + 1.585), 0, target_h=0.28)
     place('sofabed', 3.6, 8.5, 0.2, 3.1, 2, '+v', 'Sofa-cum-bed (opens to 4.5x6.5)', build=lambda p, w, d: F.sofa(p, w, d, h=0.82, fab=M['linen'], n_seat=2, pillows=[M['navy'], M['sage']]))
@@ -715,13 +764,12 @@ def build(day=True, evening=False):
     F.B(p, 'rack', -0.3, 0.3, -0.15, 0.15, 0, 0.75, M['black'])
     side_curtains(3.05, 8.45, 2, 0)
     for (u, v) in [(3.2, 3.0), (3.2, 7.4), (8.6, 3.0), (8.6, 7.4)]:
-        F.downlight(W(u, v, z2 + CEIL - 0.19), energy=45 * max(on, 0.6) * 2)
-    light_area('off_fill', W(6.2, 5.2, z2 + CEIL - 0.2), size=(1.6, 1.6), energy=140, color=(1.0, 0.9, 0.76))
+        F.downlight(W(u, v, z2 + CEIL - 0.19), energy=30 * on * 2)
     F.ac_unit(group('ac', 1.5, 0.0, z2 + 2.33, '+v'))
     F.ceiling_fan(group('fan', 6.6, 5.0, z2, '-u'), CEIL - 0.18)
     place('wardrobe', 17.55, 19.55, 5.4, 10.4, 2, '-u', 'Walk-in: hanging + shelves', build=lambda p, w, d: F.wardrobe(p, w, d))
     place('wardrobe', 12.75, 17.55, 8.4, 10.4, 2, '-v', 'Walk-in: seasonal storage', build=lambda p, w, d: F.wardrobe(p, w, d))
-    bathroom_fixtures(12.75, 19.55, 0, 5.0, 2, wc=(17.75, 19.55, '-u_at_n'), basin=(12.85, 14.65, '+v'), shower=(16.3, 19.55, 'u1'), bath_wall=bath_wall, heater=(None if BUDGET else (17.0, 4.9, '-v')), scheme='t2', wc_v=3.95,
+    bathroom_fixtures(12.75, 19.55, 0, 5.0, 2, wc=(17.75, 19.55, '-u_at_n'), basin=(12.85, 14.65, '+v'), shower=(16.3, 19.55, 'u1'), bath_wall=bath_wall, heater=None, scheme='t2', wc_v=3.95,
                       glass=[(16.28, 16.32, 0.05, 2.2), (18.1, 19.55, 2.88, 2.92)], rain=(18.0, 1.4), niche=(19.43, 19.52, 0.5, 2.0))
     # ---------------- TERRACE
     set_coll('terrace')
@@ -836,8 +884,8 @@ def bath_mats():
         return {key + '_YZ': fn('YZ'), key + '_XZ': fn('XZ')}
     T = {}
     T.update(both('cream', lambda ax: glazed_tile_mat('bt_cream_' + ax, (0.84, 0.80, 0.72), tile=(2.0, 1.0), jitter=0.04, rough=0.32, grout=(0.80, 0.77, 0.71), axes=ax)))
-    T.update(both('terracotta', lambda ax: glazed_tile_mat('bt_terra_' + ax, (0.56, 0.26, 0.15), tile=(0.22, 0.72), jitter=0.30, rough=0.08, grout=(0.86, 0.81, 0.73), axes=ax, wavy=0.08, hue_jit=0.03)))
-    T.update(both('travertine', lambda ax: tiled_tex_mat('bt_trav_' + ax, 'marble_01', tile=(2.0, 4.0), tex_scale=1.4, tint=(1.12, 1.07, 1.0), rough=0.4, grout=(0.80, 0.75, 0.66), axes=ax, joint_mm=2, nor=0.3)))
+    T.update(both('terracotta', lambda ax: glazed_tile_mat('bt_terra_' + ax, (0.78, 0.60, 0.50), tile=(0.22, 0.72), jitter=0.12, rough=0.10, grout=(0.88, 0.85, 0.80), axes=ax, wavy=0.06, hue_jit=0.015)))
+    T.update(both('travertine', lambda ax: tiled_tex_mat('bt_trav_' + ax, 'marble_01', tile=(2.0, 4.0), tex_scale=1.4, tint=(1.42, 1.38, 1.31), desat=True, rough=0.4, grout=(0.84, 0.82, 0.77), axes=ax, joint_mm=2, nor=0.3)))
     T.update(both('blue', lambda ax: glazed_tile_mat('bt_blue_' + ax, (0.40, 0.50, 0.58), tile=(0.25, 1.0), jitter=0.14, rough=0.08, grout=(0.86, 0.85, 0.82), axes=ax, wavy=0.04)))
     T.update(both('sage', lambda ax: glazed_tile_mat('bt_sage_' + ax, (0.52, 0.60, 0.48), tile=(0.33, 1.0), jitter=0.08, rough=0.12, grout=(0.82, 0.80, 0.74), axes=ax, flute=3)))
     T.update(both('statuario', lambda ax: marble_floor_mat('bt_stat_' + ax, tile=(2.62, 5.25), base=(0.90, 0.88, 0.85), vein=(0.42, 0.40, 0.38), gloss=0.10, grout=(0.86, 0.85, 0.82))))
@@ -882,7 +930,7 @@ def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=F
     F.B(p, 'wc_tank', -0.25, 0.25, -0.05, 0.03, 0.0, 1.1, wm(wcw))
     o = F.C(p, 'wc_bowl', 0.19, 0.36, 0, -0.30, 0.22, M['porcelain'], r2=0.17, verts=40); o.scale = (0.95, 1.4, 1)
     F.B(p, 'wc_flush', -0.12, 0.12, -0.06, -0.05, 0.95, 1.05, M['brass'])
-    F.geyser(p, length=(0.42 if BUDGET else 0.52), r=(0.15 if BUDGET else 0.17))   # storage geyser above the WC
+    F.geyser(p, length=(0.52 if FULL('geyser') else 0.42), r=(0.17 if FULL('geyser') else 0.15))   # storage geyser above the WC
     F.C(p, 'tp_holder', 0.012, 0.13, 0.42, -0.05, 0.70, M['brass'], rot=(0, math.radians(90), 0))
     if heater:
         hu, hv, hf = heater
