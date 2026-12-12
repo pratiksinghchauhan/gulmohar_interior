@@ -124,3 +124,12 @@
 - New still 'bathfx'. Colab: kernel can hang after upload -> `colab restart-kernel -s S` fixes it. x/colab/boot.sh, r8loop.sh.
 - Costs: 27,01,893 incl 10% (P1 3.74 L, P2 17.40 L, P3 3.43 L before contingency).
 - NB: round-8 scene edits are NOT gated by variant; full/budget pages were not re-rendered. viz/*_r7.py reproduce round 7 for them.
+
+## Round 9 (final page only, version 1797072690-9a4a)
+- Towel rail + hooks inside every shower, opposite the mixer (end wall in GF / MB1; on the glass in MB2 / 2F, glass ordered with 5 holes).
+- Kitchen: sink-side counter runs to the kitchen wall (10'0"), base units + wall units + loft, microwave at the end; no tall pantry; entrance 2'7".
+- Toilet palettes (BATH_COLOURS in viz/house.py, sRGB hex via hx()): GF terracotta/sand + hex floor, MB2 indigo/white + encaustic floor, MB1 sage fluted + statuario + terrazzo floor, 2F charcoal + oak-look + hex floor. Showers tiled to the ceiling.
+- MB2 window seat in a 15" box-bay like the guest room (bearers P1, seat P3).
+- Page: tile schedule + colour schedule with hex/RGB; no round-history text. Phase audit: WC cisterns, drains, plumbing, platform layout, ventilator fan cut-outs in P1; lofts P2.
+- GPU: Colab T4 (free), run_r9.sh via x/colab/r9loop.sh; runtime stopped after.
+- Total ~Rs 29.2 L incl. 10% contingency (P1 5.9 / P2 19.8 / P3 3.4).

@@ -52,7 +52,7 @@ SHORT = {'Deep pull-out: dinner sets / big vessels': 'Deep pull-outs', 'Low pull
          'Floating TV console (fluted oak)': 'TV console (your TV)', 'Slim shoe console 9"': 'Shoe console',
          'Hob counter 7\'6" (drawers)': 'Hob counter 7\'6"', 'Fridge (end of run)': 'Fridge',
          'Walk-in: hanging + shelves': 'Hanging + shelves', 'Walk-in: seasonal storage': 'Seasonal storage',
-         'Gym mirror + yoga zone': '', 'Hand-wash on kitchen wall': 'Hand-\nwash', 'Tall cupboard + full-length mirror shutter': 'Cupboard\n+ mirror', 'Wall-hung study desk + overhead cabinets': 'Study desk', 'Swivel chair': 'Chair', 'Bay window seat 24" deep (in the window)': 'Bay seat 24" (in the window)', 'Sliding wardrobe 6\'8" (21" deep)': 'Sliding wardrobe 6\'8"'}
+         'Gym mirror + yoga zone': '', 'Hand-wash on kitchen wall': 'Hand-\nwash', 'Tall cupboard + full-length mirror shutter': 'Cupboard\n+ mirror', 'Wall-hung study desk + overhead cabinets': 'Study desk', 'Swivel chair': 'Chair', 'Counter runs to the wall: sink in the corner, microwave at the end': 'Counter to the wall, wall units over', 'Bay window seat 24" deep (in the window)': '', 'Sliding wardrobe 6\'8" (21" deep)': 'Sliding wardrobe 6\'8"'}
 FLOOR_NAMES = {0: 'GROUND FLOOR', 1: 'FIRST FLOOR', 2: 'SECOND FLOOR + TERRACE'}
 
 
@@ -182,7 +182,8 @@ def draw(fl, out):
             lab = SHORT.get(f['label'], f['label'])
             if not lab: continue
             vert = (u1 - u0) > (v1 - v0) * 1.6 and (v1 - v0) < 3
-            ax.text((v0 + v1) / 2, (u0 + u1) / 2, lab, fontsize=5.3, color=INK, ha='center', va='center',
+            dv = 1.4 if lab.startswith('Counter to the wall') else (-0.75 if lab.startswith('Bay seat') else 0.0)
+            ax.text((v0 + v1) / 2 + dv, (u0 + u1) / 2, lab, fontsize=5.3, color=INK, ha='center', va='center',
                     rotation=90 if vert else 0, zorder=8, wrap=True)
     # fixtures
     for fx in FIXTURES.get(fl, []):

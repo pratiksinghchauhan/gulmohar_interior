@@ -104,6 +104,33 @@ add('x', 'Furniture', 'Mirror shutter (Master Bedroom 1 cupboard)', 'Made by you
 add('x', B, 'Single-lever CP set, all 4 toilets (final pick)', 'Jaquar Kubix Prime range in Gold Matt PVD: tall basin mixer, concealed diverter with single-lever shower mixer, hand shower on a slide rail, health faucet', 'Brushed gold; the concealed diverter bodies must go in before tiling', 'https://www.jaquar.com/')
 add('x', B, 'Robe hooks (3 per toilet)', 'Brushed-gold single robe hooks, matching the towel rail', 'Fix at 5\'5" on the dry wall outside the shower', '')
 add('x', K, 'Kitchen sink mixer', 'Gooseneck single-lever sink mixer with a pull-down spray, brushed gold or steel', 'Deck-mounted, about 40 cm tall', '')
+def _x(grp, item, pick, spec, url='', note=''):
+    return dict(v='x', grp=grp, item=item, pick=pick, spec=spec, url=url, note=note)
+_N = 'Take the colour schedule printout to the dealer and match the tile to the hex swatch under daylight'
+FIN_TILES = [
+    _x(T, 'GF toilet: shower walls floor to ceiling + vanity wall', 'Terracotta zellige-look glazed wall tile, 65x200 mm (or 75x300 subway), gloss', 'Terracotta #B8664A, stacked vertically, grout #D2C6B5', 'https://www.orientbell.com/tiles/terracotta-tiles', _N),
+    _x(T, 'GF toilet: other walls to 7 ft', 'Satin ceramic wall tile, plain sand', 'Sand #DDCDB6, 300x600 mm, laid horizontally', '', _N),
+    _x(T, 'GF toilet: floor', 'Matt anti-skid hexagon porcelain, 200 mm, two colours mixed', 'Sand #D8C5AA (70%) + terracotta #B8664A (30%), grout #BDB09E', '', _N),
+    _x(T, 'Master Bedroom 2 toilet: shower walls floor to ceiling', 'Indigo zellige-look glazed square tile, 100x100 mm, gloss', 'Indigo blue #3D6685, grout #DAD7D0', 'https://www.orientbell.com/navy-blue-gloss-cloudy-subway', 'The linked Navy Blue Cloudy Subway (75x300) is the nearest stocked tile if 100x100 squares are not available. ' + _N),
+    _x(T, 'Master Bedroom 2 toilet: other walls to 7 ft', 'White gloss subway, 75x300 mm', 'White #F2EFE8 in brick bond, grout #DAD7D0', 'https://www.orientbell.com/white-gloss-cloudy-subway'),
+    _x(T, 'Master Bedroom 2 toilet: floor', 'Matt anti-skid cement-look patterned tile, 200x200 mm', 'Ivory #EEE8DC ground, blue #2F5878 rosette pattern, grout #D6D1C7', '', _N),
+    _x(T, 'Master Bedroom 1 toilet: shower walls floor to ceiling', 'Sage fluted / ridged glazed tile, 100x300 mm', 'Sage #7F9C82, grout #CFC8BC', 'https://www.orientbell.com/light-green-gloss-arch-subway'),
+    _x(T, 'Master Bedroom 1 toilet: vanity wall to 7 ft', 'Statuario marble-look glossy GVT, 600x1200 mm', 'White #ECE8E1 with soft grey veins #A39D94', '', _N),
+    _x(T, 'Master Bedroom 1 toilet: other walls to 7 ft', 'Satin ceramic wall tile, warm greige', 'Greige #D9D1C4, 300x600 mm', '', _N),
+    _x(T, 'Master Bedroom 1 toilet: floor', 'Matt anti-skid terrazzo-look porcelain, 600x600 mm', 'Light #E6E0D6 base with sage, clay and grey chips, grout #D3CCC0', '', _N),
+    _x(T, '2F toilet: shower walls floor to ceiling', 'Charcoal matt GVT, 600x1200 mm', 'Charcoal #3B3C3E, grout #4A4B4D', 'https://www.orientbell.com/dgvt-sand-charcoal-grey'),
+    _x(T, '2F toilet: vanity wall to 7 ft', 'Oak wood-look porcelain plank, 200x1200 mm', 'Mid oak (average #9E764B), planks vertical in brick bond', '', _N),
+    _x(T, '2F toilet: other walls to 7 ft', 'Light concrete-look matt, 600x1200 mm', 'Light grey #D0CDC7, grout #BDBAB4', '', _N),
+    _x(T, '2F toilet: floor', 'Matt anti-skid hexagon porcelain, 200 mm', 'Charcoal #45474A with some #6E7073, light grout #A9A7A2', '', _N),
+    _x(T, 'Kitchen dado (both counters)', 'Gloss subway, 75x300 mm', 'Light warm grey #DDD8CF in brick bond, grout #CFCAC1', 'https://www.orientbell.com/white-gloss-cloudy-subway', 'Ask for the light grey/greige colour in the same series. ' + _N),
+]
+FIN_BATH = [
+    _x('Bathroom fittings', 'Towel rail inside the shower (x4)', '600 mm brushed-gold towel rail; through-glass version for the Master Bedroom 2 and 2F glass panels', 'Brushed gold, fixed at 4 ft', ''),
+    _x('Bathroom fittings', 'Clothes hooks inside the shower (3 per toilet)', 'Brushed-gold single hooks (through-glass in Master Bedroom 2 and 2F)', 'Fixed at 5\'5"', ''),
+    _x('Bathroom fittings', 'Overhead shower 300 mm, ceiling arm', 'Round 300 mm overhead shower with a ceiling-mounted arm, Gold Matt PVD (Jaquar Kubix Prime set)', 'Brushed gold', 'https://www.jaquar.com/'),
+    _x('Bathroom fittings', 'Linear shower drain (x4)', '600 mm stainless linear drain, brushed-gold grate', 'Brushed gold', ''),
+]
+
 def frag(budget, final=False):
     code = 'b' if budget else 'f'
     rows = [s for s in S if code in s['v']]
@@ -116,6 +143,8 @@ def frag(budget, final=False):
                 if s['v'] == 'f': rows.append(s)
                 continue
             if s['item'] == 'Living sofa 3-seater' or s['item'] == 'Dining pendants (x3)': continue
+            if s['item'].startswith('All four toilets') or 'accent (shower) wall' in s['item'] or s['item'].startswith(('Towel rail 450', 'Robe hooks', 'Kitchen backsplash', 'Rain shower 200')):
+                continue
             if 'b' in s['v'] or 'x' in s['v']:
                 r = dict(s)
                 if 'accent (shower) wall, terracotta' in r['item']:
@@ -123,6 +152,10 @@ def frag(budget, final=False):
                 if 'base walls (same everywhere)' in r['item']:
                     r['spec'] = 'Light warm greige stone look, matt (pick the lightest beige/greige in the range, not the deep travertine)'
                 rows.append(r)
+    if final:
+        rows = [r for r in rows if r['grp'] != T] + []
+        tiles = [r for r in S if r['grp'] == T and r['item'].startswith('Main floor')] + FIN_TILES
+        rows = tiles + [r for r in rows if r['grp'] != T] + FIN_BATH
     o = ['<section class="band" id="shop"><div class="wrap">', '<h2>Where to buy it</h2>',
          '<p class="lede">The closest product I could find online for each thing in the renders, with the colour and size to ask for. Tiles are Orientbell because its catalogue is online; Kajaria or Somany equivalents are fine if your dealer stocks them. Take a sample home before ordering any tile, and check prices on the day, since they change weekly.</p>']
     grps = []

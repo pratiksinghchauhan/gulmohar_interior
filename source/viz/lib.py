@@ -192,7 +192,7 @@ def emit_mat(name, color=(1, 0.85, 0.65), strength=10.0):
     return m
 
 def marble_floor_mat(name='floor_marble', tile=(2.0, 4.0), base=(0.93, 0.90, 0.85), vein=(0.62, 0.58, 0.53),
-                     grout=(0.80, 0.77, 0.72), gloss=0.18, joint_mm=2.0, rot90=False):
+                     grout=(0.80, 0.77, 0.72), gloss=0.18, joint_mm=2.0, rot90=False, axes='XY', vein_w=0.10, wave_scale=0.55, distortion=9.0):
     """Large-format marble-look porcelain: per-tile random vein offset, fine grout joints.
     tile = (along v/X, along u/Y) in feet."""
     if name in _mats: return _mats[name]
@@ -209,10 +209,10 @@ def marble_floor_mat(name='floor_marble', tile=(2.0, 4.0), base=(0.93, 0.90, 0.8
             if isinstance(val, (int, float)): n.inputs[i].default_value = val
             else: links.new(val, n.inputs[i])
         return n.outputs[0]
-    ix = math('FLOOR', math('DIVIDE', sep.outputs['X'], tx))
-    iy = math('FLOOR', math('DIVIDE', sep.outputs['Y'], ty))
-    fx = math('SUBTRACT', math('DIVIDE', sep.outputs['X'], tx), ix)   # 0..1 within tile
-    fy = math('SUBTRACT', math('DIVIDE', sep.outputs['Y'], ty), iy)
+    ix = math('FLOOR', math('DIVIDE', sep.outputs[axes[0]], tx))
+    iy = math('FLOOR', math('DIVIDE', sep.outputs[axes[1]], ty))
+    fx = math('SUBTRACT', math('DIVIDE', sep.outputs[axes[0]], tx), ix)   # 0..1 within tile
+    fy = math('SUBTRACT', math('DIVIDE', sep.outputs[axes[1]], ty), iy)
     comb = nodes.new('ShaderNodeCombineXYZ'); links.new(ix, comb.inputs[0]); links.new(iy, comb.inputs[1])
     wn = nodes.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '3D'; links.new(comb.outputs[0], wn.inputs['Vector'])
     # random offset for vein pattern per tile
@@ -222,12 +222,12 @@ def marble_floor_mat(name='floor_marble', tile=(2.0, 4.0), base=(0.93, 0.90, 0.8
     links.new(tc.outputs['Object'], vadd.inputs[0]); links.new(vsc.outputs[0], vadd.inputs[1])
     # veins: distorted wave
     wave = nodes.new('ShaderNodeTexWave'); wave.wave_type = 'BANDS'; wave.bands_direction = 'DIAGONAL'
-    wave.inputs['Scale'].default_value = 0.55; wave.inputs['Distortion'].default_value = 9.0
+    wave.inputs['Scale'].default_value = wave_scale; wave.inputs['Distortion'].default_value = distortion
     wave.inputs['Detail'].default_value = 6.0; wave.inputs['Detail Scale'].default_value = 1.4; wave.inputs['Detail Roughness'].default_value = 0.62
     links.new(vadd.outputs[0], wave.inputs['Vector'])
     ramp = nodes.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (*vein, 1)
-    ramp.color_ramp.elements[1].position = 0.10; ramp.color_ramp.elements[1].color = (*base, 1)
+    ramp.color_ramp.elements[1].position = vein_w; ramp.color_ramp.elements[1].color = (*base, 1)
     links.new(wave.outputs['Fac'], ramp.inputs['Fac'])
     # cloudy secondary variation
     nz = nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.5; nz.inputs['Detail'].default_value = 4
@@ -499,5 +499,136 @@ def glazed_tile_mat(name, color, tile=(0.25, 1.0), jitter=0.12, rough=0.15, grou
     bp = nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.6 if flute else 0.35
     bp.inputs['Distance'].default_value = 0.004 if flute else 0.0015
     links.new(h, bp.inputs['Height']); links.new(bp.outputs['Normal'], bsdf.inputs['Normal'])
+    _mats[name] = m
+    return m
+
+# ---------------------------------------------------------------- round 9: patterned floor tiles
+class _NB:
+    """Tiny node-math helper for procedural tile materials."""
+    def __init__(self, m):
+        self.nt = m.node_tree; self.n = self.nt.nodes; self.l = self.nt.links
+    def op(self, op, x, y=None):
+        n = self.n.new('ShaderNodeMath'); n.operation = op
+        for i, val in enumerate([x, y]):
+            if val is None: continue
+            if isinstance(val, (int, float)): n.inputs[i].default_value = val
+            else: self.l.new(val, n.inputs[i])
+        return n.outputs[0]
+    def rgb(self, c):
+        n = self.n.new('ShaderNodeRGB'); n.outputs[0].default_value = (*c, 1); return n.outputs[0]
+    def mix(self, fac, a, b):
+        n = self.n.new('ShaderNodeMix'); n.data_type = 'RGBA'
+        if isinstance(fac, (int, float)): n.inputs['Factor'].default_value = fac
+        else: self.l.new(fac, n.inputs['Factor'])
+        for idx, c in ((6, a), (7, b)):
+            if isinstance(c, tuple): n.inputs[idx].default_value = (*c, 1)
+            else: self.l.new(c, n.inputs[idx])
+        return n.outputs[2]
+    def noise_id(self, x, y):
+        comb = self.n.new('ShaderNodeCombineXYZ'); self.l.new(x, comb.inputs[0]); self.l.new(y, comb.inputs[1])
+        wn = self.n.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '3D'; self.l.new(comb.outputs[0], wn.inputs['Vector'])
+        return wn.outputs['Value']
+
+def _tile_finish(nb, bsdf, col, grout_mask, grout, rough, jitter_id, jitter, bump=0.3):
+    fac = nb.op('ADD', 1.0 - jitter / 2, nb.op('MULTIPLY', jitter_id, jitter))
+    cf = nb.n.new('ShaderNodeCombineXYZ')
+    for i in range(3): nb.l.new(fac, cf.inputs[i])
+    mul = nb.n.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1
+    nb.l.new(col, mul.inputs[6]); nb.l.new(cf.outputs[0], mul.inputs[7])
+    c = nb.mix(grout_mask, mul.outputs[2], grout)
+    nb.l.new(c, bsdf.inputs['Base Color'])
+    nb.l.new(nb.op('ADD', nb.op('MULTIPLY', grout_mask, 0.4), rough), bsdf.inputs['Roughness'])
+    bp = nb.n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.0015
+    nb.l.new(nb.op('SUBTRACT', 1.0, grout_mask), bp.inputs['Height']); nb.l.new(bp.outputs['Normal'], bsdf.inputs['Normal'])
+
+def hex_tile_mat(name, color, r_ft=0.36, grout=(0.80, 0.78, 0.74), joint_mm=3.0, jitter=0.10, rough=0.75, axes='XY',
+                 color2=None, mix2=0.0):
+    """Procedural hexagon floor tile (pointy-top). r_ft = corner radius in feet (0.36 ft ~ 8" across flats ~ 200 mm hex).
+    color2/mix2: a share of tiles in a second colour (mixed hex)."""
+    if name in _mats: return _mats[name]
+    m = bpy.data.materials.new(name); nb = _NB(m); bsdf = nb.n['Principled BSDF']
+    tc = nb.n.new('ShaderNodeTexCoord'); sep = nb.n.new('ShaderNodeSeparateXYZ'); nb.l.new(tc.outputs['Object'], sep.inputs[0])
+    x, y = sep.outputs[axes[0]], sep.outputs[axes[1]]
+    R = r_ft * FT; a = R * 0.8660254; w = 2 * a; h = 3 * R
+    def local(xx, yy):
+        dx = nb.op('SUBTRACT', xx, nb.op('MULTIPLY', nb.op('ROUND', nb.op('DIVIDE', xx, w)), w))
+        dy = nb.op('SUBTRACT', yy, nb.op('MULTIPLY', nb.op('ROUND', nb.op('DIVIDE', yy, h)), h))
+        return dx, dy
+    dxa, dya = local(x, y)
+    xb = nb.op('SUBTRACT', x, a); yb = nb.op('SUBTRACT', y, 1.5 * R)
+    dxb, dyb = local(xb, yb)
+    da = nb.op('ADD', nb.op('MULTIPLY', dxa, dxa), nb.op('MULTIPLY', dya, dya))
+    db = nb.op('ADD', nb.op('MULTIPLY', dxb, dxb), nb.op('MULTIPLY', dyb, dyb))
+    sel = nb.op('LESS_THAN', da, db)
+    dx = nb.op('ADD', dxb, nb.op('MULTIPLY', sel, nb.op('SUBTRACT', dxa, dxb)))
+    dy = nb.op('ADD', dyb, nb.op('MULTIPLY', sel, nb.op('SUBTRACT', dya, dyb)))
+    cx = nb.op('SUBTRACT', x, dx); cy = nb.op('SUBTRACT', y, dy)
+    ax_ = nb.op('ABSOLUTE', dx); ay_ = nb.op('ABSOLUTE', dy)
+    hd = nb.op('MAXIMUM', ax_, nb.op('ADD', nb.op('MULTIPLY', ax_, 0.5), nb.op('MULTIPLY', ay_, 0.8660254)))
+    g = nb.op('GREATER_THAN', hd, a - joint_mm / 2000.0)
+    rid = nb.noise_id(nb.op('MULTIPLY', cx, 7.13), nb.op('MULTIPLY', cy, 5.71))
+    col = nb.rgb(color)
+    if color2:
+        rid2 = nb.noise_id(nb.op('MULTIPLY', cx, 3.31), nb.op('MULTIPLY', cy, 9.17))
+        col = nb.mix(nb.op('LESS_THAN', rid2, mix2), col, nb.rgb(color2))
+    _tile_finish(nb, bsdf, col, g, grout, rough, rid, jitter)
+    _mats[name] = m
+    return m
+
+def encaustic_tile_mat(name, bg, fg, size_ft=0.66, grout=(0.82, 0.80, 0.76), joint_mm=2.0, rough=0.6, axes='XY', jitter=0.05, accent=None):
+    """Procedural cement-look patterned tile (200x200 'encaustic'): ring, centre diamond, quarter circles in the corners
+    and spokes, so four tiles make a larger rosette. accent = optional third colour for the centre diamond."""
+    if name in _mats: return _mats[name]
+    m = bpy.data.materials.new(name); nb = _NB(m); bsdf = nb.n['Principled BSDF']
+    tc = nb.n.new('ShaderNodeTexCoord'); sep = nb.n.new('ShaderNodeSeparateXYZ'); nb.l.new(tc.outputs['Object'], sep.inputs[0])
+    s = size_ft * FT
+    xa = nb.op('DIVIDE', sep.outputs[axes[0]], s); yb = nb.op('DIVIDE', sep.outputs[axes[1]], s)
+    ia = nb.op('FLOOR', xa); ib = nb.op('FLOOR', yb)
+    fx = nb.op('SUBTRACT', nb.op('SUBTRACT', xa, ia), 0.5); fy = nb.op('SUBTRACT', nb.op('SUBTRACT', yb, ib), 0.5)
+    ax_ = nb.op('ABSOLUTE', fx); ay_ = nb.op('ABSOLUTE', fy)
+    r = nb.op('SQRT', nb.op('ADD', nb.op('MULTIPLY', fx, fx), nb.op('MULTIPLY', fy, fy)))
+    ring = nb.op('LESS_THAN', nb.op('ABSOLUTE', nb.op('SUBTRACT', r, 0.30)), 0.035)
+    dia = nb.op('LESS_THAN', nb.op('ADD', ax_, ay_), 0.16)
+    cx_ = nb.op('SUBTRACT', 0.5, ax_); cy_ = nb.op('SUBTRACT', 0.5, ay_)
+    corner = nb.op('LESS_THAN', nb.op('SQRT', nb.op('ADD', nb.op('MULTIPLY', cx_, cx_), nb.op('MULTIPLY', cy_, cy_))), 0.17)
+    out = nb.op('GREATER_THAN', r, 0.335)
+    spoke = nb.op('MULTIPLY', out, nb.op('MAXIMUM', nb.op('LESS_THAN', ax_, 0.022), nb.op('LESS_THAN', ay_, 0.022)))
+    mask = nb.op('MINIMUM', 1.0, nb.op('ADD', nb.op('ADD', ring, corner), spoke))
+    col = nb.mix(mask, nb.rgb(bg), nb.rgb(fg))
+    col = nb.mix(dia, col, nb.rgb(accent or fg))
+    ja = joint_mm / 1000 / s
+    g = nb.op('MAXIMUM', nb.op('GREATER_THAN', ax_, 0.5 - ja), nb.op('GREATER_THAN', ay_, 0.5 - ja))
+    rid = nb.noise_id(ia, ib)
+    _tile_finish(nb, bsdf, col, g, grout, rough, rid, jitter)
+    _mats[name] = m
+    return m
+
+def hx(h):
+    """sRGB hex string -> linear RGB tuple (so a material's base colour IS the hex in the colour schedule)."""
+    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple((v / 12.92) if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c)
+
+def terrazzo_mat(name, base, chips, tile_ft=1.97, grout=(0.80, 0.78, 0.74), rough=0.8, axes='XY', scale=55.0, cover=0.24):
+    """Procedural terrazzo-look tile: light base with small chips in a few colours (chips = list of linear RGB)."""
+    if name in _mats: return _mats[name]
+    m = bpy.data.materials.new(name); nb = _NB(m); bsdf = nb.n['Principled BSDF']
+    tc = nb.n.new('ShaderNodeTexCoord'); sep = nb.n.new('ShaderNodeSeparateXYZ'); nb.l.new(tc.outputs['Object'], sep.inputs[0])
+    col = nb.rgb(base)
+    for k, (sc, cv) in enumerate([(scale, cover), (scale * 0.45, cover * 0.7)]):
+        vo = nb.n.new('ShaderNodeTexVoronoi'); vo.voronoi_dimensions = '3D'; vo.inputs['Scale'].default_value = sc
+        nb.l.new(tc.outputs['Object'], vo.inputs['Vector'])
+        sepc = nb.n.new('ShaderNodeSeparateColor'); nb.l.new(vo.outputs['Color'], sepc.inputs[0])
+        r = sepc.outputs[0]
+        keep = nb.op('LESS_THAN', sepc.outputs[1], 0.55 if k == 0 else 0.35)       # only some cells get a chip
+        chip = nb.op('MULTIPLY', nb.op('LESS_THAN', vo.outputs['Distance'], cv), keep)
+        cc = nb.rgb(chips[0])
+        for j, c in enumerate(chips[1:], 1):
+            cc = nb.mix(nb.op('GREATER_THAN', r, j / len(chips)), cc, nb.rgb(c))
+        col = nb.mix(chip, col, cc)
+    s = tile_ft * FT
+    fa = nb.op('FRACT', nb.op('DIVIDE', sep.outputs[axes[0]], s)); fb = nb.op('FRACT', nb.op('DIVIDE', sep.outputs[axes[1]], s))
+    j = 0.002 / s
+    g = nb.op('MAXIMUM', nb.op('LESS_THAN', fa, j), nb.op('LESS_THAN', fb, j))
+    _tile_finish(nb, bsdf, col, g, grout, rough, nb.op('MULTIPLY', fa, 0.0), 0.0, bump=0.2)
     _mats[name] = m
     return m

@@ -926,23 +926,48 @@ def shower_set(p, m=None, rail=True, xr=0.30):
         tube(p, 'sr_hose', hose, 0.007, mat('hose_steel', (0.62, 0.62, 0.62), 0.35, metal=1.0), seg=8, caps=False)
     return p
 
-def towel_hooks(p, towel_col=(0.86, 0.83, 0.77), robe_col=(0.92, 0.90, 0.86), m=None, n_hooks=3):
-    """Dry-zone hanging wall: 60 cm towel rail at 1.2 m with a folded towel, and a row of robe hooks at 1.65 m
-    with a bathrobe on one hook. Local origin on the wall surface, front -Y."""
+def towel_mat(name, col):
+    """Terry towel: matt, soft sheen, fine pile bump."""
+    m = mat(name, col, 0.95, bump_noise=0.6)
+    try:
+        b = m.node_tree.nodes['Principled BSDF']
+        b.inputs['Sheen Weight'].default_value = 0.6; b.inputs['Sheen Roughness'].default_value = 0.5
+    except Exception:
+        pass
+    return m
+
+def towel_hooks(p, towel_col=(0.86, 0.83, 0.77), m=None, n_hooks=3, on_glass=False, scheme='x'):
+    """Round 9: hanging set INSIDE the shower enclosure, on the wall (or the fixed glass panel) opposite the shower:
+    62 cm towel rail at 1.2 m with a bath towel draped over it, and 3 clothes hooks at 1.65 m (one with a hand towel).
+    On glass the rail and hooks are through-bolted (holes drilled before the glass is toughened). Origin on the
+    wall / glass surface, front -Y."""
     M = P(); m = m or M['brass']
-    for e in (-0.30, 0.30):
+    tm = towel_mat('towel9_' + scheme, towel_col)
+    hem = towel_mat('towel9_hem_' + scheme, tuple(c * 0.62 for c in towel_col))
+    hw = 0.27 if on_glass else 0.31
+    for e in (-hw, hw):
         o = C(p, 'th_post', 0.012, 0.07, e, -0.035, 0.0, m, verts=16, rot=(math.radians(90), 0, 0)); o.location = (e, -0.035, 1.22)
-    tube(p, 'th_bar', [(-0.31, -0.07, 1.22), (0.31, -0.07, 1.22)], 0.011, m, seg=16)
-    B(p, 'th_towel', -0.22, 0.22, -0.095, -0.045, 0.78, 1.235, mat('towel_dry', towel_col, 0.95), 0.02, 3)
-    B(p, 'th_towel2', -0.20, 0.20, -0.10, -0.05, 0.80, 1.24, mat('towel_dry', towel_col, 0.95), 0.02, 3).location.y -= 0.004
+        C(p, 'th_rose', 0.022, 0.008, e, 0, 0.0, m, verts=20, rot=(math.radians(90), 0, 0)).location = (e, -0.004, 1.22)
+        if on_glass:   # back nut on the outside of the glass
+            C(p, 'th_nut', 0.02, 0.012, e, 0, 0.0, m, verts=20, rot=(math.radians(90), 0, 0)).location = (e, 0.018, 1.22)
+    tube(p, 'th_bar', [(-hw - 0.01, -0.07, 1.22), (hw + 0.01, -0.07, 1.22)], 0.011, m, seg=16)
+    # bath towel folded in three lengthwise and draped over the rail (front longer than the back)
+    o = C(p, 'th_roll', 0.03, 2 * hw - 0.12, 0, 0, 0.0, tm, verts=20, rot=(0, math.radians(90), 0)); o.location = (0, -0.07, 1.225)
+    B(p, 'th_front', -hw + 0.06, hw - 0.06, -0.1, -0.07, 0.66, 1.23, tm, 0.012, 3)
+    B(p, 'th_back', -hw + 0.06, hw - 0.06, -0.07, -0.042, 0.84, 1.23, tm, 0.012, 3)
+    B(p, 'th_hem', -hw + 0.059, hw - 0.059, -0.102, -0.072, 0.70, 0.725, hem, 0.004, 2)
+    hs = 0.22 if on_glass else 0.24
     for k in range(n_hooks):
-        x = -0.24 + k * 0.24
-        C(p, 'th_rose', 0.02, 0.012, x, -0.006, 0.0, m, verts=20, rot=(math.radians(90), 0, 0)).location = (x, -0.006, 1.65)
+        x = -hs + k * hs
+        C(p, 'th_hrose', 0.02, 0.012, x, -0.006, 0.0, m, verts=20, rot=(math.radians(90), 0, 0)).location = (x, -0.006, 1.65)
         tube(p, 'th_hook', [(x, -0.01, 1.65), (x, -0.05, 1.65), (x, -0.065, 1.665), (x, -0.065, 1.685)], 0.007, m, seg=10)
-    # a hand towel on the first hook (the other hooks stay free for clothes)
-    xr = -0.24
-    B(p, 'th_htowel', xr - 0.12, xr + 0.12, -0.085, -0.05, 1.20, 1.675, mat('towel_dry', towel_col, 0.95), 0.015, 3)
-    B(p, 'th_htowel_fold', xr - 0.125, xr + 0.125, -0.09, -0.045, 1.60, 1.68, mat('towel_dry', towel_col, 0.95), 0.02, 3)
+        if on_glass:
+            C(p, 'th_hnut', 0.018, 0.012, x, 0, 0.0, m, verts=20, rot=(math.radians(90), 0, 0)).location = (x, 0.018, 1.65)
+    # hand towel hanging by its loop from the first hook (the other two hooks are free for clothes)
+    xr = -hs
+    B(p, 'th_htowel', xr - 0.13, xr + 0.13, -0.09, -0.06, 1.20, 1.63, tm, 0.012, 3)
+    B(p, 'th_hhem', xr - 0.131, xr + 0.131, -0.087, -0.066, 1.24, 1.26, hem, 0.004, 2)
+    tube(p, 'th_loop', [(xr - 0.02, -0.07, 1.63), (xr, -0.068, 1.67), (xr + 0.02, -0.07, 1.63)], 0.004, tm, seg=6)
     return p
 
 def niche2(p, w, h=0.62, depth=0.11, m_box=None, on=6):

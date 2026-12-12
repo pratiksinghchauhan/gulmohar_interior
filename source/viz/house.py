@@ -425,7 +425,7 @@ def build(day=True, evening=False):
     # floors
     for r in [(0, 12.3, 0, 10.0), (12.7, 19.55, 0, 10.4), (8.65, 19.55, 10.4, 34.6), (3.35, 8.65, 14.0, 19.4)]:
         floor_finish(*r, 0, floor_m)
-    floor_finish(0, 8.25, 19.8, 24.2, 0, bath_floor)
+    floor_finish(0, 8.25, 19.8, 24.2, 0, bath_floor_m('gf'))
     floor_finish(0, 8.25, 24.6, 41.0, 0, park)
     floor_finish(8.65, 19.55, 35.35, 41.0, 0, paver)
     floor_finish(0, 19.55, -8.6, -0.75, 0, grass, t=0.005)
@@ -480,7 +480,7 @@ def build(day=True, evening=False):
     # ---------------- DINING (under the 3-storey void)
     # round 8: hand-wash basin on the dining face of the (now solid) kitchen wall, beside the open kitchen entrance;
     # no stub partition, no kitchen doors. You face the kitchen wall (west) while washing.
-    if not BUDGET or FINAL: box_uv('wash_clad', 16.95, 19.55, 10.4, 10.43, 0.0, 2.2, travert)
+    if not BUDGET or FINAL: box_uv('wash_clad', 16.95, 19.55, 10.4, 10.43, 0.0, 2.2, glazed_tile_mat('wash9', hx('#D6C7AF'), tile=(1.97, 0.98), jitter=0.08, rough=0.4, grout=hx('#CBBFAD'), axes='YZ') if FINAL else travert)   # travertine-look 300x600
     wb = group('handwash', 18.3, 10.43, 0, '+v'); ww = 0.62
     F.B(wb, 'hw_van', -ww / 2, ww / 2, -0.42, 0.0, 0.50, 0.80, M['oak'], 0.004, 2)
     F.B(wb, 'hw_top', -ww / 2 - 0.01, ww / 2 + 0.01, -0.44, 0.0, 0.80, 0.83, M['quartz'], 0.003, 2)
@@ -517,29 +517,28 @@ def build(day=True, evening=False):
         F.downlight(W(u, v, CEIL), energy=35 * on * 2)
 
     # ---------------- KITCHEN (round 8: solid wall to the dining, open 3 ft entrance, no doors)
-    wall('kit_din', 12.7, 19.55, 10.0, 10.4, 0, ops=[(14.25, 17.15, 0, 7.0)])
-    for uu in (14.25, 17.1):       # slim oak lining on the open entrance jambs
+    wall('kit_din', 12.7, 19.55, 10.0, 10.4, 0, ops=[(14.6, 17.15, 0, 7.0)])
+    for uu in (14.6, 17.1):        # slim oak lining on the open entrance jambs
         box_uv('kd_jamb', uu, uu + 0.05, 9.98, 10.42, 0, 7.0 * FT, M['oak'])
-    box_uv('kd_head', 14.25, 17.15, 9.98, 10.42, 7.0 * FT - 0.03, 7.0 * FT, M['oak'])
+    box_uv('kd_head', 14.6, 17.15, 9.98, 10.42, 7.0 * FT - 0.03, 7.0 * FT, M['oak'])
     place('k_north', 17.55, 19.55, 0.0, 7.5, 0, '-u', 'Hob counter 7\'6" (drawers)', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.86, drawers=True, hob_at=4.75 * FT - w / 2 + 0.0, door_w=0.6))
     place('k_wall1', 18.4, 19.55, 0.0, 3.3, 0, '-u', '', build=lambda p, w, d: F.wall_cabinets(p, w, d, z0=1.42, glass_idx=(0,)))
     place('k_wall2', 18.4, 19.55, 6.2, 7.5, 0, '-u', '', build=lambda p, w, d: F.wall_cabinets(p, w, d, z0=1.42))
     F.chimney_hood(group('hood', 18.7, 4.75, 0, '-u'), w=0.9, z0=1.55)
     place('fridge', 17.15, 19.55, 7.6, 9.95, 0, '-u', 'Fridge (end of run)', build=lambda p, w, d: F.fridge(p, 0.70, 0.70, 1.85))
     place('fridge_loft', 17.15, 19.55, 7.55, 10.0, 0, '-u', '', z=1.92, build=lambda p, w, d: F.wardrobe(p, w, d, h=CEIL - 1.92, loft=0.0, door_w=0.4))
-    place('k_south_base', 12.7, 14.55, 0.0, 5.2, 0, '+u', 'Sink counter: sink in the corner under the window', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.86, sink_at=w / 2 - 0.37, door_w=0.4))
-    place('k_south_wall', 12.7, 13.85, 2.0, 5.2, 0, '+u', '', build=lambda p, w, d: F.wall_cabinets(p, w, d, z0=1.42))
-    # tall pantry: 2-door larder (v 5.2-7.2) + appliance tower (v 7.2-10.0) with an OPEN microwave niche at chest height
-    place('k_pantry', 12.7, 14.2, 5.2, 7.2, 0, '+u', 'Tall pantry 18" deep', build=lambda p, w, d: F.wardrobe(p, w, d, h=CEIL, loft=0.5, body=M['cab_sage'], door_w=0.31))
-    place('k_mwtower', 12.7, 14.2, 7.2, 10.0, 0, '+u', 'Appliance tower: open microwave niche', build=lambda p, w, d: F.appliance_tower(p, w, d, h=CEIL, body=M['cab_sage'], niche=(0.98, 1.46)))
+    place('k_south_base', 12.7, 14.55, 0.0, 10.0, 0, '+u', 'Counter runs to the wall: sink in the corner, microwave at the end', build=lambda p, w, d: F.base_cabinets(p, w, d, 0.86, sink_at=w / 2 - 0.37, door_w=0.4))
+    place('k_south_wall', 12.7, 13.85, 2.0, 10.0, 0, '+u', '', build=lambda p, w, d: F.wall_cabinets(p, w, d, z0=1.42))
+    place('k_south_loft', 12.7, 13.85, 2.0, 10.0, 0, '+u', '', build=lambda p, w, d: F.wall_cabinets(p, w, d, h=CEIL - 2.17, z0=2.155, door_w=0.5))
+    # round 9: no tall pantry; the sink-side counter runs to the kitchen wall, base units below, wall units + loft above
     # backsplash
-    bs = tiled_tex_mat('backsplash', 'white_plaster_02', tile=(1.0, 0.25), tex_scale=0.5, tint=(1.35, 1.32, 1.24), desat=True, rough=0.15, grout=(0.82, 0.80, 0.76), axes='XZ', joint_mm=2, nor=0.3)
+    bs = glazed_tile_mat('backsplash9', hx('#DDD8CF'), tile=(0.98, 0.25), jitter=0.05, rough=0.12, grout=hx('#CFCAC1'), axes='XZ', brick=True)   # 75x300 gloss dado
     box_uv('backsplash', 19.53, 19.55, 0.0, 7.5, 0.86, 1.42, bs)
-    bs2 = tiled_tex_mat('backsplash2', 'white_plaster_02', tile=(1.0, 0.25), tex_scale=0.5, tint=(1.35, 1.32, 1.24), desat=True, rough=0.15, grout=(0.82, 0.80, 0.76), axes='YZ', joint_mm=2, nor=0.3)
+    bs2 = glazed_tile_mat('backsplash9y', hx('#DDD8CF'), tile=(0.98, 0.25), jitter=0.05, rough=0.12, grout=hx('#CFCAC1'), axes='YZ', brick=True)
     box_uv('backsplash', 12.7, 14.55, 0.0, 0.02, 0.86, 1.06, bs2)
-    box_uv('backsplash', 12.7, 12.72, 0.0, 5.2, 0.86, 1.42, bs)
+    box_uv('backsplash', 12.7, 12.72, 0.0, 10.0, 0.86, 1.42, bs)
     # appliances on counter
-    mw = group('microwave', 13.55, 8.6, 1.0, '+u')   # sits in the open niche of the appliance tower, door flush with the shutters
+    mw = group('microwave', 13.35, 8.95, 0.875, '+u')   # on the counter at the end of the run, wall units above
     F.B(mw, 'mw', -0.26, 0.26, -0.20, 0.18, 0, 0.31, M['black'], 0.01, 2); F.B(mw, 'mwd', -0.24, 0.12, -0.205, -0.20, 0.03, 0.28, M['screen'])
     F.B(mw, 'mwp', 0.15, 0.24, -0.205, -0.20, 0.05, 0.27, mat('mw_panel', (0.12, 0.12, 0.12), 0.3))
     af = group('airfryer', 18.9, 6.85, 0.88, '+u'); F.C(af, 'af', 0.14, 0.32, 0, 0, 0, M['black'], r2=0.12)
@@ -556,7 +555,7 @@ def build(day=True, evening=False):
     place('ns', 0.1, 1.5, 8.5, 9.9, 0, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
     place('ns', 8.0, 9.2, 8.5, 9.9, 0, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
     F.table_lamp(group('l', 0.8, 9.2, 0.52, '-v'), on=on); F.table_lamp(group('l', 8.6, 9.2, 0.52, '-v'), on=on)
-    place('wardrobe', 10.3, 12.3, 0.2, 7.0, 0, '-u', ('Wardrobe 7ft, mirror door' if (BUDGET and not FINAL) else 'Wardrobe 7ft + loft, mirror door'), build=lambda p, w, d: F.wardrobe(p, w, d, h=2.13 if (BUDGET and not FINAL) else 2.85, loft=0.0 if (BUDGET and not FINAL) else 0.55, mirror_idx=(2,)))
+    place('wardrobe', 10.3, 12.3, 0.2, 7.0, 0, '-u', ('Wardrobe 7ft, mirror door' if (BUDGET and not FINAL) else ("Wardrobe 6'10\" + loft, mirror door" if FINAL else 'Wardrobe 7ft + loft, mirror door')), build=lambda p, w, d: F.wardrobe(p, w, d, h=2.13 if (BUDGET and not FINAL) else 2.85, loft=0.0 if (BUDGET and not FINAL) else 0.55, mirror_idx=(2,)))
     # seat built INTO the window reveal (frame moved to the outer face); nothing stands on the floor
     FOOT.append(dict(kind='wseat', label='Bay window seat 24" deep (in the window)', fl=0, u0=1.65, u1=8.45, v0=-2.0, v1=0.15, facing='+v'))
     F.wall_mouldings(group('mould', 4.6, 10.0, 0, '-v'), 9.0 * FT, CEIL - 0.2)
@@ -588,7 +587,8 @@ def build(day=True, evening=False):
     F.shaker_door(p, -lw / 2 + 0.02, 0, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='right')
     F.shaker_door(p, 0, lw / 2 - 0.02, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='left')
     # GF toilet fixtures (common)
-    bathroom_fixtures(0, 8.25, 19.8, 24.2, 0, wc=(3.35, 4.95, '-v'), basin=(6.25, 8.15, '-v'), shower=(0, 2.35, 'u'), bath_wall=bath_wall, heater=None, scheme='gf', niche=(0.03, 0.12, 20.3, 22.0), hooks=(4.0, 19.9, '+v'))
+    bathroom_fixtures(0, 8.25, 19.8, 24.2, 0, wc=(3.35, 4.95, '-v'), basin=(6.25, 8.15, '-v'), shower=(0, 2.35, 'u'), bath_wall=bath_wall, scheme='gf',
+                      zone=(0, 2.35, 19.8, 24.2), fit=(1.175, 19.9, '+v', 1.4), rain=(1.175, 20.75), hooks=(1.2, 24.1, '-v'))
 
     # ---------------- BACKYARD: the whole yard under one roof (wet kitchen + utility + planters)
     # Clear multiwall polycarbonate on a powder-coated steel frame: ledger on the house wall at 9'6" (above the GF window
@@ -626,7 +626,7 @@ def build(day=True, evening=False):
     wall('ff_N', 19.55, 20.4, -0.75, 40.45, 1)
     wall('ff_rear', 0, 19.55, -0.75, 0, 1, ops=[(3.15, 8.85, 1.5, 7.0), (15.05, 18.55, 5.0, 7.0)])
     wall('ff_front', 8.75, 19.55, 39.7, 40.45, 1, ops=[(9.35, 15.15, 1.5, 7.0)])
-    window('w_par', 3.15, 8.85, -0.75, 0, 1, 1.5, 7.0, 'u', panes=3, seat=dict(body=(M['oak'] if FULL('wseat') else M['cab_ivory']), pillows=[M['camel'], M['sage']]))
+    window('w_par', 3.15, 8.85, -0.75, 0, 1, 1.5, 7.0, 'u', panes=3, seat=dict(bay=1.25, body=(M['oak'] if FULL('wseat') else M['cab_ivory']), pillows=[M['camel'], M['sage']]))
     window('w_t1', 15.05, 18.55, -0.75, 0, 1, 5.0, 7.0, 'u')
     window('w_mas', 9.35, 15.15, 39.7, 40.45, 1, 1.5, 7.0, 'u', panes=3)
     wall('t1_part', 12.95, 13.25, 0, 6.0, 1)
@@ -652,8 +652,8 @@ def build(day=True, evening=False):
     # floors
     for r in [(0, 12.95, 0, 10.3), (12.95, 19.55, 6.0, 10.8), (9.05, 14.65, 10.8, 20.0), (9.15, 19.55, 20.4, 39.7), (0, 8.95, 19.4, 26.1), (3.35, 9.05, 14.2, 19.4)]:
         floor_finish(*r, 1, floor_m)
-    floor_finish(13.25, 19.55, 0, 5.6, 1, bath_floor)
-    floor_finish(0, 8.75, 26.6, 32.4, 1, bath_floor)
+    floor_finish(13.25, 19.55, 0, 5.6, 1, bath_floor_m('mb2'))
+    floor_finish(0, 8.75, 26.6, 32.4, 1, bath_floor_m('mb1'))
     floor_finish(0, 8.75, 32.9, 38.0, 1, deck)
     # balcony railing
     for k in range(22):
@@ -682,15 +682,16 @@ def build(day=True, evening=False):
     place('ns', 8.05, 9.45, 8.8, 10.2, 1, '-v', 'Nightstand', build=lambda p, w, d: F.nightstand(p))
     F.table_lamp(group('l', 0.85, 9.5, FLOOR_Z[1] + 0.52, '-v'), on=on); F.table_lamp(group('l', 8.75, 9.5, FLOOR_Z[1] + 0.52, '-v'), on=on)
     F.wall_mouldings(group('mould', 4.8, 10.3, FLOOR_Z[1], '-v'), 9.4 * FT, CEIL - 0.2)
-    FOOT.append(dict(kind='wseat', label='Window seat 21" deep, drawers below', fl=1, u0=3.15, u1=8.85, v0=-0.6, v1=1.0, facing='+v'))
+    FOOT.append(dict(kind='wseat', label='Bay window seat 24" deep (in the window)', fl=1, u0=3.15, u1=8.85, v0=-2.0, v1=0.15, facing='+v'))
     place('rug', 1.2, 8.4, 2.2, 8.6, 1, '-v', 'Rug', build=lambda p, w, d: F.rug(p, w, d))
     place('wardrobe', 17.55, 19.55, 6.0, 10.8, 1, '-u', 'Wardrobe (dressing)', build=lambda p, w, d: F.wardrobe(p, w, d))
     # round 7: no dresser here; the bay becomes wardrobe and a full-length mirror is fixed on the OUTSIDE of one shutter
     place('wardrobe', 13.45, 17.55, 8.8, 10.8, 1, '-v', 'Wardrobe + mirror shutter', build=lambda p, w, d: F.wardrobe(p, w, d, mirror_idx=(1,)))
     F.ac_unit(group('ac', 6.0, 0.0, FLOOR_Z[1] + 2.33, '+v'))
     F.ceiling_fan(group('fan', 6.0, 5.0, FLOOR_Z[1], '-u'), CEIL - 0.18)
-    bathroom_fixtures(13.25, 19.55, 0, 5.6, 1, wc=(17.75, 19.55, '-u_at_n'), basin=(13.35, 15.3, '+v'), shower=(16.45, 19.55, 'u1'), bath_wall=bath_wall, heater=None, scheme='mb2', wc_v=4.2,
-                      glass=[(16.43, 16.47, 0.05, 2.4), (18.2, 19.55, 3.28, 3.32)], rain=(18.2, 1.5), niche=(19.43, 19.52, 0.6, 2.3), hooks=(16.9, 5.5, '-v'))
+    bathroom_fixtures(13.25, 19.55, 0, 5.6, 1, wc=(17.75, 19.55, '-u_at_n'), basin=(13.35, 15.3, '+v'), shower=(16.45, 19.55, 'u1'), bath_wall=bath_wall, scheme='mb2', wc_v=4.2,
+                      glass=[(16.43, 16.47, 0.05, 2.4), (18.2, 19.55, 3.28, 3.32)], zone=(16.45, 19.55, 0, 3.3), fit=(19.45, 1.45, '-u', 1.6), rain=(18.85, 1.45),
+                      hooks=(16.47, 1.22, '+u', 'glass'), openings=[(0, 15.05, 18.55, 5.0, 7.0)])
     # grab bars for Master Bedroom 2's toilet (beside the WC and inside the shower)
     box_uv('grab', 19.40, 19.48, 3.3, 5.0, FLOOR_Z[1] + 0.78, FLOOR_Z[1] + 0.82, M['steel'])
     box_uv('grab', 16.52, 16.56, 0.4, 2.0, FLOOR_Z[1] + 0.95, FLOOR_Z[1] + 0.99, M['steel'])
@@ -719,7 +720,9 @@ def build(day=True, evening=False):
     F.ac_unit(group('ac', 16.3, 39.7, FLOOR_Z[1] + 2.33, '-v'))
     F.ceiling_fan(group('fan', 14.4, 29.4, FLOOR_Z[1], '-u'), CEIL - 0.18)
     # master bath
-    bathroom_fixtures(0, 8.75, 26.6, 32.4, 1, wc=(3.75, 5.15, '+v'), basin=(5.9, 8.6, '+v'), shower=(0, 3.35, 'u'), bath_wall=bath_wall, vanity=True, heater=None, scheme='mb1', niche=(0.03, 0.12, 27.4, 29.4), hooks=(4.7, 32.3, '-v'))
+    bathroom_fixtures(0, 8.75, 26.6, 32.4, 1, wc=(3.75, 5.15, '+v'), basin=(5.9, 8.6, '+v'), shower=(0, 3.35, 'u'), bath_wall=bath_wall, vanity=True, scheme='mb1',
+                      zone=(0, 3.35, 26.6, 32.4), fit=(1.675, 26.7, '+v', 2.0), rain=(1.675, 27.7), hooks=(1.3, 32.3, '-v'), openings=[(1, 2.55, 6.55, 5.0, 7.0)])
+    window('w_t2v', 2.55, 6.55, 32.4, 32.9, 1, 5.0, 7.0, 'u')     # ventilator to the balcony (frosted)
     # balcony furniture
     place('bal_chair', 1.6, 3.3, 34.4, 36.0, 1, '+u', 'Chair', build=lambda p, w, d: F.dining_chair(p, fab=M['linen'], wood=M['teak']))
     place('bal_chair', 5.1, 6.8, 34.4, 36.0, 1, '-u', 'Chair', build=lambda p, w, d: F.dining_chair(p, fab=M['linen'], wood=M['teak']))
@@ -757,7 +760,7 @@ def build(day=True, evening=False):
     for r in [(0, 12.35, 0, 10.4), (12.35, 19.55, 5.4, 10.4), (0, 8.95, 19.4, 26.1), (3.35, 8.95, 14.2, 19.4), (9.15, 14.25, 10.8, 14.8)]:
         floor_finish(*r, 2, floor_m)
     guard('guard2', [(3.42, 19.3), (3.42, 14.3), (8.9, 14.3)], 2)   # top-floor stair well
-    floor_finish(12.75, 19.55, 0, 5.0, 2, bath_floor)
+    floor_finish(12.75, 19.55, 0, 5.0, 2, bath_floor_m('t2'))
     for r in rects_minus((0, 19.55, 14.8, 40.45), [(0, 9.15, 14.8, 26.5), (14.25, 19.55, 14.8, 20.4), (0, 8.35, 38.0, 40.45)]):
         floor_finish(*r, 2, deck)
     # roof slab over enclosed 2F parts + skylight over void
@@ -798,8 +801,9 @@ def build(day=True, evening=False):
     F.ceiling_fan(group('fan', 6.6, 5.0, z2, '-u'), CEIL - 0.18)
     place('wardrobe', 17.55, 19.55, 5.4, 10.4, 2, '-u', 'Walk-in: hanging + shelves', build=lambda p, w, d: F.wardrobe(p, w, d))
     place('wardrobe', 12.75, 17.55, 8.4, 10.4, 2, '-v', 'Walk-in: seasonal storage', build=lambda p, w, d: F.wardrobe(p, w, d))
-    bathroom_fixtures(12.75, 19.55, 0, 5.0, 2, wc=(17.75, 19.55, '-u_at_n'), basin=(12.85, 14.65, '+v'), shower=(16.3, 19.55, 'u1'), bath_wall=bath_wall, heater=None, scheme='t2', wc_v=3.95,
-                      glass=[(16.28, 16.32, 0.05, 2.2), (18.1, 19.55, 2.88, 2.92)], rain=(18.0, 1.4), niche=(19.43, 19.52, 0.5, 2.0), hooks=(16.9, 4.9, '-v'))
+    bathroom_fixtures(12.75, 19.55, 0, 5.0, 2, wc=(17.75, 19.55, '-u_at_n'), basin=(12.85, 14.65, '+v'), shower=(16.3, 19.55, 'u1'), bath_wall=bath_wall, scheme='t2', wc_v=3.95,
+                      glass=[(16.28, 16.32, 0.05, 2.2), (18.1, 19.55, 2.88, 2.92)], zone=(16.3, 19.55, 0, 2.9), fit=(19.45, 1.4, '-u', 1.5), rain=(18.85, 1.35),
+                      hooks=(16.32, 1.12, '+u', 'glass'), openings=[(0, 14.55, 18.55, 5.0, 7.0)])
     # ---------------- TERRACE
     set_coll('terrace')
     # POOJA CABIN (2F, north-east): nothing may be built on the terrace, so the pooja room is a REMOVABLE
@@ -901,56 +905,128 @@ def build(day=True, evening=False):
     json.dump(PLAN, open('/tmp/claude-0/s/502535891025/scratchpad/viz/plan'+SUF+'.json', 'w'))
 
 def bath_mats():
-    """Tile palette for the four toilets. Each wall material exists in two orientations:
-    walls at constant v use object axes YZ, walls at constant u use XZ."""
+    """Round 9 tile palette for the four toilets (colours as sRGB hex = the colour schedule on the page).
+    Each wall material exists in two orientations: walls at constant v use object axes YZ, walls at constant u use XZ."""
     def both(key, fn):
         return {key + '_YZ': fn('YZ'), key + '_XZ': fn('XZ')}
     T = {}
-    T.update(both('cream', lambda ax: glazed_tile_mat('bt_cream_' + ax, (0.84, 0.80, 0.72), tile=(2.0, 1.0), jitter=0.04, rough=0.32, grout=(0.80, 0.77, 0.71), axes=ax)))
-    T.update(both('terracotta', lambda ax: glazed_tile_mat('bt_terra_' + ax, (0.78, 0.60, 0.50), tile=(0.22, 0.72), jitter=0.12, rough=0.10, grout=(0.88, 0.85, 0.80), axes=ax, wavy=0.06, hue_jit=0.015)))
-    T.update(both('travertine', lambda ax: tiled_tex_mat('bt_trav_' + ax, 'marble_01', tile=(2.0, 4.0), tex_scale=1.4, tint=(1.42, 1.38, 1.31), desat=True, rough=0.4, grout=(0.84, 0.82, 0.77), axes=ax, joint_mm=2, nor=0.3)))
-    T.update(both('blue', lambda ax: glazed_tile_mat('bt_blue_' + ax, (0.40, 0.50, 0.58), tile=(0.25, 1.0), jitter=0.14, rough=0.08, grout=(0.86, 0.85, 0.82), axes=ax, wavy=0.04)))
-    T.update(both('sage', lambda ax: glazed_tile_mat('bt_sage_' + ax, (0.52, 0.60, 0.48), tile=(0.33, 1.0), jitter=0.08, rough=0.12, grout=(0.82, 0.80, 0.74), axes=ax, flute=3)))
-    T.update(both('statuario', lambda ax: marble_floor_mat('bt_stat_' + ax, tile=(2.62, 5.25), base=(0.90, 0.88, 0.85), vein=(0.42, 0.40, 0.38), gloss=0.10, grout=(0.86, 0.85, 0.82))))
-    T.update(both('charcoal', lambda ax: glazed_tile_mat('bt_char_' + ax, (0.17, 0.17, 0.18), tile=(2.0, 4.0), jitter=0.06, rough=0.45, grout=(0.24, 0.24, 0.25), axes=ax)))
-    T.update(both('woodlook', lambda ax: tiled_tex_mat('bt_wood_' + ax, 'oak_veneer_01', tile=(0.66, 4.0), tex_scale=0.9, tint=(0.95, 0.85, 0.72), rough=0.45, grout=(0.45, 0.36, 0.28), axes=ax, joint_mm=1.5, nor=0.3)))
-    T.update(both('concrete', lambda ax: tiled_tex_mat('bt_conc_' + ax, 'brushed_concrete', tile=(2.0, 4.0), tex_scale=1.6, tint=(1.85, 1.80, 1.72), desat=True, rough=0.5, grout=(0.70, 0.69, 0.67), axes=ax, joint_mm=2, nor=0.2)))
+    C = BATH_COLOURS
+    # GF guest toilet: terracotta zellige + sand
+    T.update(both('terracotta', lambda ax: glazed_tile_mat('bt9_terra_' + ax, hx(C['gf_accent']), tile=(0.21, 0.66), jitter=0.16, rough=0.08, grout=hx(C['gf_grout']), axes=ax, wavy=0.07, hue_jit=0.02)))
+    T.update(both('sand', lambda ax: glazed_tile_mat('bt9_sand_' + ax, hx(C['gf_base']), tile=(1.97, 0.98), jitter=0.05, rough=0.35, grout=hx(C['gf_grout']), axes=ax)))
+    # MB2 toilet: indigo zellige squares + white subway
+    T.update(both('indigo', lambda ax: glazed_tile_mat('bt9_indigo_' + ax, hx(C['mb2_accent']), tile=(0.33, 0.33), jitter=0.18, rough=0.06, grout=hx(C['mb2_grout']), axes=ax, wavy=0.07, hue_jit=0.015)))
+    T.update(both('subway', lambda ax: glazed_tile_mat('bt9_subway_' + ax, hx(C['mb2_base']), tile=(0.98, 0.25), jitter=0.04, rough=0.08, grout=hx(C['mb2_grout']), axes=ax, brick=True)))
+    # MB1 toilet: sage fluted + statuario feature + greige
+    T.update(both('sage', lambda ax: glazed_tile_mat('bt9_sage_' + ax, hx(C['mb1_accent']), tile=(0.33, 0.98), jitter=0.08, rough=0.12, grout=hx(C['mb1_grout']), axes=ax, flute=3)))
+    T.update(both('statuario', lambda ax: marble_floor_mat('bt9_stat_' + ax, tile=(1.97, 3.94), base=hx(C['mb1_feature']), vein=hx(C['mb1_vein']), gloss=0.08, grout=hx(C['mb1_grout']), axes=ax, vein_w=0.045, wave_scale=0.9, distortion=6.0)))
+    T.update(both('greige', lambda ax: glazed_tile_mat('bt9_greige_' + ax, hx(C['mb1_base']), tile=(1.97, 0.98), jitter=0.05, rough=0.35, grout=hx(C['mb1_grout']), axes=ax)))
+    # 2F toilet: charcoal + oak-look plank feature + light concrete-look
+    T.update(both('charcoal', lambda ax: glazed_tile_mat('bt9_char_' + ax, hx(C['t2_accent']), tile=(1.97, 3.94), jitter=0.05, rough=0.45, grout=hx(C['t2_grout_dark']), axes=ax)))
+    T.update(both('woodlook', lambda ax: tiled_tex_mat('bt9_wood_' + ax, 'oak_veneer_01', tile=(0.66, 3.94), tex_scale=0.9, tint=(0.95, 0.85, 0.72), rough=0.45, grout=hx(C['t2_grout_wood']), axes=ax, joint_mm=1.5, nor=0.3)))
+    T.update(both('concrete', lambda ax: glazed_tile_mat('bt9_conc_' + ax, hx(C['t2_base']), tile=(1.97, 3.94), jitter=0.04, rough=0.5, grout=hx(C['t2_grout']), axes=ax)))
+    # floors (matt anti-skid R11)
+    T['floor_gf'] = hex_tile_mat('bf9_gf', hx(C['gf_floor']), r_ft=0.38, grout=hx(C['gf_floor_grout']), color2=hx(C['gf_floor2']), mix2=0.3, rough=0.8)
+    T['floor_mb2'] = encaustic_tile_mat('bf9_mb2', hx(C['mb2_floor_bg']), hx(C['mb2_floor_fg']), size_ft=0.66, grout=hx(C['mb2_floor_grout']), rough=0.7)
+    T['floor_mb1'] = terrazzo_mat('bf9_mb1', hx(C['mb1_floor']), [hx(C['mb1_chip1']), hx(C['mb1_chip2']), hx(C['mb1_chip3'])], grout=hx(C['mb1_floor_grout']))
+    T['floor_t2'] = hex_tile_mat('bf9_t2', hx(C['t2_floor']), r_ft=0.38, grout=hx(C['t2_floor_grout']), color2=hx(C['t2_floor2']), mix2=0.15, rough=0.8)
+    for k in ('gf', 'mb1', 'mb2', 't2'):
+        T['paint_' + k + '_YZ'] = T['paint_' + k + '_XZ'] = mat('bt9_paint_' + k, hx(C[k + '_paint']), 0.85)
     return T
 
-# Per-toilet design. walls: index -> palette key (0 = v0 wall, 1 = v1 wall, 2 = u0 wall, 3 = u1 wall); others get 'base'.
-# Round 6: modern practice = one material kit across the house (same matt stone-look floor, same warm travertine-look
-# base wall, same oak wall-hung vanity, same brass round mirror and fittings) and ONE accent wall (the shower wall) per
-# toilet, picked from the house palette. The toilets read as a family; each still has its own character.
+# Exact colours (sRGB hex) used in the model and printed in the colour schedule.
+BATH_COLOURS = dict(
+    gf_accent='#B8664A', gf_base='#DDCDB6', gf_grout='#D2C6B5', gf_floor='#D8C5AA', gf_floor2='#B8664A', gf_floor_grout='#BDB09E', gf_paint='#F2EBDF',
+    mb2_accent='#3D6685', mb2_base='#F2EFE8', mb2_grout='#DAD7D0', mb2_floor_bg='#EEE8DC', mb2_floor_fg='#2F5878', mb2_floor_grout='#D6D1C7', mb2_paint='#F4F2ED',
+    mb1_accent='#7F9C82', mb1_feature='#ECE8E1', mb1_vein='#A39D94', mb1_base='#D9D1C4', mb1_grout='#CFC8BC', mb1_floor='#E6E0D6', mb1_chip1='#7F9C82', mb1_chip2='#B98A6E', mb1_chip3='#8E8982', mb1_floor_grout='#D3CCC0', mb1_paint='#EFEBE4',
+    t2_accent='#3B3C3E', t2_grout_dark='#4A4B4D', t2_feature='#A87B55', t2_grout_wood='#7A5A40', t2_base='#D0CDC7', t2_grout='#BDBAB4',
+    t2_floor='#45474A', t2_floor2='#6E7073', t2_floor_grout='#A9A7A2', t2_paint='#EEEDEA')
+
+# Per-toilet design (round 9). accent = the whole shower enclosure, tiled floor to ceiling; feature = the vanity wall
+# (to 7 ft); base = the other walls (to 7 ft, paint above); floor = patterned floor of that toilet.
 BATH_SCHEMES = {
-    'gf':  dict(base='travertine', walls={2: 'terracotta'}, van='oak', top='quartz', mirror='round', floor='bath_floor'),
-    'mb2': dict(base='travertine', walls={3: 'blue'}, van='oak', top='quartz', mirror='round', floor='bath_floor'),
-    'mb1': dict(base='travertine', walls={2: 'sage'}, van='oak', top='quartz', mirror='round', floor='bath_floor'),
-    't2':  dict(base='travertine', walls={3: 'charcoal'}, van='oak', top='quartz', mirror='round', floor='bath_floor'),
+    'gf':  dict(base='sand', accent='terracotta', feature='terracotta', van='oak', top='quartz', mirror='round', floor='floor_gf', towel='#7E8C6A'),
+    'mb2': dict(base='subway', accent='indigo', feature='subway', van='oak', top='quartz', mirror='round', floor='floor_mb2', towel='#E9E3D6'),
+    'mb1': dict(base='greige', accent='sage', feature='statuario', van='walnut', top='quartz', mirror='round', floor='floor_mb1', towel='#C9A88A'),
+    't2':  dict(base='concrete', accent='charcoal', feature='woodlook', van='oak', top='quartz', mirror='round', floor='floor_t2', towel='#D8D2C6'),
 }
 
-def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=False, heater=None, scheme='mb1', wc_v=None, glass=None, rain=None, niche=None, rail=None, towel_at=None, hooks=None):
-    """Tiled walls (7 ft, different feature walls per toilet), wall-hung WC, wall-hung vanity with mirror, towel rail,
-    lit shower niche, glass shower partition."""
-    M = F.P(); z = FLOOR_Z[fl]; tile_h = 7.0 * FT
+def bath_floor_m(scheme):
+    return bath_mats()['floor_' + scheme]
+
+def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=False, heater=None, scheme='mb1', wc_v=None, glass=None, rain=None,
+                      niche=None, rail=None, towel_at=None, hooks=None, zone=None, fit=None, openings=()):
+    """Round 9 toilets. zone = shower enclosure (ua, ub, va, vb) in plan feet: every wall inside it is tiled floor to
+    ceiling in the accent tile; the vanity wall gets the feature tile and the rest the base tile to 7 ft (paint above).
+    fit = (u, v, facing, niche_w_ft): wall the mixer, hand-shower rail and two-shelf niche go on.
+    hooks = (u, v, facing[, 'glass']): towel rail + clothes hooks INSIDE the enclosure on the wall (or fixed glass)
+    opposite the shower. openings = [(wall_index, a0, a1, z0_ft, z1_ft)] cut out of the tiling (windows / vents)."""
+    M = F.P(); z = FLOOR_Z[fl]; tile_h = 7.0 * FT; top_h = CEIL - 0.005
     T = bath_mats(); S = BATH_SCHEMES[scheme]
     t = 0.03
-    def wm(i):
-        key = S['walls'].get(i, S['base'])
-        return T[key + ('_YZ' if i in (0, 1) else '_XZ')]
-    for i, (a, b, c, d) in enumerate([(u0, u1, v0, v0 + t), (u0, u1, v1 - t, v1), (u0, u0 + t, v0, v1), (u1 - t, u1, v0, v1)]):
-        box_uv('btile', a, b, c, d, z, z + tile_h, wm(i))
-    # slim brass tile trim at 7 ft
-    for (a, b, c, d) in [(u0, u1, v0 + t, v0 + t + 0.015), (u0, u1, v1 - t - 0.015, v1 - t), (u0 + t, u0 + t + 0.015, v0, v1), (u1 - t - 0.015, u1 - t, v0, v1)]:
-        box_uv('btrim', a, b, c, d, z + tile_h - 0.012, z + tile_h, M['brass'])
+    za, zb_, zva, zvb = zone
+    bwall = {'+v': 0, '-v': 1, '+u': 2, '-u': 3}.get(basin[2], 3)
+
+    def in_zone(i, a, b):
+        """Is the wall-i interval [a, b] (along its axis) inside the shower enclosure?"""
+        if i in (0, 1):
+            vw = v0 if i == 0 else v1
+            return (zva - 0.01 <= vw <= zvb + 0.01) and a >= za - 0.01 and b <= zb_ + 0.01
+        uw = u0 if i == 2 else u1
+        return (za - 0.01 <= uw <= zb_ + 0.01) and a >= zva - 0.01 and b <= zvb + 0.01
+
+    def key_of(i, a, b):
+        if in_zone(i, a, b): return S['accent']
+        if i == bwall: return S['feature']
+        return S['base']
+
+    def wm_key(key, i): return T[key + ('_YZ' if i in (0, 1) else '_XZ')]
+
+    def wm(i, pos=None):
+        if pos is None:
+            pos = ((u0 + u1) / 2) if i in (0, 1) else ((v0 + v1) / 2)
+        return wm_key(key_of(i, pos - 0.01, pos + 0.01), i)
+
+    def draw(i, a, b, zlo, zhi, m, off=t, name='btile'):
+        if b - a < 0.005 or zhi - zlo < 0.003: return
+        holes = [o for o in openings if o[0] == i and o[1] < b and o[2] > a]
+        cuts = sorted(set([a, b] + [max(a, min(b, o[1])) for o in holes] + [max(a, min(b, o[2])) for o in holes]))
+        for s0, s1 in zip(cuts[:-1], cuts[1:]):
+            if s1 - s0 < 0.005: continue
+            mid = (s0 + s1) / 2
+            spans = [(zlo, zhi)]
+            for o in holes:
+                if o[1] <= mid <= o[2]:
+                    h0, h1 = z + o[3] * FT, z + o[4] * FT
+                    spans = [(p, q) for (lo, hi) in spans for (p, q) in ((lo, min(hi, h0)), (max(lo, h1), hi)) if q - p > 0.003]
+            for (p, q) in spans:
+                if i == 0: box_uv(name, s0, s1, v0, v0 + off, p, q, m)
+                elif i == 1: box_uv(name, s0, s1, v1 - off, v1, p, q, m)
+                elif i == 2: box_uv(name, u0, u0 + off, s0, s1, p, q, m)
+                else: box_uv(name, u1 - off, u1, s0, s1, p, q, m)
+
+    for i in range(4):
+        lo, hi = (u0, u1) if i in (0, 1) else (v0, v1)
+        zl, zh = ((za, zb_) if i in (0, 1) else (zva, zvb))
+        cuts = sorted(set([lo, hi] + [c for c in (zl, zh) if lo < c < hi]))
+        for s0, s1 in zip(cuts[:-1], cuts[1:]):
+            k = key_of(i, s0, s1)
+            full = in_zone(i, s0, s1)
+            draw(i, s0, s1, z, z + (top_h if full else tile_h), wm_key(k, i))
+            if not full:
+                draw(i, s0, s1, z + tile_h, z + CEIL, T['paint_' + scheme + ('_YZ' if i in (0, 1) else '_XZ')], off=0.006, name='bpaint')
+                # slim brass tile trim at 7 ft
+                draw(i, s0, s1, z + tile_h - 0.012, z + tile_h, M['brass'], off=t + 0.012, name='btrim')
     # WC (wall-hung) — wc=(ua, ub, facing)
     ua, ub, fac = wc
     if fac == '+v':
-        p = group('wc', (ua + ub) / 2, v0 + 0.1, z, '+v'); wcw = 0
+        p = group('wc', (ua + ub) / 2, v0 + 0.1, z, '+v'); wcw = 0; wpos = (ua + ub) / 2
     elif fac == '-v':
-        p = group('wc', (ua + ub) / 2, v1 - 0.1, z, '-v'); wcw = 1
+        p = group('wc', (ua + ub) / 2, v1 - 0.1, z, '-v'); wcw = 1; wpos = (ua + ub) / 2
     else:
-        p = group('wc', u1 - 0.1, wc_v if wc_v is not None else ((v0 + v1) / 2 if v1 - v0 < 6 else v0 + 3.8), z, '-u'); wcw = 3
-    F.B(p, 'wc_tank', -0.25, 0.25, -0.05, 0.03, 0.0, 1.1, wm(wcw))
+        wv = wc_v if wc_v is not None else ((v0 + v1) / 2 if v1 - v0 < 6 else v0 + 3.8)
+        p = group('wc', u1 - 0.1, wv, z, '-u'); wcw = 3; wpos = wv
+    F.B(p, 'wc_tank', -0.25, 0.25, -0.05, 0.03, 0.0, 1.1, wm(wcw, wpos))
     F.wc_wallhung(p, y_wall=-0.05)
     F.B(p, 'wc_flush', -0.115, 0.115, -0.058, -0.05, 0.94, 1.08, M['brass'], 0.004, 2)          # dual-flush plate
     F.B(p, 'wc_btn1', -0.095, -0.005, -0.064, -0.058, 0.96, 1.06, M['brass_brushed'], 0.004, 2)
@@ -963,7 +1039,7 @@ def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=F
     if heater:
         hu, hv, hf = heater
         F.bath_heater(group('heater', hu, hv, z + 1.55, hf))
-    # wall-hung vanity in every toilet (no pedestal basins): drawers, stone/wood top, vessel-look basin, wall tap
+    # wall-hung vanity: drawers, quartz top, vessel basin, tall mixer, round brass mirror
     ba, bb, bf = basin
     if bf == '+v':
         bp = group('basin', (ba + bb) / 2, v0 + 0.03, z, '+v')
@@ -974,7 +1050,7 @@ def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=F
     wid = (bb - ba) * FT
     dep = 0.50 if vanity else 0.45
     vb = M[S['van']]; vt = M[S['top']]
-    bx_ = -wid / 4 + 0.05 if vanity else 0.0          # basin x (offset on the wide vanity)
+    bx_ = -wid / 4 + 0.05 if vanity else 0.0
     F.B(bp, 'van', -wid / 2, wid / 2, -dep, 0.0, 0.36, 0.80, vb, 0.004, 2)
     F.B(bp, 'van_top', -wid / 2 - 0.01, wid / 2 + 0.01, -dep - 0.02, 0.0, 0.80, 0.83, vt, 0.003, 2)
     nd = 2
@@ -982,55 +1058,44 @@ def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=F
         x0 = -wid / 2 + k * wid / nd + 0.004; x1 = -wid / 2 + (k + 1) * wid / nd - 0.004
         F.B(bp, 'van_drawer', x0, x1, -dep - 0.012, -dep, 0.38, 0.78, vb, 0.003, 2)
         F.B(bp, 'van_pull', (x0 + x1) / 2 - 0.07, (x0 + x1) / 2 + 0.07, -dep - 0.03, -dep - 0.012, 0.72, 0.735, M['brass'], 0.002, 1)
-    F.B(bp, 'van_glow', -wid / 2 + 0.03, wid / 2 - 0.03, -dep + 0.04, -0.04, 0.355, 0.36, emit_mat('led_strip', (1.0, 0.80, 0.55), 6))   # LED under-glow
+    F.B(bp, 'van_glow', -wid / 2 + 0.03, wid / 2 - 0.03, -dep + 0.04, -0.04, 0.355, 0.36, emit_mat('led_strip', (1.0, 0.80, 0.55), 6))
     F.vessel_basin(bp, bx_, -0.27, 0.83, w=0.48, d=0.36)
     F.basin_mixer(bp, bx_, -0.045, 0.83, tall=True)
     mir = mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0)
-    if S['mirror'] == 'round':
-        o = F.C(bp, 'mirror', 0.33, 0.02, bx_, -0.02, 1.0, mir, verts=64, rot=(math.radians(90), 0, 0)); o.location = (bx_, -0.04, 1.58); o.scale = (1, 1.25, 1)
-        o2 = F.C(bp, 'mirror_frame', 0.35, 0.015, bx_, -0.02, 1.0, M['brass'], verts=64, rot=(math.radians(90), 0, 0)); o2.location = (bx_, -0.03, 1.58); o2.scale = (1, 1.25, 1)
-    elif S['mirror'] == 'arch':
-        mw = 0.22
-        F.B(bp, 'mirror', bx_ - mw, bx_ + mw, -0.045, -0.03, 1.15, 1.62, mir, 0.0, 1)
-        o = F.C(bp, 'mirror_top', mw, 0.015, bx_, -0.03, 1.0, mir, verts=48, rot=(math.radians(90), 0, 0)); o.location = (bx_, -0.0375, 1.62)
-        F.B(bp, 'mirror_fr', bx_ - mw - 0.015, bx_ + mw + 0.015, -0.035, -0.02, 1.135, 1.62, M['brass'], 0.0, 1)
-        o = F.C(bp, 'mirror_frt', mw + 0.015, 0.012, bx_, -0.02, 1.0, M['brass'], verts=48, rot=(math.radians(90), 0, 0)); o.location = (bx_, -0.026, 1.62)
-    else:   # rectangular backlit mirror
-        F.B(bp, 'mirror', bx_ - 0.24, bx_ + 0.24, -0.05, -0.03, 1.08, 1.82, mir, 0.006, 2)
-        F.B(bp, 'mirror_glow', bx_ - 0.25, bx_ + 0.25, -0.03, -0.02, 1.07, 1.83, emit_mat('mirror_halo', (1.0, 0.86, 0.66), 4))
-    # towel bar beside the vanity, with a hanging towel
-    tcol = {'gf': (0.56, 0.58, 0.42), 'mb2': (0.90, 0.88, 0.84), 'mb1': (0.74, 0.60, 0.46), 't2': (0.86, 0.83, 0.77)}[scheme]
-    if hooks:   # round 8: dry-zone towel rail + robe hooks just outside the shower
-        F.towel_hooks(group('hooks', hooks[0], hooks[1], z, hooks[2]), towel_col=tcol)
-    elif towel_at:
-        tp_ = group('towel_g', towel_at[0], towel_at[1], z, towel_at[2]); tx = 0.0
-    else:
-        tp_ = bp; tx = wid / 2 + 0.22
-    if not hooks:
-        for e in (-0.17, 0.17):
-            F.B(tp_, 'towel_post', tx + e - 0.012, tx + e + 0.012, -0.07, 0.0, 1.20, 1.23, M['brass'], 0.002, 1)
-        tb = F.C(tp_, 'towel_bar', 0.009, 0.36, tx, -0.07, 1.0, M['brass'], verts=12, rot=(0, math.radians(90), 0)); tb.location = (tx, -0.07, 1.215)
-        tcol = {'gf': (0.56, 0.58, 0.42), 'mb2': (0.90, 0.88, 0.84), 'mb1': (0.74, 0.60, 0.46), 't2': (0.86, 0.83, 0.77)}[scheme]
-        F.B(tp_, 'towel', tx - 0.15, tx + 0.15, -0.095, -0.05, 0.80, 1.225, mat('towel_' + scheme, tcol, 0.95), 0.015, 3)
-    # shower: glass panels (list of rects) + rain shower + lit niche
+    o = F.C(bp, 'mirror', 0.33, 0.02, bx_, -0.02, 1.0, mir, verts=64, rot=(math.radians(90), 0, 0)); o.location = (bx_, -0.04, 1.58); o.scale = (1, 1.25, 1)
+    o2 = F.C(bp, 'mirror_frame', 0.35, 0.015, bx_, -0.02, 1.0, M['brass'], verts=64, rot=(math.radians(90), 0, 0)); o2.location = (bx_, -0.03, 1.58); o2.scale = (1, 1.25, 1)
+    # hand towel ring beside the basin (the bath towels hang inside the shower)
+    rx = wid / 2 + 0.16
+    F.C(bp, 'ring_rose', 0.025, 0.02, rx, -0.01, 1.0, M['brass'], verts=24, rot=(math.radians(90), 0, 0)).location = (rx, -0.01, 1.14)
+    o = F.C(bp, 'ring', 0.09, 0.012, rx, -0.04, 1.0, M['brass'], verts=32, rot=(math.radians(90), 0, 0)); o.location = (rx, -0.045, 1.05)
+    F.B(bp, 'ring_towel', rx - 0.11, rx + 0.11, -0.07, -0.03, 0.70, 1.02, F.towel_mat('towel_' + scheme + '_h', hx(S['towel'])), 0.02, 3)
+    # shower enclosure: glass, ceiling-mounted rain shower, wall mixer + rail + two-shelf niche, linear drain
     if shower:
         sa, sb, _ = shower
         panels = glass or [(sb - 0.03, sb + 0.01, v0 + 0.1, v0 + (v1 - v0) * 0.62)]
         for (ga, gb, gc, gd) in panels:
             box_uv('shower_glass', ga, gb, gc, gd, z + 0.02, z + 2.05, M['glass'])
             box_uv('shower_fr', ga - 0.01, gb + 0.01, gc, gd, z + 2.05, z + 2.08, M['brass'])
-        ru, rv = rain or ((sa + sb) / 2, (v0 + v0 + (v1 - v0) * 0.62) / 2)
+        ru, rv = rain
         hp = group('rain', ru, rv, z, '-u')
-        F.C(hp, 'rainhead', 0.15, 0.015, 0, 0, 2.15, M['brass'])
-        F.C(hp, 'rainarm', 0.01, 0.30, 0, 0, 2.17, M['brass'])
-        nu0, nu1, nv0, nv1 = niche or (u0 + 0.03, u0 + 0.12, v0 + 1.2, v0 + 2.9)
-        inner = nu0 < (u0 + u1) / 2          # niche on the u0 wall (faces +u) or on the u1 wall (faces -u)
-        uf = u0 + 0.1 if inner else u1 - 0.1
-        np_ = group('niche', uf, (nv0 + nv1) / 2, z, '+u' if inner else '-u')
-        F.niche2(np_, (nv1 - nv0) * FT, m_box=wm(2 if inner else 3))
-        sp_ = group('shower_set', uf, (nv0 + nv1) / 2, z, '+u' if inner else '-u')
-        F.shower_set(sp_, xr=(nv1 - nv0) * FT / 2 + 0.08)
-        # floor drain strip
-        box_uv('drain', sa + 0.4, sb - 0.4, v0 + 0.3, v0 + 0.45, z + 0.001, z + 0.004, M['brass'])
+        F.C(hp, 'rainhead', 0.15, 0.015, 0, 0, 2.15, M['brass'], verts=48)
+        F.C(hp, 'rainarm', 0.011, CEIL - 2.165, 0, 0, 2.165, M['brass'], verts=16)
+        F.C(hp, 'rainrose', 0.035, 0.012, 0, 0, CEIL - 0.012, M['brass'], verts=24)
+        fu, fv, ff, nw = fit
+        np_ = group('niche', fu, fv, z, ff)
+        F.niche2(np_, nw * FT, m_box=wm_key(S['accent'], 0 if ff in ('+v', '-v') else 2))
+        sp_ = group('shower_set', fu, fv, z, ff)
+        F.shower_set(sp_, xr=nw * FT / 2 + 0.09)
+        if hooks:
+            hk = group('hooks', hooks[0], hooks[1], z, hooks[2])
+            F.towel_hooks(hk, towel_col=hx(S['towel']), on_glass=(len(hooks) > 3 and hooks[3] == 'glass'), scheme=scheme)
+        # linear drain along the wall under the mixer
+        if ff in ('+v', '-v'):
+            vv = fv + (0.35 if ff == '+v' else -0.35)
+            box_uv('drain', za + 0.3, zb_ - 0.3, vv - 0.08, vv + 0.08, z + 0.001, z + 0.004, M['brass_brushed'])
+        else:
+            uu = fu + (0.35 if ff == '+u' else -0.35)
+            box_uv('drain', uu - 0.08, uu + 0.08, zva + 0.3, zvb - 0.3, z + 0.001, z + 0.004, M['brass_brushed'])
     F.downlight(W((u0 + u1) / 2, (v0 + v1) / 2, z + CEIL), energy=60)
+    F.downlight(W((za + zb_) / 2, (zva + zvb) / 2, z + CEIL), energy=35)       # wet-rated downlight over the shower
     light_area('bath_fill', W((u0 + u1) / 2, (v0 + v1) / 2, z + CEIL - 0.01), size=(0.5, 0.5), energy=90, color=(1.0, 0.88, 0.72))

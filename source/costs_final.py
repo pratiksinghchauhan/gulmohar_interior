@@ -75,14 +75,14 @@ BAS = {'seen': 'listed price', 'rate': 'market rate', 'est': 'estimate'}
 o = []
 o.append('<section class="band" id="costs"><div class="wrap">')
 o.append('<h2>What the final version costs, and when you pay</h2>')
-o.append(f'<p class="lede">The budget version with the full-spec items you picked: false ceilings with cove lighting, granite stair treads, proper door frames, the 7\'10" sofa, the brass chandelier, BWP plywood kitchen, the double-layer backyard roof, 8" mattresses, solid-wood window seats, 25 L geysers and the custom pooja unit. All prices in rupees including GST, from Indian retailer listings and 2026 rate guides (checked December 2026), with a 10% contingency. Prices move every week, so use this as a budget, not a quote.</p>')
+o.append(f'<p class="lede">Every item shown on this page, room by room. All prices in rupees including GST, from Indian retailer listings and 2026 rate guides (checked December 2026), with a 10% contingency. Prices move every week, so use this as a budget, not a quote.</p>')
 o.append('<div class="costsum">')
 o.append(f'<div><span>Interiors total</span><b>{lakh(total + cont)}</b><small>includes {int(CONT*100)}% contingency ({inr(cont)})</small></div>')
 o.append(f'<div><span>Without the 2 ACs</span><b>{lakh(total + cont - ac*(1+CONT))}</b><small>if you add ACs later</small></div>')
 big = sorted(rooms, key=lambda k: -sub[k])[:3]
 o.append(f'<div><span>Biggest spends</span><b style="font-size:20px">{", ".join(big)}</b><small>{" · ".join(lakh(sub[k]) for k in big)}</small></div>')
 o.append('</div>')
-PHN = {1: ('Phase 1', 'While the builder is on site', 'Decide now and pay the builder or his subcontractors: these are cheap now and need breaking walls or tiles later.'),
+PHN = {1: ('Phase 1', 'While the builder is on site', 'Give these to the builder before he tiles, plasters or fixes frames, and pay him or his subcontractors: afterwards each one means breaking tiles or walls.'),
        2: ('Phase 2', 'Before you move in', 'Ceilings, paint, the kitchen, wardrobes, beds, toilets and the essentials to live in the house.'),
        3: ('Phase 3', 'After you move in', 'Upgrades and comfort items you can spread over 6 to 18 months, or skip.')}
 o.append('<h3 id="phases" style="margin-top:30px">Pay in three phases</h3>')
