@@ -87,7 +87,7 @@ def flat_mat(m):
             rough = b.inputs['Roughness'].default_value if not b.inputs['Roughness'].is_linked else 0.6
             metal = b.inputs['Metallic'].default_value if not b.inputs['Metallic'].is_linked else 0.0
             tr = b.inputs.get('Transmission Weight') or b.inputs.get('Transmission')
-            if tr is not None and not tr.is_linked and tr.default_value > 0.3: alpha = 0.35
+            if tr is not None and not tr.is_linked and tr.default_value > 0.3: alpha = 0.12; col = (0.80, 0.86, 0.88); rough = 0.05
             if not b.inputs['Alpha'].is_linked and b.inputs['Alpha'].default_value < 0.9: alpha = min(alpha, max(0.2, b.inputs['Alpha'].default_value))
             es = b.inputs.get('Emission Strength')
             if es is not None and es.default_value > 0.5:

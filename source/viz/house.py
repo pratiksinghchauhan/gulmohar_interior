@@ -587,7 +587,7 @@ def build(day=True, evening=False):
     F.shaker_door(p, -lw / 2 + 0.02, 0, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='right')
     F.shaker_door(p, 0, lw / 2 - 0.02, 0.95, CEIL - 0.02, -ld / 2, body, handle_side='left')
     # GF toilet fixtures (common)
-    bathroom_fixtures(0, 8.25, 19.8, 24.2, 0, wc=(3.35, 4.95, '-v'), basin=(6.25, 8.15, '-v'), shower=(0, 2.35, 'u'), bath_wall=bath_wall, scheme='gf',
+    bathroom_fixtures(0, 8.25, 19.8, 24.2, 0, wc=(3.35, 4.95, '-v'), basin=(6.25, 8.15, '-v'), shower=(0, 2.35, 'u'), bath_wall=bath_wall, scheme='gf', towel_bar=(8.25, 22.7, '-u'),
                       zone=(0, 2.35, 19.8, 24.2), fit=(1.175, 19.9, '+v', 1.4), rain=(1.175, 20.75), hooks=(1.2, 24.1, '-v'))
 
     # ---------------- BACKYARD: the whole yard under one roof (wet kitchen + utility + planters)
@@ -689,7 +689,7 @@ def build(day=True, evening=False):
     place('wardrobe', 13.45, 17.55, 8.8, 10.8, 1, '-v', 'Wardrobe + mirror shutter', build=lambda p, w, d: F.wardrobe(p, w, d, mirror_idx=(1,)))
     F.ac_unit(group('ac', 6.0, 0.0, FLOOR_Z[1] + 2.33, '+v'))
     F.ceiling_fan(group('fan', 6.0, 5.0, FLOOR_Z[1], '-u'), CEIL - 0.18)
-    bathroom_fixtures(13.25, 19.55, 0, 5.6, 1, wc=(17.75, 19.55, '-u_at_n'), basin=(13.35, 15.3, '+v'), shower=(16.45, 19.55, 'u1'), bath_wall=bath_wall, scheme='mb2', wc_v=4.2,
+    bathroom_fixtures(13.25, 19.55, 0, 5.6, 1, wc=(17.75, 19.55, '-u_at_n'), basin=(13.35, 15.3, '+v'), shower=(16.45, 19.55, 'u1'), bath_wall=bath_wall, scheme='mb2', towel_bar=(13.25, 2.6, '+u'), wc_v=4.2,
                       glass=[(16.43, 16.47, 0.05, 2.4), (18.2, 19.55, 3.28, 3.32)], zone=(16.45, 19.55, 0, 3.3), fit=(19.45, 1.45, '-u', 1.6), rain=(18.85, 1.45),
                       hooks=(16.47, 1.22, '+u', 'glass'), openings=[(0, 15.05, 18.55, 5.0, 7.0)])
     # grab bars for Master Bedroom 2's toilet (beside the WC and inside the shower)
@@ -720,7 +720,7 @@ def build(day=True, evening=False):
     F.ac_unit(group('ac', 16.3, 39.7, FLOOR_Z[1] + 2.33, '-v'))
     F.ceiling_fan(group('fan', 14.4, 29.4, FLOOR_Z[1], '-u'), CEIL - 0.18)
     # master bath
-    bathroom_fixtures(0, 8.75, 26.6, 32.4, 1, wc=(3.75, 5.15, '+v'), basin=(5.9, 8.6, '+v'), shower=(0, 3.35, 'u'), bath_wall=bath_wall, vanity=True, scheme='mb1',
+    bathroom_fixtures(0, 8.75, 26.6, 32.4, 1, wc=(3.75, 5.15, '+v'), basin=(5.9, 8.6, '+v'), shower=(0, 3.35, 'u'), bath_wall=bath_wall, vanity=True, scheme='mb1', towel_bar=(8.75, 28.95, '-u'),
                       zone=(0, 3.35, 26.6, 32.4), fit=(1.675, 26.7, '+v', 2.0), rain=(1.675, 27.7), hooks=(1.3, 32.3, '-v'), openings=[(1, 2.55, 6.55, 5.0, 7.0)])
     window('w_t2v', 2.55, 6.55, 32.4, 32.9, 1, 5.0, 7.0, 'u')     # ventilator to the balcony (frosted)
     # balcony furniture
@@ -801,7 +801,7 @@ def build(day=True, evening=False):
     F.ceiling_fan(group('fan', 6.6, 5.0, z2, '-u'), CEIL - 0.18)
     place('wardrobe', 17.55, 19.55, 5.4, 10.4, 2, '-u', 'Walk-in: hanging + shelves', build=lambda p, w, d: F.wardrobe(p, w, d))
     place('wardrobe', 12.75, 17.55, 8.4, 10.4, 2, '-v', 'Walk-in: seasonal storage', build=lambda p, w, d: F.wardrobe(p, w, d))
-    bathroom_fixtures(12.75, 19.55, 0, 5.0, 2, wc=(17.75, 19.55, '-u_at_n'), basin=(12.85, 14.65, '+v'), shower=(16.3, 19.55, 'u1'), bath_wall=bath_wall, scheme='t2', wc_v=3.95,
+    bathroom_fixtures(12.75, 19.55, 0, 5.0, 2, wc=(17.75, 19.55, '-u_at_n'), basin=(12.85, 14.65, '+v'), shower=(16.3, 19.55, 'u1'), bath_wall=bath_wall, scheme='t2', towel_bar=(15.45, 0.0, '+v'), wc_v=3.95,
                       glass=[(16.28, 16.32, 0.05, 2.2), (18.1, 19.55, 2.88, 2.92)], zone=(16.3, 19.55, 0, 2.9), fit=(19.45, 1.4, '-u', 1.5), rain=(18.85, 1.35),
                       hooks=(16.32, 1.12, '+u', 'glass'), openings=[(0, 14.55, 18.55, 5.0, 7.0)])
     # ---------------- TERRACE
@@ -905,63 +905,78 @@ def build(day=True, evening=False):
     json.dump(PLAN, open('/tmp/claude-0/s/502535891025/scratchpad/viz/plan'+SUF+'.json', 'w'))
 
 def bath_mats():
-    """Round 9 tile palette for the four toilets (colours as sRGB hex = the colour schedule on the page).
-    Each wall material exists in two orientations: walls at constant v use object axes YZ, walls at constant u use XZ."""
+    """Classic ("old money") toilet palette: honed marble-look porcelain, wainscot to 4 ft with a marble dado rail,
+    heritage paint above, painted or walnut vanities with marble tops, aged-brass fittings.
+    Colours are sRGB hex = the colour schedule on the page. Each wall material exists in two orientations:
+    walls at constant v use object axes YZ, walls at constant u use XZ."""
     def both(key, fn):
         return {key + '_YZ': fn('YZ'), key + '_XZ': fn('XZ')}
     T = {}
     C = BATH_COLOURS
-    # GF guest toilet: terracotta zellige + sand
-    T.update(both('terracotta', lambda ax: glazed_tile_mat('bt9_terra_' + ax, hx(C['gf_accent']), tile=(0.21, 0.66), jitter=0.16, rough=0.08, grout=hx(C['gf_grout']), axes=ax, wavy=0.07, hue_jit=0.02)))
-    T.update(both('sand', lambda ax: glazed_tile_mat('bt9_sand_' + ax, hx(C['gf_base']), tile=(1.97, 0.98), jitter=0.05, rough=0.35, grout=hx(C['gf_grout']), axes=ax)))
-    # MB2 toilet: indigo zellige squares + white subway
-    T.update(both('indigo', lambda ax: glazed_tile_mat('bt9_indigo_' + ax, hx(C['mb2_accent']), tile=(0.33, 0.33), jitter=0.18, rough=0.06, grout=hx(C['mb2_grout']), axes=ax, wavy=0.07, hue_jit=0.015)))
-    T.update(both('subway', lambda ax: glazed_tile_mat('bt9_subway_' + ax, hx(C['mb2_base']), tile=(0.98, 0.25), jitter=0.04, rough=0.08, grout=hx(C['mb2_grout']), axes=ax, brick=True)))
-    # MB1 toilet: sage fluted + statuario feature + greige
-    T.update(both('sage', lambda ax: glazed_tile_mat('bt9_sage_' + ax, hx(C['mb1_accent']), tile=(0.33, 0.98), jitter=0.08, rough=0.12, grout=hx(C['mb1_grout']), axes=ax, flute=3)))
-    T.update(both('statuario', lambda ax: marble_floor_mat('bt9_stat_' + ax, tile=(1.97, 3.94), base=hx(C['mb1_feature']), vein=hx(C['mb1_vein']), gloss=0.08, grout=hx(C['mb1_grout']), axes=ax, vein_w=0.045, wave_scale=0.9, distortion=6.0)))
-    T.update(both('greige', lambda ax: glazed_tile_mat('bt9_greige_' + ax, hx(C['mb1_base']), tile=(1.97, 0.98), jitter=0.05, rough=0.35, grout=hx(C['mb1_grout']), axes=ax)))
-    # 2F toilet: charcoal + oak-look plank feature + light concrete-look
-    T.update(both('charcoal', lambda ax: glazed_tile_mat('bt9_char_' + ax, hx(C['t2_accent']), tile=(1.97, 3.94), jitter=0.05, rough=0.45, grout=hx(C['t2_grout_dark']), axes=ax)))
-    T.update(both('woodlook', lambda ax: tiled_tex_mat('bt9_wood_' + ax, 'oak_veneer_01', tile=(0.66, 3.94), tex_scale=0.9, tint=(0.95, 0.85, 0.72), rough=0.45, grout=hx(C['t2_grout_wood']), axes=ax, joint_mm=1.5, nor=0.3)))
-    T.update(both('concrete', lambda ax: glazed_tile_mat('bt9_conc_' + ax, hx(C['t2_base']), tile=(1.97, 3.94), jitter=0.04, rough=0.5, grout=hx(C['t2_grout']), axes=ax)))
-    # floors (matt anti-skid R11)
-    T['floor_gf'] = hex_tile_mat('bf9_gf', hx(C['gf_floor']), r_ft=0.38, grout=hx(C['gf_floor_grout']), color2=hx(C['gf_floor2']), mix2=0.3, rough=0.8)
-    T['floor_mb2'] = encaustic_tile_mat('bf9_mb2', hx(C['mb2_floor_bg']), hx(C['mb2_floor_fg']), size_ft=0.66, grout=hx(C['mb2_floor_grout']), rough=0.7)
-    T['floor_mb1'] = terrazzo_mat('bf9_mb1', hx(C['mb1_floor']), [hx(C['mb1_chip1']), hx(C['mb1_chip2']), hx(C['mb1_chip3'])], grout=hx(C['mb1_floor_grout']))
-    T['floor_t2'] = hex_tile_mat('bf9_t2', hx(C['t2_floor']), r_ft=0.38, grout=hx(C['t2_floor_grout']), color2=hx(C['t2_floor2']), mix2=0.15, rough=0.8)
+    def marble(key, b, v, g, tile=(1.97, 3.94), vw=0.05, ws=0.8, dist=6.0, gloss=0.22):
+        T.update(both(key, lambda ax: marble_floor_mat('bt10_' + key + '_' + ax, tile=tile, base=hx(b), vein=hx(v), gloss=gloss, grout=hx(g), axes=ax, vein_w=vw, wave_scale=ws, distortion=dist)))
+    marble('carrara', C['gf_marble'], C['gf_vein'], C['gf_mgrout'], vw=0.03, ws=0.9, dist=4.5)
+    marble('calacatta', C['mb2_marble'], C['mb2_vein'], C['mb2_mgrout'], vw=0.028, ws=0.5, dist=4.0)
+    marble('statuario', C['mb1_marble'], C['mb1_vein'], C['mb1_mgrout'], vw=0.035, ws=0.45, dist=5.0)
+    marble('crema', C['t2_marble'], C['t2_vein'], C['t2_mgrout'], vw=0.03, ws=0.7, dist=4.0, gloss=0.3)
+    T.update(both('subway_gf', lambda ax: glazed_tile_mat('bt10_subgf_' + ax, hx(C['gf_subway']), tile=(0.98, 0.25), jitter=0.03, rough=0.1, grout=hx(C['gf_sgrout']), axes=ax, brick=True)))
+    T.update(both('subway_t2', lambda ax: glazed_tile_mat('bt10_subt2_' + ax, hx(C['t2_subway']), tile=(0.98, 0.25), jitter=0.03, rough=0.1, grout=hx(C['t2_sgrout']), axes=ax, brick=True)))
+    # floors: matt (R10) marble-look
+    T['floor_gf'] = marble_floor_mat('bf10_gf', tile=(0.98, 0.98), base=hx(C['gf_floor1']), vein=hx(C['gf_vein']), base2=hx(C['gf_floor2']), vein2=hx(C['gf_floor2v']),
+                                     grout=hx(C['gf_fgrout']), gloss=0.45, diag=True, vein_w=0.035, wave_scale=1.6, distortion=4.5)
+    T['floor_mb2'] = marble_floor_mat('bf10_mb2', tile=(1.31, 1.31), base=hx(C['mb2_floor1']), vein=hx(C['mb2_vein']), base2=hx(C['mb2_floor2']), vein2=hx(C['mb2_floor2v']),
+                                      grout=hx(C['mb2_fgrout']), gloss=0.45, vein_w=0.03, wave_scale=1.2, distortion=4.0)
+    T['floor_mb1'] = marble_floor_mat('bf10_mb1', tile=(0.98, 0.98), base=hx(C['mb1_marble']), vein=hx(C['mb1_vein']), base2=hx(C['mb1_floor2']), vein2=hx(C['mb1_floor2v']),
+                                      grout=hx(C['mb1_fgrout']), gloss=0.45, diag=True, vein_w=0.035, wave_scale=1.4, distortion=4.5)
+    T['floor_t2'] = marble_floor_mat('bf10_t2', tile=(0.98, 0.98), base=hx(C['t2_floor1']), vein=hx(C['t2_vein']), base2=hx(C['t2_floor2']), vein2=hx(C['t2_floor2v']),
+                                     grout=hx(C['t2_fgrout']), gloss=0.45, diag=True, vein_w=0.035, wave_scale=1.4, distortion=4.0)
     for k in ('gf', 'mb1', 'mb2', 't2'):
-        T['paint_' + k + '_YZ'] = T['paint_' + k + '_XZ'] = mat('bt9_paint_' + k, hx(C[k + '_paint']), 0.85)
+        T['paint_' + k + '_YZ'] = T['paint_' + k + '_XZ'] = mat('bt10_paint_' + k, hx(C[k + '_paint']), 0.85)
+        T['top_' + k] = marble_floor_mat('bt10_top_' + k, tile=(6.0, 6.0), base=hx(C[k + '_top']), vein=hx(C[k + '_topv']), grout=hx(C[k + '_top']), gloss=0.12, joint_mm=0.0,
+                                         vein_w=0.05, wave_scale=0.9, distortion=6.0)
+    T['van_gf'] = mat('bt10_van_gf', hx(C['gf_vanity']), 0.4)
+    T['van_mb2'] = mat('bt10_van_mb2', hx(C['mb2_vanity']), 0.4)
     return T
 
 # Exact colours (sRGB hex) used in the model and printed in the colour schedule.
 BATH_COLOURS = dict(
-    gf_accent='#B8664A', gf_base='#DDCDB6', gf_grout='#D2C6B5', gf_floor='#D8C5AA', gf_floor2='#B8664A', gf_floor_grout='#BDB09E', gf_paint='#F2EBDF',
-    mb2_accent='#3D6685', mb2_base='#F2EFE8', mb2_grout='#DAD7D0', mb2_floor_bg='#EEE8DC', mb2_floor_fg='#2F5878', mb2_floor_grout='#D6D1C7', mb2_paint='#F4F2ED',
-    mb1_accent='#7F9C82', mb1_feature='#ECE8E1', mb1_vein='#A39D94', mb1_base='#D9D1C4', mb1_grout='#CFC8BC', mb1_floor='#E6E0D6', mb1_chip1='#7F9C82', mb1_chip2='#B98A6E', mb1_chip3='#8E8982', mb1_floor_grout='#D3CCC0', mb1_paint='#EFEBE4',
-    t2_accent='#3B3C3E', t2_grout_dark='#4A4B4D', t2_feature='#A87B55', t2_grout_wood='#7A5A40', t2_base='#D0CDC7', t2_grout='#BDBAB4',
-    t2_floor='#45474A', t2_floor2='#6E7073', t2_floor_grout='#A9A7A2', t2_paint='#EEEDEA')
+    # GF: Carrara + bottle green
+    gf_marble='#ECEBE7', gf_vein='#B4B5B3', gf_mgrout='#DEDDD9', gf_subway='#EFE9DD', gf_sgrout='#DCD5C8',
+    gf_floor1='#E9E8E4', gf_floor2='#2B2A2A', gf_floor2v='#CFCBC4', gf_fgrout='#BEBCB7',
+    gf_paint='#E2DACB', gf_vanity='#2F4A3D', gf_top='#ECEBE7', gf_topv='#B4B5B3',
+    # MB2: Calacatta + navy
+    mb2_marble='#F2EDE4', mb2_vein='#C8B596', mb2_mgrout='#E4DED3',
+    mb2_floor1='#F0EBE2', mb2_floor2='#8C9095', mb2_floor2v='#C9CCCE', mb2_fgrout='#C8C3BA',
+    mb2_paint='#D8DDDD', mb2_vanity='#27364A', mb2_top='#F2EDE4', mb2_topv='#C8B596',
+    # MB1: Statuario + walnut
+    mb1_marble='#EEEDEA', mb1_vein='#9C9995', mb1_mgrout='#DFDEDA', mb1_floor2='#3E4A40', mb1_floor2v='#8A978A', mb1_fgrout='#BFC0BA',
+    mb1_paint='#B9BDA8', mb1_top='#EEEDEA', mb1_topv='#9C9995',
+    # 2F: travertine + crema/emperador + oak
+    t2_marble='#E5D8C3', t2_vein='#CCB898', t2_mgrout='#CDBDA2', t2_subway='#EEE5D3', t2_sgrout='#D9CDB8',
+    t2_floor1='#E5D8C3', t2_floor2='#6E5444', t2_floor2v='#9A806C', t2_fgrout='#B8A88F',
+    t2_paint='#D6D2BC', t2_top='#E9DFCD', t2_topv='#C2AE8E')
 
-# Per-toilet design (round 9). accent = the whole shower enclosure, tiled floor to ceiling; feature = the vanity wall
-# (to 7 ft); base = the other walls (to 7 ft, paint above); floor = patterned floor of that toilet.
+# Per-toilet design. accent = the whole shower enclosure, marble floor to ceiling; base = wainscot on the other walls
+# (to 4 ft, marble dado rail, paint above); floor = that toilet's floor.
 BATH_SCHEMES = {
-    'gf':  dict(base='sand', accent='terracotta', feature='terracotta', van='oak', top='quartz', mirror='round', floor='floor_gf', towel='#7E8C6A'),
-    'mb2': dict(base='subway', accent='indigo', feature='subway', van='oak', top='quartz', mirror='round', floor='floor_mb2', towel='#E9E3D6'),
-    'mb1': dict(base='greige', accent='sage', feature='statuario', van='walnut', top='quartz', mirror='round', floor='floor_mb1', towel='#C9A88A'),
-    't2':  dict(base='concrete', accent='charcoal', feature='woodlook', van='oak', top='quartz', mirror='round', floor='floor_t2', towel='#D8D2C6'),
+    'gf':  dict(base='subway_gf', accent='carrara', rail='carrara', van='van_gf', top='top_gf', floor='floor_gf', towel='#F1EEE7'),
+    'mb2': dict(base='calacatta', accent='calacatta', rail='calacatta', van='van_mb2', top='top_mb2', floor='floor_mb2', towel='#F1EEE7'),
+    'mb1': dict(base='statuario', accent='statuario', rail='statuario', van='walnut', top='top_mb1', floor='floor_mb1', towel='#E9E1D3'),
+    't2':  dict(base='subway_t2', accent='crema', rail='crema', van='oak', top='top_t2', floor='floor_t2', towel='#F1EEE7'),
 }
+WAINSCOT_FT = 4.0
 
 def bath_floor_m(scheme):
     return bath_mats()['floor_' + scheme]
 
 def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=False, heater=None, scheme='mb1', wc_v=None, glass=None, rain=None,
-                      niche=None, rail=None, towel_at=None, hooks=None, zone=None, fit=None, openings=()):
+                      niche=None, rail=None, towel_at=None, hooks=None, zone=None, fit=None, openings=(), towel_bar=None):
     """Round 9 toilets. zone = shower enclosure (ua, ub, va, vb) in plan feet: every wall inside it is tiled floor to
     ceiling in the accent tile; the vanity wall gets the feature tile and the rest the base tile to 7 ft (paint above).
     fit = (u, v, facing, niche_w_ft): wall the mixer, hand-shower rail and two-shelf niche go on.
     hooks = (u, v, facing[, 'glass']): towel rail + clothes hooks INSIDE the enclosure on the wall (or fixed glass)
     opposite the shower. openings = [(wall_index, a0, a1, z0_ft, z1_ft)] cut out of the tiling (windows / vents)."""
-    M = F.P(); z = FLOOR_Z[fl]; tile_h = 7.0 * FT; top_h = CEIL - 0.005
+    M = F.P(); z = FLOOR_Z[fl]; tile_h = WAINSCOT_FT * FT; top_h = CEIL - 0.005
     T = bath_mats(); S = BATH_SCHEMES[scheme]
     t = 0.03
     za, zb_, zva, zvb = zone
@@ -977,7 +992,6 @@ def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=F
 
     def key_of(i, a, b):
         if in_zone(i, a, b): return S['accent']
-        if i == bwall: return S['feature']
         return S['base']
 
     def wm_key(key, i): return T[key + ('_YZ' if i in (0, 1) else '_XZ')]
@@ -1015,8 +1029,9 @@ def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=F
             draw(i, s0, s1, z, z + (top_h if full else tile_h), wm_key(k, i))
             if not full:
                 draw(i, s0, s1, z + tile_h, z + CEIL, T['paint_' + scheme + ('_YZ' if i in (0, 1) else '_XZ')], off=0.006, name='bpaint')
-                # slim brass tile trim at 7 ft
-                draw(i, s0, s1, z + tile_h - 0.012, z + tile_h, M['brass'], off=t + 0.012, name='btrim')
+                # marble dado rail capping the wainscot
+                draw(i, s0, s1, z + tile_h - 0.01, z + tile_h + 0.05, wm_key(S['rail'], i), off=t + 0.018, name='bdado')
+                draw(i, s0, s1, z + tile_h + 0.05, z + tile_h + 0.058, wm_key(S['rail'], i), off=t + 0.008, name='bdado2')
     # WC (wall-hung) — wc=(ua, ub, facing)
     ua, ub, fac = wc
     if fac == '+v':
@@ -1049,7 +1064,7 @@ def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=F
         bp = group('basin', u1 - 0.03, (ba + bb) / 2, z, '-u')
     wid = (bb - ba) * FT
     dep = 0.50 if vanity else 0.45
-    vb = M[S['van']]; vt = M[S['top']]
+    vb = T[S['van']] if S['van'] in T else M[S['van']]; vt = T[S['top']]
     bx_ = -wid / 4 + 0.05 if vanity else 0.0
     F.B(bp, 'van', -wid / 2, wid / 2, -dep, 0.0, 0.36, 0.80, vb, 0.004, 2)
     F.B(bp, 'van_top', -wid / 2 - 0.01, wid / 2 + 0.01, -dep - 0.02, 0.0, 0.80, 0.83, vt, 0.003, 2)
@@ -1062,13 +1077,27 @@ def bathroom_fixtures(u0, u1, v0, v1, fl, wc, basin, shower, bath_wall, vanity=F
     F.vessel_basin(bp, bx_, -0.27, 0.83, w=0.48, d=0.36)
     F.basin_mixer(bp, bx_, -0.045, 0.83, tall=True)
     mir = mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0)
-    o = F.C(bp, 'mirror', 0.33, 0.02, bx_, -0.02, 1.0, mir, verts=64, rot=(math.radians(90), 0, 0)); o.location = (bx_, -0.04, 1.58); o.scale = (1, 1.25, 1)
-    o2 = F.C(bp, 'mirror_frame', 0.35, 0.015, bx_, -0.02, 1.0, M['brass'], verts=64, rot=(math.radians(90), 0, 0)); o2.location = (bx_, -0.03, 1.58); o2.scale = (1, 1.25, 1)
-    # hand towel ring beside the basin (the bath towels hang inside the shower)
-    rx = wid / 2 + 0.16
-    F.C(bp, 'ring_rose', 0.025, 0.02, rx, -0.01, 1.0, M['brass'], verts=24, rot=(math.radians(90), 0, 0)).location = (rx, -0.01, 1.14)
-    o = F.C(bp, 'ring', 0.09, 0.012, rx, -0.04, 1.0, M['brass'], verts=32, rot=(math.radians(90), 0, 0)); o.location = (rx, -0.045, 1.05)
-    F.B(bp, 'ring_towel', rx - 0.11, rx + 0.11, -0.07, -0.03, 0.70, 1.02, F.towel_mat('towel_' + scheme + '_h', hx(S['towel'])), 0.02, 3)
+    # portrait mirror in a slim aged-brass frame, a linen-shade sconce either side
+    mw, mh, mz = 0.50, 0.76, 1.58
+    F.B(bp, 'mirror_frame', bx_ - mw / 2 - 0.025, bx_ + mw / 2 + 0.025, -0.035, -0.005, mz - mh / 2 - 0.025, mz + mh / 2 + 0.025, M['brass'], 0.004, 2)
+    F.B(bp, 'mirror', bx_ - mw / 2, bx_ + mw / 2, -0.04, -0.03, mz - mh / 2, mz + mh / 2, mir)
+    for sx in (-1, 1):
+        g = bpy.data.objects.new('sconce_b', None); g.parent = bp; g.location = (bx_ + sx * (mw / 2 + 0.13), 0.0, 1.72); bpy.context.collection.objects.link(g)
+        F.sconce(g, on=0.7)
+    # hand-towel bar beside the basin (the bath towel hangs inside the shower)
+    tb = towel_bar
+    if tb:
+        tp = group('towelbar', tb[0], tb[1], z, tb[2])
+        tm = F.towel_mat('towel10_' + scheme + '_h', hx(S['towel']))
+        hem = F.towel_mat('towel10_' + scheme + '_hh', tuple(c * 0.8 for c in hx(S['towel'])))
+        for e in (-0.22, 0.22):
+            o = F.C(tp, 'tb_post', 0.011, 0.065, e, -0.033, 0.0, M['brass'], verts=16, rot=(math.radians(90), 0, 0)); o.location = (e, -0.033, 1.10)
+            F.C(tp, 'tb_rose', 0.022, 0.008, e, 0, 0.0, M['brass'], verts=20, rot=(math.radians(90), 0, 0)).location = (e, -0.004, 1.10)
+        F.tube(tp, 'tb_bar', [(-0.23, -0.065, 1.10), (0.23, -0.065, 1.10)], 0.010, M['brass'], seg=16)
+        F.C(tp, 'tb_roll', 0.022, 0.30, 0, 0, 0.0, tm, verts=16, rot=(0, math.radians(90), 0)).location = (0, -0.065, 1.105)
+        F.B(tp, 'tb_front', -0.15, 0.15, -0.09, -0.066, 0.78, 1.105, tm, 0.01, 3)
+        F.B(tp, 'tb_back', -0.15, 0.15, -0.064, -0.042, 0.86, 1.105, tm, 0.01, 3)
+        F.B(tp, 'tb_hem', -0.151, 0.151, -0.092, -0.068, 0.81, 0.83, hem, 0.004, 2)
     # shower enclosure: glass, ceiling-mounted rain shower, wall mixer + rail + two-shelf niche, linear drain
     if shower:
         sa, sb, _ = shower

@@ -108,26 +108,26 @@ def _x(grp, item, pick, spec, url='', note=''):
     return dict(v='x', grp=grp, item=item, pick=pick, spec=spec, url=url, note=note)
 _N = 'Take the colour schedule printout to the dealer and match the tile to the hex swatch under daylight'
 FIN_TILES = [
-    _x(T, 'GF toilet: shower walls floor to ceiling + vanity wall', 'Terracotta zellige-look glazed wall tile, 65x200 mm (or 75x300 subway), gloss', 'Terracotta #B8664A, stacked vertically, grout #D2C6B5', 'https://www.orientbell.com/tiles/terracotta-tiles', _N),
-    _x(T, 'GF toilet: other walls to 7 ft', 'Satin ceramic wall tile, plain sand', 'Sand #DDCDB6, 300x600 mm, laid horizontally', '', _N),
-    _x(T, 'GF toilet: floor', 'Matt anti-skid hexagon porcelain, 200 mm, two colours mixed', 'Sand #D8C5AA (70%) + terracotta #B8664A (30%), grout #BDB09E', '', _N),
-    _x(T, 'Master Bedroom 2 toilet: shower walls floor to ceiling', 'Indigo zellige-look glazed square tile, 100x100 mm, gloss', 'Indigo blue #3D6685, grout #DAD7D0', 'https://www.orientbell.com/navy-blue-gloss-cloudy-subway', 'The linked Navy Blue Cloudy Subway (75x300) is the nearest stocked tile if 100x100 squares are not available. ' + _N),
-    _x(T, 'Master Bedroom 2 toilet: other walls to 7 ft', 'White gloss subway, 75x300 mm', 'White #F2EFE8 in brick bond, grout #DAD7D0', 'https://www.orientbell.com/white-gloss-cloudy-subway'),
-    _x(T, 'Master Bedroom 2 toilet: floor', 'Matt anti-skid cement-look patterned tile, 200x200 mm', 'Ivory #EEE8DC ground, blue #2F5878 rosette pattern, grout #D6D1C7', '', _N),
-    _x(T, 'Master Bedroom 1 toilet: shower walls floor to ceiling', 'Sage fluted / ridged glazed tile, 100x300 mm', 'Sage #7F9C82, grout #CFC8BC', 'https://www.orientbell.com/light-green-gloss-arch-subway'),
-    _x(T, 'Master Bedroom 1 toilet: vanity wall to 7 ft', 'Statuario marble-look glossy GVT, 600x1200 mm', 'White #ECE8E1 with soft grey veins #A39D94', '', _N),
-    _x(T, 'Master Bedroom 1 toilet: other walls to 7 ft', 'Satin ceramic wall tile, warm greige', 'Greige #D9D1C4, 300x600 mm', '', _N),
-    _x(T, 'Master Bedroom 1 toilet: floor', 'Matt anti-skid terrazzo-look porcelain, 600x600 mm', 'Light #E6E0D6 base with sage, clay and grey chips, grout #D3CCC0', '', _N),
-    _x(T, '2F toilet: shower walls floor to ceiling', 'Charcoal matt GVT, 600x1200 mm', 'Charcoal #3B3C3E, grout #4A4B4D', 'https://www.orientbell.com/dgvt-sand-charcoal-grey'),
-    _x(T, '2F toilet: vanity wall to 7 ft', 'Oak wood-look porcelain plank, 200x1200 mm', 'Mid oak (average #9E764B), planks vertical in brick bond', '', _N),
-    _x(T, '2F toilet: other walls to 7 ft', 'Light concrete-look matt, 600x1200 mm', 'Light grey #D0CDC7, grout #BDBAB4', '', _N),
-    _x(T, '2F toilet: floor', 'Matt anti-skid hexagon porcelain, 200 mm', 'Charcoal #45474A with some #6E7073, light grout #A9A7A2', '', _N),
+    _x(T, 'GF toilet: shower walls floor to ceiling', 'Carrara marble-look porcelain, 600x1200 mm, honed/satin', 'White #ECEBE7 with soft grey veins #B4B5B3, grout #DEDDD9, veins book-matched', '', _N),
+    _x(T, 'GF toilet: wainscot to 4 ft', 'Bevelled gloss subway, 75x300 mm', 'Ivory #EFE9DD in brick bond, grout #DCD5C8', 'https://www.orientbell.com/white-gloss-cloudy-subway', 'Ask for the ivory / cream colour of the series. ' + _N),
+    _x(T, 'GF toilet: floor', 'Matt R10 marble-look porcelain, 300x300 mm, two colours', 'Carrara #E9E8E4 + Nero Marquina #2B2A2A in a chequerboard on the diagonal, grout #BEBCB7', '', _N),
+    _x(T, 'Master Bedroom 2 toilet: shower walls + wainscot to 4 ft', 'Calacatta marble-look porcelain, 600x1200 mm, honed/satin', 'Warm white #F2EDE4 with gold-beige veins #C8B596, grout #E4DED3', '', _N),
+    _x(T, 'Master Bedroom 2 toilet: floor', 'Matt R10 marble-look porcelain, 400x400 mm, two colours', 'Calacatta #F0EBE2 + Bardiglio grey #8C9095 in a straight chequerboard, grout #C8C3BA', '', _N),
+    _x(T, 'Master Bedroom 1 toilet: shower walls + wainscot to 4 ft', 'Statuario marble-look porcelain, 600x1200 mm, honed/satin', 'White #EEEDEA with grey veins #9C9995, grout #DFDEDA', '', _N),
+    _x(T, 'Master Bedroom 1 toilet: floor', 'Matt R10 marble-look porcelain, 300x300 mm, two colours', 'Statuario #EEEDEA + Verde green #3E4A40 in a chequerboard on the diagonal, grout #BFC0BA', '', _N),
+    _x(T, '2F toilet: shower walls floor to ceiling', 'Crema marble-look porcelain, 600x1200 mm, honed/satin', 'Warm cream #E5D8C3 with beige veins #CCB898, grout #CDBDA2', '', _N),
+    _x(T, '2F toilet: wainscot to 4 ft', 'Bevelled gloss subway, 75x300 mm', 'Ivory #EEE5D3 in brick bond, grout #D9CDB8', 'https://www.orientbell.com/white-gloss-cloudy-subway', 'Ask for the ivory / cream colour of the series. ' + _N),
+    _x(T, '2F toilet: floor', 'Matt R10 marble-look porcelain, 300x300 mm, two colours', 'Crema #E5D8C3 + Emperador brown #6E5444 in a chequerboard on the diagonal, grout #B8A88F', '', _N),
+    _x(T, 'All toilets: dado rail on the wainscot', '60 mm marble-look porcelain bullnose moulding (chair rail)', 'In the shower marble of each toilet, ~60 rft, mitred at corners', '', _N),
     _x(T, 'Kitchen dado (both counters)', 'Gloss subway, 75x300 mm', 'Light warm grey #DDD8CF in brick bond, grout #CFCAC1', 'https://www.orientbell.com/white-gloss-cloudy-subway', 'Ask for the light grey/greige colour in the same series. ' + _N),
 ]
 FIN_BATH = [
     _x('Bathroom fittings', 'Towel rail inside the shower (x4)', '600 mm brushed-gold towel rail; through-glass version for the Master Bedroom 2 and 2F glass panels', 'Brushed gold, fixed at 4 ft', ''),
     _x('Bathroom fittings', 'Clothes hooks inside the shower (3 per toilet)', 'Brushed-gold single hooks (through-glass in Master Bedroom 2 and 2F)', 'Fixed at 5\'5"', ''),
     _x('Bathroom fittings', 'Overhead shower 300 mm, ceiling arm', 'Round 300 mm overhead shower with a ceiling-mounted arm, Gold Matt PVD (Jaquar Kubix Prime set)', 'Brushed gold', 'https://www.jaquar.com/'),
+    _x('Bathroom fittings', 'Hand-towel bar beside the basin (x4)', '450 mm brushed-gold towel bar', 'Fixed at 3\'7"', 'https://global.jaquar.com/en/towel-rail-gold-bright-pvd-5'),
+    _x('Bathroom fittings', 'Toilet mirror (x4)', 'Portrait mirror about 50x76 cm in a slim brushed-brass metal frame', 'Centred over the basin, middle at 5\'2"', ''),
+    _x('Bathroom fittings', 'Wall sconces beside the mirror (x8)', 'Brass wall sconce with a linen / fabric shade, damp-rated, warm 2700 K', 'Either side of the mirror at 5\'8"', ''),
     _x('Bathroom fittings', 'Linear shower drain (x4)', '600 mm stainless linear drain, brushed-gold grate', 'Brushed gold', ''),
 ]
 

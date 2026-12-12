@@ -27,18 +27,19 @@ W = 'Whole house'
 CP = 'Jaquar single-lever set in brushed gold: concealed diverter + shower mixer, hand shower on a slide rail, ceiling-mounted 300 mm overhead shower, tall basin mixer, health faucet. The concealed body and the ceiling shower arm go in while the builder is on site (before tiling)'
 take('B', W, 'Floor tile upgrade', 1, spec='Kajaria/Somany 600x1200 satin marble-look GVT, warm ivory (see the colour schedule); you pay the difference over the builder basic 2x2')
 take('F', W, 'Granite stair treads upgrade', 1)
-new(W, 'Patterned anti-skid toilet floors', 'Matt R11 in all four toilets: 200 mm hexagons in sand + terracotta (GF), 200x200 blue-and-white cement-look pattern (Master Bedroom 2), 600x600 light terrazzo-look (Master Bedroom 1), 200 mm charcoal hexagons (2F); ~172 sq ft incl. wastage, extra over the builder tile and laying', 172, 'sq ft', 120, 'est', 1)
-new(W, 'Shower enclosure + feature tiles (toilets)', 'Every wall inside the shower tiled FLOOR TO CEILING: terracotta zellige-look 65x200 (GF), indigo zellige-look 100x100 (Master Bedroom 2), sage fluted 100x300 (Master Bedroom 1), charcoal matt 600x1200 (2F). Vanity wall to 7 ft: terracotta (GF), statuario-look 600x1200 (Master Bedroom 1), oak-look 200x1200 planks (2F); ~410 sq ft, extra over the builder tile', 410, 'sq ft', 120, 'est', 1)
-take('B', W, 'Stone-look base wall tiles (toilets)', 1, item='Base wall tiles (toilets)', spec='The other walls to 7 ft, paint above: sand 300x600 satin (GF), white gloss subway 75x300 in brick bond (Master Bedroom 2), warm greige 300x600 satin (Master Bedroom 1), light concrete-look 600x1200 (2F); small extra over the builder tile')
+new(W, 'Marble-look toilet floors', 'Matt R10 marble-look porcelain: 300x300 Carrara + Nero Marquina chequerboard laid diagonally (GF), 400x400 Calacatta + Bardiglio grey chequerboard laid straight (Master Bedroom 2), 300x300 Statuario + Verde green chequerboard laid diagonally (Master Bedroom 1), 300x300 Crema + Emperador chequerboard laid diagonally (2F); ~172 sq ft incl. wastage, extra over the builder tile and laying', 172, 'sq ft', 120, 'est', 1)
+new(W, 'Marble-look shower walls, floor to ceiling', 'Every wall inside the shower in 600x1200 honed marble-look porcelain from floor to ceiling, veins book-matched where two slabs meet: Carrara (GF), Calacatta (Master Bedroom 2), Statuario (Master Bedroom 1), Crema (2F); niche lined in the same tile; ~320 sq ft, extra over the builder tile', 320, 'sq ft', 120, 'est', 1)
+take('B', W, 'Stone-look base wall tiles (toilets)', 1, item='Wainscot to 4 ft (toilets)', spec='The walls outside the shower tiled to 4 ft only, paint above: ivory bevelled subway 75x300 in brick bond (GF and 2F), the shower marble in 600x1200 (Master Bedroom 2 and 1); ~230 sq ft, capped by the dado rail below; extra over the builder tile', qty=230, unit='sq ft', rate=60)
+new(W, 'Marble-look dado rail (toilets)', '60 mm bullnose moulding in the shower marble, capping the 4 ft wainscot in all four toilets, mitred at corners; ~60 rft', 60, 'rft', 250, 'est', 1)
 take('B', W, 'Stair railing + stair-well guards', 1, spec='Teak-finish wooden handrail and newel posts on the builder MS balusters (re-spaced to 4" gaps, painted champagne gold), 1 m guards round the stair well on 1F and 2F; difference over the builder railing')
 take('F', W, 'Door frames + architraves', 1)
-new(W, 'Electrical points during construction', 'Light-point layout for the false ceilings and coves; AC points + copper pre-piping for the 3 later ACs; geyser 16 A points; exhaust-fan points in all 4 toilets, with the toilet ventilators ordered with a 150 mm fan cut-out; LED feeds for the shower niches, vanity glow and kitchen under-cabinet strips; kitchen points along the full counter (microwave at the end, RO, chimney with its duct hole through the outer wall); chandelier hook + ceiling box in the void; TV conduit; data point in the office and at the Master Bedroom 1 desk; EV charging point in the parking; weatherproof sockets + light points on the terrace and for the pooja cabin; dishwasher socket in the backyard', 1, 'lot', 28000, 'est', 1)
+new(W, 'Electrical points during construction', 'Light-point layout for the false ceilings and coves; AC points + copper pre-piping for the 3 later ACs; geyser 16 A points; exhaust-fan points in all 4 toilets and two sconce points either side of each toilet mirror at 5\'8", with the toilet ventilators ordered with a 150 mm fan cut-out; LED feeds for the shower niches, vanity glow and kitchen under-cabinet strips; kitchen points along the full counter (microwave at the end, RO, chimney with its duct hole through the outer wall); chandelier hook + ceiling box in the void; TV conduit; data point in the office and at the Master Bedroom 1 desk; EV charging point in the parking; weatherproof sockets + light points on the terrace and for the pooja cabin; dishwasher socket in the backyard', 1, 'lot', 28000, 'est', 1)
 new(W, 'Plumbing points during construction', 'Concealed cistern frames for the wall-hung WCs; shower mixers at the new positions (GF and Master Bedroom 1 on the short end wall of the shower); health-faucet points; geyser inlet/outlet x4; hand-wash supply + waste on the dining face of the kitchen wall; kitchen sink in the corner; RO inlet; washing machine inlet + drain; wet-kitchen sink + dishwasher in the backyard; down-pipe for the backyard roof', 1, 'lot', 12000, 'est', 1)
 new(W, 'Wall-hung WCs + concealed cisterns', 'Wall-hung WC with soft-close seat + in-wall cistern frame and dual-flush plate in all four toilets, extra over the builder floor-mounted WC. The frame goes in before the wall is closed and tiled: decide before tiling (keeping the builder WC saves this line)', 4, 'no', 16000, 'est', 1)
 new(W, 'Linear shower drains + floor slope', '600 mm stainless linear drain (brushed-gold grate) along the mixer wall of each shower; the builder slopes the shower floor to it before tiling', 4, 'no', 3500, 'est', 1)
 take('B', W, 'Inverter wiring + trolley', 1)
 new(W, 'Two-shelf shower niches', 'Built by the tiler on the mixer wall of each shower, lined in the shower tile: 1\'5" (GF), 1\'7" (Master Bedroom 2), 2\'0" (Master Bedroom 1), 1\'6" (2F) wide, two quartz shelves (shampoo, conditioner, body wash; soap and loofah above), LED strip, brass edge', 4, 'no', 4000, 'est', 1)
-new(W, 'Towel rails + clothes hooks inside every shower', 'Inside the shower, opposite the mixer: 60 cm brushed-gold towel rail at 4 ft + 3 hooks at 5\'5". GF and Master Bedroom 1: on the end wall at the entry end of the shower (3\'5" and 4\'9" from the overhead shower). Master Bedroom 2 and 2F: through-bolted on the inside of the fixed glass panel (the holes are drilled before the glass is toughened, so order them with the glass)', 4, 'set', 4000, 'est', 2)
+new(W, 'Towel rails: inside every shower + beside every basin', 'Inside the shower, opposite the mixer: 60 cm aged-brass towel rail at 4 ft + 3 clothes hooks at 5\'5". GF and Master Bedroom 1: on the end wall at the entry end of the shower. Master Bedroom 2 and 2F: through-bolted on the inside of the fixed glass panel (holes drilled before the glass is toughened, so order them with the glass). Beside every basin: a 45 cm towel bar at 3\'7" for the hand towel', 4, 'set', 5500, 'est', 2)
 new(W, 'Exhaust fans (toilets)', '150 mm exhaust fan in the ventilator cut-out of each toilet (the cut-out is ordered in phase 1)', 4, 'no', 1800, 'est', 2)
 new(W, 'False ceilings with cove lighting', 'Gypsum peripheral drop + warm LED cove: living, guest room, both master bedrooms, office (prices from the full list)', 1, 'lot', 19180 + 17220 + 18760 + 28000 + 17920, 'rate', 2,
     'https://aecord.com/blog/gypsum-false-ceiling-cost-per-sq-ft-india-2026')
@@ -108,8 +109,8 @@ new(GB, 'Roman blind', 'Inside the window reveal (no curtains over the seat)', 1
 
 T0 = 'Guest toilet (GF)'
 take('B', T0, 'Fixed glass shower panel', 2)
-take('B', T0, 'Wall-hung vanity 2 ft + basin', 2)
-take('B', T0, 'Mirror + accessories', 2, spec='Round brass mirror, towel ring by the basin, paper holder')
+take('B', T0, 'Wall-hung vanity 2 ft + basin', 2, item='Painted vanity 2 ft + marble top + basin', spec='Wall-hung shaker vanity painted bottle green (see the colour schedule), Carrara-look top, vessel basin', rate=14000)
+take('B', T0, 'Mirror + accessories', 2, item='Framed mirror + 2 sconces + accessories', spec='Portrait mirror in a slim aged-brass frame, two linen-shade wall sconces either side (points in phase 1), paper holder', rate=9000)
 take('F', T0, 'Storage geyser 25 L', 2)
 take('F', T0, 'CP fitting upgrade', 1, spec=CP)
 
@@ -126,8 +127,8 @@ new(PB, 'Roman blind', 'Inside the window reveal', 1, 'window', 5000, 'est', 2)
 
 T1 = 'Master Bedroom 2 toilet (1F)'
 take('B', T1, 'Fixed glass shower panel', 2, spec='8 mm toughened, ~15 sq ft, ordered with 5 holes for the towel rail and hooks inside the shower')
-take('B', T1, 'Wall-hung vanity 2 ft + basin', 2)
-take('B', T1, 'Grab bars + mirror + accessories', 2, spec='Grab bar beside the WC and in the shower, round brass mirror, towel ring, paper holder')
+take('B', T1, 'Wall-hung vanity 2 ft + basin', 2, item='Painted vanity 2 ft + marble top + basin', spec='Wall-hung shaker vanity painted navy (see the colour schedule), Calacatta-look top, vessel basin', rate=14000)
+take('B', T1, 'Grab bars + mirror + accessories', 2, item='Grab bars + framed mirror + 2 sconces', spec='Grab bar beside the WC and in the shower, portrait mirror in a slim aged-brass frame, two linen-shade sconces (points in phase 1), paper holder', rate=11000)
 take('F', T1, 'Storage geyser 25 L', 2)
 take('F', T1, 'CP fitting upgrade', 1, spec=CP)
 
@@ -144,8 +145,8 @@ take('B', MB, 'Curtains', 2)
 
 T2 = 'Master Bedroom 1 toilet (1F)'
 take('B', T2, 'Fixed glass shower panel', 2)
-take('B', T2, 'Vanity', 2)
-take('B', T2, 'Mirror + accessories', 2, spec='Round brass mirror, towel ring by the basin, paper holder')
+take('B', T2, 'Vanity', 2, spec='Wall-hung 2\'8" walnut vanity, Statuario-look top, vessel basin')
+take('B', T2, 'Mirror + accessories', 2, item='Framed mirror + 2 sconces + accessories', spec='Portrait mirror in a slim aged-brass frame, two linen-shade wall sconces either side (points in phase 1), paper holder', rate=9000)
 take('F', T2, 'Storage geyser 25 L', 2)
 take('F', T2, 'CP fitting upgrade', 1, spec=CP)
 
@@ -164,8 +165,8 @@ take('B', OF, 'Yoga mat', 3)
 
 T3 = 'Toilet (2F)'
 take('B', T3, 'Fixed glass shower panel', 2, spec='8 mm toughened, ~15 sq ft, ordered with 5 holes for the towel rail and hooks inside the shower')
-take('B', T3, 'Wall-hung vanity 2 ft + basin', 2)
-take('B', T3, 'Mirror + accessories', 2, spec='Round brass mirror, towel ring by the basin, paper holder')
+take('B', T3, 'Wall-hung vanity 2 ft + basin', 2, spec='Wall-hung light-oak vanity, Crema marble-look top, vessel basin', rate=11000)
+take('B', T3, 'Mirror + accessories', 2, item='Framed mirror + 2 sconces + accessories', spec='Portrait mirror in a slim aged-brass frame, two linen-shade wall sconces either side (points in phase 1), paper holder', rate=9000)
 take('F', T3, 'Storage geyser 25 L', 2)
 new(T3, 'CP fitting upgrade', CP, 1, 'set', 12000, 'est', 1)
 

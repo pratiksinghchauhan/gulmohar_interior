@@ -192,7 +192,8 @@ def emit_mat(name, color=(1, 0.85, 0.65), strength=10.0):
     return m
 
 def marble_floor_mat(name='floor_marble', tile=(2.0, 4.0), base=(0.93, 0.90, 0.85), vein=(0.62, 0.58, 0.53),
-                     grout=(0.80, 0.77, 0.72), gloss=0.18, joint_mm=2.0, rot90=False, axes='XY', vein_w=0.10, wave_scale=0.55, distortion=9.0):
+                     grout=(0.80, 0.77, 0.72), gloss=0.18, joint_mm=2.0, rot90=False, axes='XY', vein_w=0.10, wave_scale=0.55, distortion=9.0,
+                     base2=None, vein2=None, diag=False):
     """Large-format marble-look porcelain: per-tile random vein offset, fine grout joints.
     tile = (along v/X, along u/Y) in feet."""
     if name in _mats: return _mats[name]
@@ -209,10 +210,14 @@ def marble_floor_mat(name='floor_marble', tile=(2.0, 4.0), base=(0.93, 0.90, 0.8
             if isinstance(val, (int, float)): n.inputs[i].default_value = val
             else: links.new(val, n.inputs[i])
         return n.outputs[0]
-    ix = math('FLOOR', math('DIVIDE', sep.outputs[axes[0]], tx))
-    iy = math('FLOOR', math('DIVIDE', sep.outputs[axes[1]], ty))
-    fx = math('SUBTRACT', math('DIVIDE', sep.outputs[axes[0]], tx), ix)   # 0..1 within tile
-    fy = math('SUBTRACT', math('DIVIDE', sep.outputs[axes[1]], ty), iy)
+    A0, A1 = sep.outputs[axes[0]], sep.outputs[axes[1]]
+    if diag:   # tiles laid at 45 degrees
+        r2 = 0.70710678
+        A0, A1 = math('MULTIPLY', math('ADD', A0, A1), r2), math('MULTIPLY', math('SUBTRACT', A0, A1), r2)
+    ix = math('FLOOR', math('DIVIDE', A0, tx))
+    iy = math('FLOOR', math('DIVIDE', A1, ty))
+    fx = math('SUBTRACT', math('DIVIDE', A0, tx), ix)   # 0..1 within tile
+    fy = math('SUBTRACT', math('DIVIDE', A1, ty), iy)
     comb = nodes.new('ShaderNodeCombineXYZ'); links.new(ix, comb.inputs[0]); links.new(iy, comb.inputs[1])
     wn = nodes.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '3D'; links.new(comb.outputs[0], wn.inputs['Vector'])
     # random offset for vein pattern per tile
@@ -229,12 +234,22 @@ def marble_floor_mat(name='floor_marble', tile=(2.0, 4.0), base=(0.93, 0.90, 0.8
     ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (*vein, 1)
     ramp.color_ramp.elements[1].position = vein_w; ramp.color_ramp.elements[1].color = (*base, 1)
     links.new(wave.outputs['Fac'], ramp.inputs['Fac'])
+    col_out = ramp.outputs['Color']
+    if base2 is not None:   # chequerboard of two marbles
+        ramp2 = nodes.new('ShaderNodeValToRGB')
+        ramp2.color_ramp.elements[0].position = 0.0; ramp2.color_ramp.elements[0].color = (*(vein2 or base2), 1)
+        ramp2.color_ramp.elements[1].position = vein_w; ramp2.color_ramp.elements[1].color = (*base2, 1)
+        links.new(wave.outputs['Fac'], ramp2.inputs['Fac'])
+        par = math('FLOORED_MODULO', math('ADD', ix, iy), 2.0)
+        chk = nodes.new('ShaderNodeMix'); chk.data_type = 'RGBA'
+        links.new(par, chk.inputs['Factor']); links.new(ramp.outputs['Color'], chk.inputs[6]); links.new(ramp2.outputs['Color'], chk.inputs[7])
+        col_out = chk.outputs[2]
     # cloudy secondary variation
     nz = nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.5; nz.inputs['Detail'].default_value = 4
     links.new(vadd.outputs[0], nz.inputs['Vector'])
     cl = nodes.new('ShaderNodeMix'); cl.data_type = 'RGBA'; cl.blend_type = 'MULTIPLY'
     fac = math('MULTIPLY', nz.outputs['Fac'], 0.10)
-    links.new(fac, cl.inputs['Factor']); links.new(ramp.outputs['Color'], cl.inputs[6]); cl.inputs[7].default_value = (0.86, 0.82, 0.76, 1)
+    links.new(fac, cl.inputs['Factor']); links.new(col_out, cl.inputs[6]); cl.inputs[7].default_value = (0.86, 0.82, 0.76, 1)
     # grout mask
     jx = joint_mm / 1000 / tx; jy = joint_mm / 1000 / ty
     gx = math('LESS_THAN', fx, jx); gy = math('LESS_THAN', fy, jy)

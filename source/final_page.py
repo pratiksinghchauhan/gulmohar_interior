@@ -12,18 +12,18 @@ FIN_NB = {
   'kitchen': 'Two parallel counters. Hob and chimney on the south wall with the fridge at the end. Opposite, one continuous counter runs from the window to the kitchen wall: sink in the corner under the window, microwave at the far end, base units below and wall units with a loft above.',
   'backyard': 'The whole yard under a double-layer polycarbonate roof, paved. Utensil sink on a granite ledge; a dishwasher point for later.',
   'understair': 'A deep pull-out under the first flight, the inverter bay under the landing, the laundry shelf by the toilet.',
-  'gbath': 'Ground-floor toilet in terracotta and sand: the shower is tiled floor to ceiling in terracotta zellige-look tile, with the mixer, hand shower and two-shelf niche on the end wall and the towel rail and hooks on the wall opposite. Sand and terracotta hexagon floor.',
+  'gbath': 'Ground-floor toilet in Carrara and bottle green: Carrara-look marble floor to ceiling in the shower, ivory bevelled subway to 4 ft with a marble dado rail and warm putty paint above, a black-and-white marble chequerboard floor laid on the diagonal. Bottle-green painted vanity with a marble top, brass-framed mirror between two sconces, a towel bar beside the basin; towel rail and hooks inside the shower, opposite the mixer.',
   'guest': 'King storage bed, head east. 6\'10" wardrobe with a loft and a full-length mirror door. The window seat sits in a 15" box-bay: 24" deep, nothing below it, nothing on the room floor.',
   'lounge': 'The landing at the glass railing over the dining void; kept clear as a passage.',
   'parents': 'King storage bed, head east. The window seat is in a 15" box-bay, the same as the guest room: 24" deep, nothing below it.',
   'pdress': 'The wardrobe area of Master Bedroom 2: L-shaped wardrobes with lofts; one shutter carries a full-length mirror on the outside.',
-  'pbath': 'Master Bedroom 2 toilet in indigo and white: indigo zellige-look tiles floor to ceiling in the shower, white subway elsewhere, blue-and-white patterned floor. Towel rail and hooks on the inside of the glass panel, opposite the mixer. Grab bars.',
+  'pbath': 'Master Bedroom 2 toilet in Calacatta and navy: warm-veined Calacatta-look marble floor to ceiling in the shower and as a 4 ft wainscot, pale blue-grey paint above, a Calacatta and grey chequerboard floor. Navy painted vanity, framed mirror and sconces, a towel bar on the wall beside the basin; towel rail and hooks on the inside of the glass, opposite the mixer. Grab bars.',
   'master': 'Queen storage bed, head south, 3 ft clear of the hinged wardrobe. Beside the bed: a tall cupboard with a full-length mirror on its shutter, then the wall-hung study desk with cabinets above. One mirror in the room.',
   'mdress': 'The 6\'8" hinged wardrobe by the door of Master Bedroom 1, with a loft; 3 ft clear in front of it.',
-  'mbath': 'Master Bedroom 1 toilet in sage and marble: sage fluted tiles floor to ceiling in the shower, statuario-look vanity wall, terrazzo-look floor, walnut vanity. Mixer and niche on one end wall of the shower, towel rail and hooks on the other.',
+  'mbath': 'Master Bedroom 1 toilet in Statuario, green and walnut: Statuario-look marble floor to ceiling in the shower and as a 4 ft wainscot, muted sage paint above, a Statuario and Verde green chequerboard floor on the diagonal, walnut vanity with a marble top, framed mirror and sconces. Mixer and niche on one end wall of the shower, towel rail and hooks on the other; a towel bar beside the basin.',
   'balcony': 'Two chairs and a tea table, facing east.',
   'office': 'Wall-mounted desk facing north. Beside it one closed storage unit from floor to ceiling (printer and router behind ventilated shutters, files, loft) with the drawer pedestal against it.',
-  'bath2': 'Second-floor toilet in charcoal and oak: charcoal tiles floor to ceiling in the shower, oak-look plank tiles on the vanity wall, charcoal hexagon floor. Towel rail and hooks on the inside of the glass panel.',
+  'bath2': 'Second-floor toilet in Crema and oak: Crema marble-look floor to ceiling in the shower, ivory subway to 4 ft with a marble dado rail and soft olive-stone paint above, a Crema and Emperador brown chequerboard floor on the diagonal, light-oak vanity, framed mirror and sconces. Towel rail and hooks on the inside of the glass; a towel bar beside the basin.',
   'terrace': 'Half the terrace under the removable canvas shade with roll-down blinds; the open half has plants.',
   'terrace2': 'Under the removable shade, just outside the pooja cabin door; the floor is kept clear.',
   'pooja': 'Inside the removable pooja cabin: the backlit jaali mandir on the east wall (you face east), 3 drawers over 2 shutters below the platform.',
@@ -45,11 +45,12 @@ FIN_PLATES = r"""const plates = [
   ['master', 'Master Bedroom 1', 'Queen storage bed with the head to the south, 3 ft clear in front of the wardrobe. Wall sconces, false ceiling with a cove.', 0],
   ['mstudy', 'Master Bedroom 1: cupboard with mirror, then the desk', 'A 2\'6" floor-to-ceiling cupboard with a full-length mirror on its shutter (facing north, not reflecting the bed or the door), then a wall-hung desk with cabinets above.', 0],
   ['master2', 'Master Bedroom 1, towards the window', 'The cupboard and desk beside the bed; the window end of the room stays open.', 0],
-  ['bath', 'Master Bedroom 1 toilet: sage and marble', 'Sage fluted tiles floor to ceiling in the shower, statuario-look vanity wall, terrazzo-look floor, walnut vanity, wall-hung WC, 25 L geyser.', 0],
-  ['bathfx', 'Master Bedroom 1 toilet: inside the shower', 'Mixer, hand shower on a slide rail and the two-shelf niche on one end wall; the towel rail and clothes hooks on the wall opposite, at the entry end, 4\'9" from the overhead shower.', 0],
-  ['gbath', 'Ground-floor toilet: terracotta and sand', 'Terracotta zellige-look tiles floor to ceiling in the shower and on the vanity wall, sand tiles elsewhere, sand and terracotta hexagon floor. Mixer and niche on the end wall, towels on the wall opposite.', 0],
-  ['pbath', 'Master Bedroom 2 toilet: indigo and white', 'Indigo zellige-look shower to the ceiling, white subway walls, blue-and-white patterned floor; towel rail and hooks on the inside of the glass, opposite the mixer; grab bars.', 0],
-  ['bath2', 'Second-floor toilet: charcoal and oak', 'Charcoal shower to the ceiling, oak-look plank tiles behind the vanity, charcoal hexagon floor; towel rail and hooks on the inside of the glass.', 0],
+  ['bath', 'Master Bedroom 1 toilet: Statuario, green and walnut', 'Statuario-look marble shower to the ceiling and wainscot to 4 ft, sage paint above, green and white chequerboard floor, walnut vanity, brass-framed mirror between two sconces.', 0],
+  ['bathfx', 'Master Bedroom 1 toilet: inside the shower', 'Mixer, hand shower on a slide rail and the two-shelf niche on one end wall; the towel rail and clothes hooks on the wall opposite, at the entry end, away from the overhead shower.', 0],
+  ['gbath', 'Ground-floor toilet: the shower', 'Carrara-look marble to the ceiling, the black-and-white chequerboard floor, ivory subway wainscot with a marble dado rail; towel rail and hooks on the end wall opposite the mixer.', 0],
+  ['gvan', 'Ground-floor toilet: the vanity', 'Bottle-green painted vanity with a marble top, brass-framed mirror between two linen-shade sconces, the hand-towel bar beside the basin.', 0],
+  ['pbath', 'Master Bedroom 2 toilet: Calacatta and navy', 'Calacatta-look marble shower and wainscot, pale blue-grey paint above, Calacatta and grey chequerboard floor, navy vanity; towel rail and hooks on the inside of the glass, opposite the mixer; grab bars.', 0],
+  ['bath2', 'Second-floor toilet: Crema and oak', 'Crema marble-look shower to the ceiling, ivory subway wainscot, Crema and Emperador chequerboard floor, oak vanity, framed mirror and sconces.', 0],
   ['stair1', 'The stair from the first-floor landing', 'Granite treads, teak-finish handrail on champagne balusters, guard rail round the stair well.', 0],
   ['office', 'Second-floor office and gym', 'Wall-mounted desk facing north, closed floor-to-ceiling storage beside it with the drawer pedestal against it.', 0],
   ['pooja', 'Pooja cabin (terrace, north-east)', 'The backlit jaali mandir on the east wall, 3 drawers and 2 shutters below the platform.', 0],
@@ -65,7 +66,7 @@ COLOURS = [
     ('All ceilings and false ceilings', 'Matt emulsion, soft white', '#F3F2EF'),
     ('Wall moulding panels, door leaves, skirting-height trims', 'Satin enamel, warm white', '#EFEBE3'),
     ('Door frames and architraves', 'Satin enamel, light warm grey-white', '#E7E3DB'),
-    ('Toilet walls above the tiles: GF / Master Bedroom 2 / Master Bedroom 1 / 2F', 'Washable matt emulsion', '#F2EBDF / #F4F2ED / #EFEBE4 / #EEEDEA'),
+    ('Toilet walls above the 4 ft wainscot: GF / Master Bedroom 2 / Master Bedroom 1 / 2F', 'Washable matt emulsion: warm putty / pale blue-grey / muted sage / olive-stone', '#E2DACB / #D8DDDD / #B9BDA8 / #D6D2BC'),
   ]),
   ('Floors and stairs', [
     ('Main floor, whole house (600x1200 GVT, satin)', 'Warm ivory marble look; soft grey-beige veins #CEC8C0', '#F7F3ED'),
@@ -90,34 +91,37 @@ COLOURS = [
   ]),
   ('Wardrobes and joinery', [
     ('All wardrobes, lofts, Master Bedroom 1 cupboard and desk cabinets, crockery sideboard', 'Ivory laminate, shaker profile', '#EBE6DB'),
-    ('TV unit, window-seat boards, desk tops, toilet vanities (GF, MB2, 2F), under-stair fronts', 'Light oak laminate/veneer (Merino Light Drift Oak 14172 class)', '#90755A'),
+    ('TV unit, window-seat boards, desk tops, 2F toilet vanity, under-stair fronts', 'Light oak laminate/veneer (Merino Light Drift Oak 14172 class)', '#90755A'),
     ('Master Bedroom 1 toilet vanity', 'Walnut veneer/laminate', '#76604A'),
+    ('Ground-floor toilet vanity', 'Bottle green, satin PU paint', '#2F4A3D'),
+    ('Master Bedroom 2 toilet vanity', 'Navy, satin PU paint', '#27364A'),
   ]),
-  ('Ground-floor toilet: terracotta and sand', [
-    ('Shower walls floor to ceiling + vanity wall to 7 ft (65x200 zellige-look, gloss)', 'Terracotta; grout #D2C6B5', '#B8664A'),
-    ('Other walls to 7 ft (300x600, satin)', 'Sand', '#DDCDB6'),
-    ('Floor (200 mm hexagons, matt R11)', '70% sand + 30% terracotta #B8664A; grout #BDB09E', '#D8C5AA'),
+  ('Ground-floor toilet: Carrara and bottle green', [
+    ('Shower walls floor to ceiling (600x1200 Carrara-look, honed)', 'White with soft grey veins #B4B5B3; grout #DEDDD9', '#ECEBE7'),
+    ('Other walls to 4 ft (75x300 bevelled subway, gloss, brick bond)', 'Ivory; grout #DCD5C8', '#EFE9DD'),
+    ('Dado rail on the wainscot (60 mm bullnose)', 'Carrara-look, as the shower', '#ECEBE7'),
+    ('Floor (300x300, matt R10, chequerboard on the diagonal)', 'Carrara #E9E8E4 + Nero Marquina #2B2A2A (white veins #CFCBC4); grout #BEBCB7', '#E9E8E4 / #2B2A2A'),
   ]),
-  ('Master Bedroom 2 toilet: indigo and white', [
-    ('Shower walls floor to ceiling (100x100 zellige-look, gloss)', 'Indigo blue; grout #DAD7D0', '#3D6685'),
-    ('Other walls to 7 ft (75x300 subway, gloss, brick bond)', 'White', '#F2EFE8'),
-    ('Floor (200x200 cement-look pattern, matt R11)', 'Ivory ground with blue #2F5878 rosettes; grout #D6D1C7', '#EEE8DC'),
+  ('Master Bedroom 2 toilet: Calacatta and navy', [
+    ('Shower walls floor to ceiling + other walls to 4 ft (600x1200 Calacatta-look, honed)', 'Warm white with gold-beige veins #C8B596; grout #E4DED3', '#F2EDE4'),
+    ('Dado rail on the wainscot (60 mm bullnose)', 'Calacatta-look', '#F2EDE4'),
+    ('Floor (400x400, matt R10, chequerboard straight)', 'Calacatta #F0EBE2 + Bardiglio grey #8C9095 (veins #C9CCCE); grout #C8C3BA', '#F0EBE2 / #8C9095'),
   ]),
-  ('Master Bedroom 1 toilet: sage and marble', [
-    ('Shower walls floor to ceiling (100x300 fluted, gloss)', 'Sage green; grout #CFC8BC', '#7F9C82'),
-    ('Vanity wall to 7 ft (600x1200 statuario-look, gloss)', 'White with soft grey veins #A39D94', '#ECE8E1'),
-    ('Other walls to 7 ft (300x600, satin)', 'Warm greige', '#D9D1C4'),
-    ('Floor (600x600 terrazzo-look, matt R11)', 'Light base, chips in sage #7F9C82, clay #B98A6E, grey #8E8982; grout #D3CCC0', '#E6E0D6'),
+  ('Master Bedroom 1 toilet: Statuario, green and walnut', [
+    ('Shower walls floor to ceiling + other walls to 4 ft (600x1200 Statuario-look, honed)', 'White with grey veins #9C9995; grout #DFDEDA', '#EEEDEA'),
+    ('Dado rail on the wainscot (60 mm bullnose)', 'Statuario-look', '#EEEDEA'),
+    ('Floor (300x300, matt R10, chequerboard on the diagonal)', 'Statuario #EEEDEA + Verde green #3E4A40 (veins #8A978A); grout #BFC0BA', '#EEEDEA / #3E4A40'),
   ]),
-  ('Second-floor toilet: charcoal and oak', [
-    ('Shower walls floor to ceiling (600x1200, matt)', 'Charcoal; grout #4A4B4D', '#3B3C3E'),
-    ('Vanity wall to 7 ft (200x1200 wood-look planks)', 'Mid oak (average tone); grout #7A5A40', '#9E764B'),
-    ('Other walls to 7 ft (600x1200 concrete-look, matt)', 'Light grey; grout #BDBAB4', '#D0CDC7'),
-    ('Floor (200 mm hexagons, matt R11)', 'Charcoal with some #6E7073; light grout #A9A7A2', '#45474A'),
+  ('Second-floor toilet: Crema and oak', [
+    ('Shower walls floor to ceiling (600x1200 Crema marble-look, honed)', 'Warm cream with soft beige veins #CCB898; grout #CDBDA2', '#E5D8C3'),
+    ('Other walls to 4 ft (75x300 bevelled subway, gloss, brick bond)', 'Ivory; grout #D9CDB8', '#EEE5D3'),
+    ('Dado rail on the wainscot (60 mm bullnose)', 'Crema marble-look', '#E5D8C3'),
+    ('Floor (300x300, matt R10, chequerboard on the diagonal)', 'Crema #E5D8C3 + Emperador brown #6E5444 (veins #9A806C); grout #B8A88F', '#E5D8C3 / #6E5444'),
   ]),
   ('Toilet fittings, all four', [
-    ('Taps, shower set, towel rails, hooks, niche edge, tile trim, flush plate', 'Brushed gold PVD', '#DFC8A4'),
-    ('Vanity tops, niche shelves', 'White quartz', '#F3F1EC'),
+    ('Taps, shower set, towel rails and bars, hooks, mirror frames, sconces, niche edge, flush plate', 'Brushed gold PVD (aged-brass look)', '#DFC8A4'),
+    ('Vanity tops', 'Marble-look to match each shower: #ECEBE7 (GF), #F2EDE4 (MB2), #EEEDEA (MB1), #E9DFCD (2F)', '#ECEBE7 / #F2EDE4 / #EEEDEA / #E9DFCD'),
+    ('Niche shelves', 'White quartz', '#F3F1EC'),
     ('WC, basin', 'White vitreous china', '#F6F6F3'),
   ]),
 ]
@@ -143,17 +147,17 @@ for g, items in COLOURS:
 FIN_TILES = f'''<section class="band" id="tiles">
   <div class="wrap">
     <h2>Tiles for the builder</h2>
-    <p class="lede">One large-format floor tile everywhere you walk barefoot; each toilet has its own colours, with every wall inside the shower tiled floor to ceiling. Colours are in the schedule below.</p>
+    <p class="lede">One large-format floor tile everywhere you walk barefoot; the toilets are classic: marble-look showers to the ceiling, a 4 ft wainscot with a dado rail, marble chequerboard floors. Colours are in the schedule below.</p>
     <div class="scroll"><table class="stack">
       <thead><tr><th>Area</th><th>Tile</th><th>Size, finish</th><th>Laying</th><th class="n">Net sq ft</th><th class="n">Order (+wastage)</th></tr></thead><tbody>
       <tr><td><b>Living, dining, kitchen, bedrooms, landing, passages, office, walk-in</b></td><td>Glazed vitrified (GVT), warm ivory marble look</td><td>600×1200 mm, satin or matt</td><td>Long side east–west, straight stack, 2 mm joints, epoxy grout matched to the tile, no thresholds between rooms</td><td class="n">≈1,250</td><td class="n">≈1,375</td></tr>
       <tr><td><b>Skirting</b></td><td>Cut from the floor tile</td><td>100 mm high</td><td>Flush, polished edge up</td><td class="n">≈450 rft</td><td class="n">in the above</td></tr>
       <tr><td><b>Stairs</b></td><td>Light granite, leathered or honed</td><td>18 mm single-piece treads with rounded nosing</td><td>Two anti-slip grooves per tread</td><td class="n">28 + 28 risers</td><td class="n">+2 spare</td></tr>
-      <tr><td><b>GF toilet</b></td><td>Floor: hexagons, sand + terracotta. Shower walls floor to ceiling + vanity wall: terracotta zellige-look. Other walls to 7 ft: sand</td><td>Floor 200 mm hex matt R11; 65×200 gloss; 300×600 satin</td><td>Floor sloped to a linear drain along the mixer wall; vertical stack on the terracotta walls</td><td class="n">36 floor, ≈195 wall</td><td class="n">≈40 / ≈215</td></tr>
-      <tr><td><b>Master Bedroom 2 toilet</b></td><td>Floor: blue-and-white cement-look pattern. Shower walls floor to ceiling: indigo zellige-look. Other walls to 7 ft: white subway</td><td>Floor 200×200 matt R11; 100×100 gloss; 75×300 gloss</td><td>Pattern centred on the room; subway in brick bond; cut round the 5'0" sill window</td><td class="n">35 floor, ≈185 wall</td><td class="n">≈39 / ≈205</td></tr>
-      <tr><td><b>Master Bedroom 1 toilet</b></td><td>Floor: light terrazzo-look. Shower walls floor to ceiling: sage fluted. Vanity wall to 7 ft: statuario-look. Other walls: warm greige</td><td>Floor 600×600 matt R11; 100×300; 600×1200 gloss; 300×600 satin</td><td>Statuario book-matched behind the vanity; flutes vertical</td><td class="n">51 floor, ≈260 wall</td><td class="n">≈56 / ≈285</td></tr>
-      <tr><td><b>2F toilet</b></td><td>Floor: charcoal hexagons. Shower walls floor to ceiling: charcoal. Vanity wall to 7 ft: oak-look planks. Other walls: light concrete-look</td><td>Floor 200 mm hex matt R11; 600×1200 matt; 200×1200; 600×1200 matt</td><td>Planks vertical in brick bond; cut round the 5'0" sill window</td><td class="n">34 floor, ≈180 wall</td><td class="n">≈38 / ≈200</td></tr>
-      <tr><td><b>All four toilets</b></td><td>Brushed-gold tile trim at 7 ft; two-shelf niche lined in the shower tile</td><td>—</td><td>10–15 mm step-down at the door with a stone threshold</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td><b>GF toilet</b></td><td>Floor: Carrara + Nero Marquina chequerboard. Shower walls floor to ceiling: Carrara-look. Other walls to 4 ft: ivory bevelled subway</td><td>Floor 300×300 matt R10; 600×1200 honed; 75×300 gloss</td><td>Floor on the diagonal, sloped to a linear drain along the mixer wall; subway in brick bond</td><td class="n">36 floor, ≈140 wall</td><td class="n">≈40 / ≈155</td></tr>
+      <tr><td><b>Master Bedroom 2 toilet</b></td><td>Floor: Calacatta + Bardiglio grey chequerboard. Shower walls floor to ceiling and other walls to 4 ft: Calacatta-look</td><td>Floor 400×400 matt R10; 600×1200 honed</td><td>Floor straight, centred on the room; cut round the 5'0" sill window</td><td class="n">35 floor, ≈115 wall</td><td class="n">≈39 / ≈130</td></tr>
+      <tr><td><b>Master Bedroom 1 toilet</b></td><td>Floor: Statuario + Verde green chequerboard. Shower walls floor to ceiling and other walls to 4 ft: Statuario-look</td><td>Floor 300×300 matt R10; 600×1200 honed</td><td>Floor on the diagonal; veins book-matched in the shower</td><td class="n">51 floor, ≈175 wall</td><td class="n">≈56 / ≈195</td></tr>
+      <tr><td><b>2F toilet</b></td><td>Floor: Crema + Emperador chequerboard. Shower walls floor to ceiling: Crema marble-look. Other walls to 4 ft: ivory bevelled subway</td><td>Floor 300×300 matt R10; 600×1200 honed; 75×300 gloss</td><td>Floor on the diagonal; cut round the 5'0" sill window</td><td class="n">34 floor, ≈120 wall</td><td class="n">≈38 / ≈135</td></tr>
+      <tr><td><b>All four toilets</b></td><td>60 mm marble-look bullnose dado rail on top of the 4 ft wainscot; two-shelf niche lined in the shower tile</td><td>≈60 rft</td><td>10–15 mm step-down at the door with a stone threshold</td><td class="n">—</td><td class="n">—</td></tr>
       <tr><td><b>Kitchen dado</b></td><td>Light warm grey gloss subway</td><td>75×300 mm</td><td>Brick bond, counter to wall units on both runs</td><td class="n">≈55</td><td class="n">≈62</td></tr>
       <tr><td><b>Hand-wash wall (dining side)</b></td><td>Travertine-look</td><td>300×600 mm satin</td><td>From floor to 7'3" behind the basin, 2'7" wide</td><td class="n">≈19</td><td class="n">≈22</td></tr>
       <tr><td><b>Backyard</b></td><td>Matt stone-look outdoor pavers</td><td>600×600 mm, anti-skid</td><td>Fall of 1:100 to a drain along the rear wall</td><td class="n">≈150</td><td class="n">≈165</td></tr>
@@ -170,7 +174,7 @@ FIN_TILES = f'''<section class="band" id="tiles">
       <thead><tr><th>Colour</th><th>Where</th><th>Finish</th><th>Code</th></tr></thead><tbody>
       {"".join(_rows)}
       </tbody></table></div>
-    <p class="note">Screens show colours differently; the code is exact, the swatch on your screen is not. Textured finishes (oak, walnut, teak, terrazzo) list their average tone.</p>
+    <p class="note">Screens show colours differently; the code is exact, the swatch on your screen is not. Textured finishes (oak, walnut, teak) list their average tone; marble-look tiles list the base colour and the vein colour.</p>
   </div>
 </section>'''
 
@@ -194,7 +198,7 @@ FIN_INTRO = f'''<section class="band" id="diff">
       <tr><td>Ceilings and lighting</td><td>Gypsum false ceilings with warm cove lighting in 5 rooms, downlights, wall mouldings, sconces</td></tr>
       <tr><td>Floors and stairs</td><td>600×1200 warm ivory floor tile throughout, granite stair treads, door frames on both faces of every door</td></tr>
       <tr><td>Kitchen</td><td>BWP plywood cabinets, a 10 ft sink-side counter running to the wall with wall units and a loft above, light granite counters</td></tr>
-      <tr><td>Toilets</td><td>Each in its own colours with the shower tiled floor to ceiling, patterned floors, wall-hung WCs, single-lever brushed-gold fittings, two-shelf niches, towel rail and hooks inside the shower, 25 L geysers</td></tr>
+      <tr><td>Toilets</td><td>Classic marble-look showers to the ceiling, 4 ft wainscot with a marble dado rail, marble chequerboard floors, painted or walnut vanities with marble tops, framed mirrors with sconces, wall-hung WCs, brushed-gold fittings, towel rail inside every shower and a towel bar by every basin, 25 L geysers</td></tr>
       <tr><td>Bedrooms</td><td>Box-bay window seats in the guest room and Master Bedroom 2, 8" mattresses, wardrobes with lofts, the study desk in Master Bedroom 1</td></tr>
       <tr><td>Living and dining</td><td>7'10" sofa, brass cascade chandelier in the void, 6-seater dining</td></tr>
       <tr><td>Outside</td><td>Backyard under a double-layer polycarbonate roof, removable pooja cabin with a custom backlit jaali mandir, removable terrace shade</td></tr>
@@ -209,7 +213,7 @@ FIN_ROOMS = r"""const rooms = [
   ['Guest room (rear, north-west, GF)', ['King storage bed, head east, two bedside tables.', '6\'10" wardrobe with a loft on the south wall; one door is a full-length mirror.', 'Window seat in a 15" aluminium box-bay: 6\'10" wide, 24" deep, 18" high, nothing below it; Roman blind.']],
   ['Master Bedroom 2 (rear, north-west, 1F)', ['King storage bed, head east.', 'L-shaped wardrobes (4\'10" + 4\'1") with lofts; a full-length mirror on the outside of one shutter.', 'Window seat in a 15" box-bay: 5\'8" wide, 24" deep, nothing below it.']],
   ['Master Bedroom 1 (front, south-east, 1F)', ['Queen storage bed, head south, 16" bedside tables, brass wall sconces.', '6\'8" hinged wardrobe with a loft by the door, 3 ft clear in front of it.', 'South wall beside the bed: 2\'6" floor-to-ceiling cupboard with the room\'s only mirror on its shutter (faces north), then a 3\'4" wall-hung desk with cabinets above and a swivel chair.']],
-  ['Toilets', ['GF: terracotta and sand. Master Bedroom 2: indigo and white. Master Bedroom 1: sage and marble, walnut vanity. 2F: charcoal and oak.', 'Every wall inside the shower tiled floor to ceiling; brushed-gold tile trim at 7 ft elsewhere.', 'Wall-hung WC with health faucet, vessel basin on a wall-hung vanity, tall single-lever mixer, round brass mirror, 25 L geyser above the WC.', 'Shower: concealed mixer, hand shower on a slide rail, 300 mm ceiling-mounted overhead shower, two-shelf lit niche, linear drain.', 'Towel rail and three clothes hooks inside the shower, opposite the mixer: on the end wall in the GF and Master Bedroom 1 toilets, on the inside of the fixed glass in Master Bedroom 2 and 2F.']],
+  ['Toilets', ['GF: Carrara and bottle green. Master Bedroom 2: Calacatta and navy. Master Bedroom 1: Statuario, Verde green and walnut. 2F: Crema and oak.', 'Every wall inside the shower in marble-look porcelain floor to ceiling; elsewhere a 4 ft wainscot capped by a marble dado rail, heritage paint above.', 'Wall-hung WC with health faucet, vessel basin on a wall-hung vanity with a marble top, tall single-lever mixer, portrait mirror in a slim brass frame between two linen-shade sconces, 25 L geyser above the WC.', 'Shower: concealed mixer, hand shower on a slide rail, 300 mm ceiling-mounted overhead shower, two-shelf lit niche, linear drain.', 'Towel rail and three clothes hooks inside the shower, opposite the mixer (end wall in GF and Master Bedroom 1, inside of the glass in Master Bedroom 2 and 2F), and a 45 cm towel bar beside every basin for the hand towel.']],
   ['Office + gym (rear, north-west, 2F)', ['4.5 ft wall-mounted desk on the north wall, ergonomic chair.', 'Closed storage 1\'6" wide from floor to ceiling beside the desk, drawer pedestal against it.', 'Sofa-cum-bed, gym mirror and yoga mat.']],
   ['Pooja cabin (terrace, north-east)', ['Removable prefab cabin (about 6\'1" x 5\'5") on a raised modular deck, fixed to nothing on the building.', 'Backlit CNC jaali mandir on the east wall, brass bells; 3 drawers over 2 shutters below the platform.']],
   ['Terrace + parking', ['Removable canvas shade over half the terrace on weighted planter bases, roll-down side blinds; plants on the open half.', 'Parking: wall guards and a wheel stop; EV charging point at the inner end of the bay.']],
@@ -262,7 +266,7 @@ FIN_CHK = r"""const chk = [
   ['Hand-wash', 'Water and waste on the dining face of the kitchen wall, about 2 ft from the north end, basin at 33"; travertine-look tile behind it.', 'Before plaster'],
   ['Wall-hung WCs', 'In-wall concealed cistern frame for a wall-hung WC in all four toilets, with a health-faucet point beside each.', 'Before the wall is closed'],
   ['Showers', 'GF and Master Bedroom 1: the concealed mixer, hand-shower rail and niche go on the short end wall of the shower; the towel rail and hooks on the opposite end wall. Master Bedroom 2 and 2F: mixer and niche on the outer side wall. A ceiling point for the 300 mm overhead shower arm, a two-shelf niche (sizes in the cost list), a linear drain along the mixer wall and the floor sloped to it.', 'Before tiling'],
-  ['Geyser and exhaust points', 'In every toilet: a 16 A geyser point above the WC at about 6\'6" with hot lines to the shower mixer and basin; an exhaust-fan point at the ventilator, and the ventilator ordered with a 150 mm fan cut-out in its glass; LED feeds for the niche and vanity glow.', 'Before plaster'],
+  ['Geyser and exhaust points', 'In every toilet: a 16 A geyser point above the WC at about 6\'6" with hot lines to the shower mixer and basin; an exhaust-fan point at the ventilator, and the ventilator ordered with a 150 mm fan cut-out in its glass; two sconce points either side of the mirror at 5\'8"; LED feeds for the niche and vanity glow.', 'Before plaster'],
   ['Electrical points', 'False-ceiling light and cove layout (living, guest, both master bedrooms, office); AC points + copper pre-piping for the 3 later ACs; chandelier hook and ceiling box in the void; kitchen sockets along both counters (microwave at the end of the sink run, RO, chimney); TV conduit; data points at the office desk and the Master Bedroom 1 desk; EV point in the parking; weatherproof socket + light near the pooja cabin.', 'Before plaster'],
   ['Inverter wiring', 'Separate inverter circuit at the DB for lights, fans and key sockets, plus a 16 A point and earthing in the under-stair bay.', 'Before plaster'],
   ['Doors', 'Master Bedroom 2 and office doors hinged on the other jamb so they open against the wall. Architrave casing on both faces of every internal door.', 'Before frames are fixed'],
@@ -277,8 +281,8 @@ FIN_CALLS = r"""const calls = [
   'One mirror per bedroom, never facing the bed.',
   'Kitchen closed off by a solid wall with an open entrance; the sink-side counter runs the full length, with storage above and below it.',
   'Utensil washing and the dishwasher outside in the covered wet kitchen.',
-  'One floor tile for the whole house; each toilet in its own colours, with the shower tiled to the ceiling.',
-  'Towels and clothes hang inside the shower, opposite the mixer, as far from the overhead shower as each toilet allows.',
+  'One floor tile for the whole house; classic toilets in marble-look tile, each in its own colours, with the shower tiled to the ceiling.',
+  'Bath towels and clothes hang inside the shower, opposite the mixer; the hand towel on a bar beside the basin.',
   'Window seats in box-bays, so they sit in the window and take nothing from the room.',
   'Pooja in a removable prefab cabin in the north-east corner of the terrace, with nothing above it.',
   'No smart-home: plain switches, warm LEDs, a few lamps.',

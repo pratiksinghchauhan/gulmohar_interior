@@ -133,3 +133,11 @@
 - Page: tile schedule + colour schedule with hex/RGB; no round-history text. Phase audit: WC cisterns, drains, plumbing, platform layout, ventilator fan cut-outs in P1; lofts P2.
 - GPU: Colab T4 (free), run_r9.sh via x/colab/r9loop.sh; runtime stopped after.
 - Total ~Rs 29.2 L incl. 10% contingency (P1 5.9 / P2 19.8 / P3 3.4).
+
+## Round 10 (final page only)
+- Classic ("old money") toilets: marble-look porcelain showers floor to ceiling, 4 ft wainscot + 60 mm marble dado rail, heritage paint above,
+  marble chequerboard floors (marble_floor_mat base2/vein2/diag), painted (GF bottle green, MB2 navy) / walnut / oak vanities with marble tops,
+  portrait brass-framed mirror + 2 sconces. Palettes in BATH_COLOURS (house.py).
+- Towel bar (45 cm) beside every basin (towel_bar=(u,v,facing)); shower rail + hooks kept opposite the mixer.
+- 2F pano camera moved to (14.5, 3.4); GLB glass alpha 0.12 (was 0.35, looked like a white slab in the 3D viewer).
+- New still 'gvan' (GF vanity side). run_r10.sh / x/colab/r10loop.sh. Colab kernel hangs after uploads: restart-kernel, then exec.
